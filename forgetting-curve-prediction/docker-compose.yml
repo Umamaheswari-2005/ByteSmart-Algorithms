@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------
+# docker-compose.yml - Forgetting Curve Prediction
+#
+#   docker compose up --build            -> generate -> train -> test (in order)
+#   docker compose run --rm infer ...    -> single prediction from the terminal
+#   docker compose up -d api             -> start the Flask REST API on port 9000
+#
+# All generated files appear in ./artifacts on the host.
+# ---------------------------------------------------------------
+
+# Shared settings, reused by every service below (YAML anchor).
+x-app: &app
+  build: .                          # build the image from the Dockerfile in this folder
+  image: forgetting-curve:1.0       # name:tag given to the built image
+  user: "1002:1002"                 # same UID/GID as the user inside the image (check yours with `id -u`)
+  volumes:
+    - ./artifacts:/data             # host folder ./artifacts <-> container folder /data
+
+services:
+  # Step 1: create the synthetic dataset (writes synthetic_forgetting_dataset.csv)
+  generate:
+    <<: *app
+    entrypoint: ["python"]
+    command: ["/app/generate_dataset.py", "--students", "1000", "--seed", "42"]
+
+  # Step 2: train and save forgetting_model.pkl. Starts only after step 1 finished successfully.
+  train:
+    <<: *app
+    entrypoint: ["python"]
+    command: ["/app/train_model.py"]
+    depends_on:
+      generate:
+        condition: service_completed_successfully
+
+  # Step 3: evaluate on held-out students and print demo predictions. Starts after step 2.
+  test:
+    <<: *app
+    entrypoint: ["python"]
+    command: ["/app/test_and_infer.py", "--mode", "both"]
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+  # Manual inference: not started by `up`, only by `docker compose run --rm infer ...`
+  infer:
+    <<: *app
+    profiles: ["manual"]
+    entrypoint: ["python", "/app/test_and_infer.py"]
+    command: ["--mode", "evaluate"]
+
+  # Flask REST API (gunicorn). Needs ./artifacts/forgetting_model.pkl from the `train` step.
+  api:
+    <<: *app
+    profiles: ["manual"]
+    entrypoint: ["gunicorn"]
+    command: ["--bind", "0.0.0.0:9000", "--workers", "2", "--chdir", "/app", "app:app"]
+    environment:
+      MODEL_PATH: /data/forgetting_model.pkl
+    ports:
+      - "9000:9000"                 # host port 9000 -> container port 9000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:9000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

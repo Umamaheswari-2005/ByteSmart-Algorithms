@@ -1,0 +1,69 @@
+{
+  "model_name": "boosting",
+  "feature_columns": [
+    "time_delta",
+    "log_time_delta",
+    "history_correct",
+    "history_wrong",
+    "scaled_correct",
+    "scaled_wrong",
+    "success_streak",
+    "last_rating",
+    "response_duration",
+    "concept_complexity",
+    "student_avg_accuracy",
+    "retrievability",
+    "concept_type"
+  ],
+  "numeric_features": [
+    "time_delta",
+    "log_time_delta",
+    "history_correct",
+    "history_wrong",
+    "scaled_correct",
+    "scaled_wrong",
+    "success_streak",
+    "last_rating",
+    "response_duration",
+    "concept_complexity",
+    "student_avg_accuracy",
+    "retrievability"
+  ],
+  "categorical_features": [
+    "concept_type"
+  ],
+  "concept_types": [
+    "vocabulary",
+    "formula",
+    "procedure",
+    "conceptual"
+  ],
+  "retention_reference": 0.9,
+  "cv_metrics": {
+    "logistic": {
+      "log_loss": 0.36126286564276666,
+      "brier": 0.11411476109573457,
+      "auc": 0.8939339063570595,
+      "ece": 0.015131011243481134
+    },
+    "boosting": {
+      "log_loss": 0.3568068415701278,
+      "brier": 0.11301074431270049,
+      "auc": 0.8954104568719302,
+      "ece": 0.007653739890818018
+    }
+  },
+  "validation_metrics": {
+    "log_loss": 0.3630406313869314,
+    "brier": 0.11534424640958617,
+    "auc": 0.8912738528005988,
+    "ece": 0.006557677643576163
+  },
+  "trained_at_utc": "2026-11-30T04:37:55.085739+00:00",
+  "sklearn_version": "1.8.0",
+  "selection": {
+    "relative_log_loss_gain": 0.012334575447467008,
+    "ece_ok": true,
+    "chosen": "boosting"
+  }
+}

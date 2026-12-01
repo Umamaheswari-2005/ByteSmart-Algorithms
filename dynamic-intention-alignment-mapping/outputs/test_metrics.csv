@@ -1,0 +1,4 @@
+method,macro_f1,misaligned_recall,needs_attention_recall,needs_attention_precision
+Advisor rule (pace_ratio only),0.494,0.571,0.674,0.628
+"Model, plain argmax",0.565,0.596,0.863,0.658
+"Model, cautious thresholds (USE THIS)",0.52,0.85,0.855,0.662

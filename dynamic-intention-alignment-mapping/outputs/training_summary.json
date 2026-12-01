@@ -1,0 +1,18 @@
+{
+  "best_model": "Logistic Regression",
+  "test_metrics": {
+    "accuracy": 0.513767629281397,
+    "balanced_accuracy": 0.47275682704811445,
+    "macro_f1": 0.46546053430058393,
+    "weighted_f1": 0.529385170093024,
+    "roc_auc_ovr": 0.68128229219946
+  },
+  "versions": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "trained_at": "2026-11-30T05:48:39+00:00",
+  "refit_all": false
+}

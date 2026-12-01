@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  grant-funding-classifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: grant-funding-classifier:v1
+    container_name: grant_funding_classifier
+    ports:
+      - "9103:9103"
+    restart: always
+    environment:
+      - PORT=9103
+      - HOST=0.0.0.0
+      - MODEL_PATH=/app/model/yield_model_pipeline.pkl
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9103/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

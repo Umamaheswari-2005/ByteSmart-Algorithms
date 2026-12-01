@@ -1,0 +1,21 @@
+[project]
+name = "proactive-mental-health-resource-router"
+version = "0.1.0"
+description = "Hybrid (rule-based + TF-IDF) resource navigation API for student wellbeing. Not a diagnostic tool."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.5",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.27"]   # only needed by the test file (FastAPI TestClient)
+
+[tool.uv]
+package = false          # scripts, not an installable package

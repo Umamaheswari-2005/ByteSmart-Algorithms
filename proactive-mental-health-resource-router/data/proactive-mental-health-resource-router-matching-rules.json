@@ -1,0 +1,62 @@
+{
+  "rules_version": "0.1.0-provisional",
+  "status_note": "PROVISIONAL. These rules are NOT clinically validated, not learned from data, and not diagnostic. Qualified student-wellbeing or counselling staff must review them before real use.",
+  "categories": {
+    "academic_support":    {"label": "Academic support",    "query_text": "study planning time management workload deadlines assignments organise schedule"},
+    "sleep_support":       {"label": "Sleep support",       "query_text": "sleep routine bedtime tired rest sleep hygiene"},
+    "stress_management":   {"label": "Stress management",   "query_text": "stress relaxation coping worry anxiety calm self-help"},
+    "professional_support":{"label": "Professional support","query_text": "counselling therapy professional helpline talk to someone appointment"},
+    "general_wellbeing":   {"label": "General wellbeing",   "query_text": "wellbeing self-help mood healthy habits"}
+  },
+  "needs": {
+    "academic_workload":    {"category": "academic_support",     "label": "academic workload"},
+    "sleep_difficulties":   {"category": "sleep_support",        "label": "sleep difficulties"},
+    "stress_management":    {"category": "stress_management",    "label": "stress management"},
+    "professional_support": {"category": "professional_support", "label": "professional support"},
+    "general_wellbeing":    {"category": "general_wellbeing",    "label": "general wellbeing"}
+  },
+  "rules": [
+    {"id": "RULE-NEED-ACADEMIC", "type": "need", "need": "academic_workload", "category": "academic_support", "weight": 1.0,
+     "reason": "You chose academic workload as a need."},
+    {"id": "RULE-NEED-SLEEP", "type": "need", "need": "sleep_difficulties", "category": "sleep_support", "weight": 1.0,
+     "reason": "You chose sleep difficulties as a need."},
+    {"id": "RULE-NEED-STRESS", "type": "need", "need": "stress_management", "category": "stress_management", "weight": 1.0,
+     "reason": "You chose stress management as a need."},
+    {"id": "RULE-NEED-PROF", "type": "need", "need": "professional_support", "category": "professional_support", "weight": 1.0,
+     "reason": "You chose professional support as a need."},
+    {"id": "RULE-NEED-GENERAL", "type": "need", "need": "general_wellbeing", "category": "general_wellbeing", "weight": 1.0,
+     "reason": "You chose general wellbeing as a need."},
+
+    {"id": "RULE-FLAG-PROF", "type": "flag", "field": "wants_professional_support", "category": "professional_support", "weight": 1.0,
+     "reason": "You said you would like information about professional support."},
+
+    {"id": "RULE-FREQ-SLEEP", "type": "frequency", "field": "sleep_difficulty", "min_level": "more_than_half_the_days",
+     "category": "sleep_support", "weight": 0.7, "source_item": "phq9_3 (trouble falling/staying asleep, or sleeping too much)",
+     "reason": "You reported trouble with sleep on more than half of days."},
+    {"id": "RULE-FREQ-ACADEMIC", "type": "frequency", "field": "academic_overwhelm", "min_level": "more_than_half_the_days",
+     "category": "academic_support", "weight": 0.7, "source_item": "adapted from acha_12months_times_2 (felt overwhelmed by all you had to do)",
+     "reason": "You reported feeling overwhelmed by academic work on more than half of days."},
+    {"id": "RULE-FREQ-RELAX", "type": "frequency", "field": "difficulty_relaxing", "min_level": "more_than_half_the_days",
+     "category": "stress_management", "weight": 0.7, "source_item": "gad7_4 (trouble relaxing)",
+     "reason": "You reported difficulty relaxing on more than half of days."},
+    {"id": "RULE-FREQ-WORRY", "type": "frequency", "field": "worry_control", "min_level": "more_than_half_the_days",
+     "category": "stress_management", "weight": 0.7, "source_item": "gad7_2 (not being able to stop or control worrying)",
+     "reason": "You reported difficulty controlling worry on more than half of days."}
+  ],
+  "combination": {
+    "w_rule": 0.7,
+    "w_text": 0.3,
+    "region_match_bonus": 0.05,
+    "text_only_min_similarity": 0.20,
+    "max_resources": 5,
+    "max_per_category": 2,
+    "fallback_category": "general_wellbeing",
+    "fallback_max_resources": 2,
+    "weights_note": "Hand-set starting values. They have not been tuned or evaluated."
+  },
+  "safety_notice": {
+    "text": "If you are in immediate danger, or thinking about harming yourself, contact your local emergency number or a crisis helpline right away. This tool is not a crisis service.",
+    "directory_name": "Find A Helpline",
+    "directory_url": "https://findahelpline.com/"
+  }
+}

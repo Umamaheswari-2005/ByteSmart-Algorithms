@@ -1,0 +1,23 @@
+[project]
+name = "predictive-grant-funding-success-classifier"
+version = "1.0.0"
+description = "FastAPI service for predicting grant proposal funding success."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "joblib>=1.3.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    # Keep the runtime aligned with the version used to serialize the bundled model.
+    "scikit-learn==1.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+package = false

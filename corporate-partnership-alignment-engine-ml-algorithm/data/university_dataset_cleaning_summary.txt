@@ -1,0 +1,23 @@
+HERD 2024 University Dataset Cleaning Summary
+=============================================
+Input file: herd2024.csv
+Output file: corporate-partnership-alignment-engine-ml-algorithm-university-dataset.csv
+Original rows: 264321
+Original columns: 23
+Exact duplicate rows removed: 73791
+Final rows: 190530
+Final columns: 23
+Missing cells remaining: 952822
+
+Cleaning operations performed:
+- Standardized whitespace in text fields
+- Converted empty text and common missing markers to null
+- Converted selected numeric fields to numeric types
+- Standardized state codes and selected categorical flags
+- Removed exact duplicate rows only
+- Preserved distinct survey question and category records
+- Preserved ZIP codes and institution identifiers as text where applicable
+- Sorted records for easier inspection
+
+Note: Missing values were not automatically filled.
+HERD survey rows were not aggregated or removed based on institution name.

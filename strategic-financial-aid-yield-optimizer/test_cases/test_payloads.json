@@ -1,0 +1,866 @@
+{
+  "endpoint": "/predict",
+  "method": "POST",
+  "description": "Diverse, comprehensive JSON payload test cases for the Strategic Financial Aid Yield Optimizer XGBoost model, covering typical scenarios, every categorical value, numeric boundaries, missing/null handling, and malformed-input edge cases.",
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "description": "Typical/baseline in-state applicant, mid-range everything",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 8000.0,
+        "adjusted_gross_income": 70000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.3,
+        "sat_act_percentile": 60.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 60.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 55.0,
+        "merit_scholarship_amt": 4000.0,
+        "need_grant_amt": 3000.0,
+        "net_price": 24000.0,
+        "net_price_to_income_ratio": 0.34,
+        "financial_aid_discount_rate": 0.23,
+        "unmet_financial_need_gap": 2000.0,
+        "engagement_velocity": 0.1
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "description": "High financial need, first-gen, Pell-eligible, heavily aided applicant",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "Community College",
+        "is_in_state": 1,
+        "student_aid_index": -800.0,
+        "adjusted_gross_income": 28000.0,
+        "first_gen": 1,
+        "pell_eligible": 1,
+        "hs_gpa": 3.1,
+        "sat_act_percentile": 45.0,
+        "cost_of_attendance": 19000.0,
+        "miles_from_campus": 12.0,
+        "fafsa_month_sin": 0.966,
+        "fafsa_month_cos": 0.259,
+        "demonstrated_interest": 80.0,
+        "merit_scholarship_amt": 2500.0,
+        "need_grant_amt": 13700.0,
+        "net_price": 2800.0,
+        "net_price_to_income_ratio": 0.1,
+        "financial_aid_discount_rate": 0.85,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.28
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "description": "Wealthy, out-of-state, low-engagement applicant far from campus, high net price",
+      "payload": {
+        "urban_centric_locale": "Rural",
+        "institutional_tier": "R1 Research",
+        "is_in_state": 0,
+        "student_aid_index": 45000.0,
+        "adjusted_gross_income": 230000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.4,
+        "sat_act_percentile": 70.0,
+        "cost_of_attendance": 58000.0,
+        "miles_from_campus": 1650.0,
+        "fafsa_month_sin": -0.5,
+        "fafsa_month_cos": -0.866,
+        "demonstrated_interest": 15.0,
+        "merit_scholarship_amt": 3000.0,
+        "need_grant_amt": 0.0,
+        "net_price": 55000.0,
+        "net_price_to_income_ratio": 1.9,
+        "financial_aid_discount_rate": 0.05,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.02
+      },
+      "max_yield_probability": 0.25,
+      "note": "Directional check: high price + far + disengaged should score low.",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "description": "Institutional tier coverage: R1 Research",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "R1 Research",
+        "is_in_state": 0,
+        "student_aid_index": 3200.0,
+        "adjusted_gross_income": 61000.0,
+        "first_gen": 1,
+        "pell_eligible": 1,
+        "hs_gpa": 3.85,
+        "sat_act_percentile": 88.0,
+        "cost_of_attendance": 58000.0,
+        "miles_from_campus": 320.0,
+        "fafsa_month_sin": 0.966,
+        "fafsa_month_cos": 0.259,
+        "demonstrated_interest": 68.0,
+        "merit_scholarship_amt": 22000.0,
+        "need_grant_amt": 18000.0,
+        "net_price": 18000.0,
+        "net_price_to_income_ratio": 0.3,
+        "financial_aid_discount_rate": 0.69,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.18
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "description": "Institutional tier coverage: R2 Doctoral",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "R2 Doctoral",
+        "is_in_state": 1,
+        "student_aid_index": 15000.0,
+        "adjusted_gross_income": 95000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.5,
+        "sat_act_percentile": 64.0,
+        "cost_of_attendance": 42000.0,
+        "miles_from_campus": 90.0,
+        "fafsa_month_sin": 0.0,
+        "fafsa_month_cos": -1.0,
+        "demonstrated_interest": 50.0,
+        "merit_scholarship_amt": 9000.0,
+        "need_grant_amt": 4000.0,
+        "net_price": 29000.0,
+        "net_price_to_income_ratio": 0.31,
+        "financial_aid_discount_rate": 0.31,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.09
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "description": "Institutional tier coverage: Liberal Arts College, strong academic + aid profile",
+      "payload": {
+        "urban_centric_locale": "Town",
+        "institutional_tier": "Liberal Arts College",
+        "is_in_state": 0,
+        "student_aid_index": 22000.0,
+        "adjusted_gross_income": 140000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.9,
+        "sat_act_percentile": 91.0,
+        "cost_of_attendance": 63000.0,
+        "miles_from_campus": 410.0,
+        "fafsa_month_sin": -0.866,
+        "fafsa_month_cos": 0.5,
+        "demonstrated_interest": 72.0,
+        "merit_scholarship_amt": 28000.0,
+        "need_grant_amt": 6000.0,
+        "net_price": 29000.0,
+        "net_price_to_income_ratio": 0.21,
+        "financial_aid_discount_rate": 0.54,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.22
+      },
+      "min_yield_probability": 0.5,
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "description": "Institutional tier coverage: Community College, in-state and close to home",
+      "payload": {
+        "urban_centric_locale": "Rural",
+        "institutional_tier": "Community College",
+        "is_in_state": 1,
+        "student_aid_index": 6000.0,
+        "adjusted_gross_income": 52000.0,
+        "first_gen": 1,
+        "pell_eligible": 0,
+        "hs_gpa": 2.9,
+        "sat_act_percentile": 38.0,
+        "cost_of_attendance": 19000.0,
+        "miles_from_campus": 9.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 58.0,
+        "merit_scholarship_amt": 1500.0,
+        "need_grant_amt": 5200.0,
+        "net_price": 12300.0,
+        "net_price_to_income_ratio": 0.24,
+        "financial_aid_discount_rate": 0.35,
+        "unmet_financial_need_gap": 800.0,
+        "engagement_velocity": 0.14
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "description": "Locale coverage: City",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 9500.0,
+        "adjusted_gross_income": 72000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.2,
+        "sat_act_percentile": 55.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 5.0,
+        "fafsa_month_sin": 0.259,
+        "fafsa_month_cos": 0.966,
+        "demonstrated_interest": 60.0,
+        "merit_scholarship_amt": 4200.0,
+        "need_grant_amt": 2800.0,
+        "net_price": 24000.0,
+        "net_price_to_income_ratio": 0.33,
+        "financial_aid_discount_rate": 0.23,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.19
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "description": "Locale coverage: Rural (same profile as TC-08 except locale + distance/interest)",
+      "payload": {
+        "urban_centric_locale": "Rural",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 9500.0,
+        "adjusted_gross_income": 72000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.2,
+        "sat_act_percentile": 55.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 140.0,
+        "fafsa_month_sin": 0.259,
+        "fafsa_month_cos": 0.966,
+        "demonstrated_interest": 45.0,
+        "merit_scholarship_amt": 4200.0,
+        "need_grant_amt": 2800.0,
+        "net_price": 24000.0,
+        "net_price_to_income_ratio": 0.33,
+        "financial_aid_discount_rate": 0.23,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.06
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "description": "Test-optional applicant: sat_act_percentile explicitly null (not omitted)",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "Liberal Arts College",
+        "is_in_state": 1,
+        "student_aid_index": 11000.0,
+        "adjusted_gross_income": 88000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.6,
+        "sat_act_percentile": null,
+        "cost_of_attendance": 63000.0,
+        "miles_from_campus": 75.0,
+        "fafsa_month_sin": 0.966,
+        "fafsa_month_cos": 0.259,
+        "demonstrated_interest": 62.0,
+        "merit_scholarship_amt": 19000.0,
+        "need_grant_amt": 9000.0,
+        "net_price": 35000.0,
+        "net_price_to_income_ratio": 0.4,
+        "financial_aid_discount_rate": 0.44,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.15
+      },
+      "note": "Confirms NaN/null SAT doesn't break inference (XGBoost handles it natively).",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "description": "Near-full-ride: very low net price relative to cost of attendance",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "Liberal Arts College",
+        "is_in_state": 0,
+        "student_aid_index": -1200.0,
+        "adjusted_gross_income": 19000.0,
+        "first_gen": 1,
+        "pell_eligible": 1,
+        "hs_gpa": 3.95,
+        "sat_act_percentile": 96.0,
+        "cost_of_attendance": 63000.0,
+        "miles_from_campus": 800.0,
+        "fafsa_month_sin": 0.966,
+        "fafsa_month_cos": 0.259,
+        "demonstrated_interest": 90.0,
+        "merit_scholarship_amt": 40000.0,
+        "need_grant_amt": 19850.0,
+        "net_price": 3150.0,
+        "net_price_to_income_ratio": 0.17,
+        "financial_aid_discount_rate": 0.95,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.35
+      },
+      "note": "Near the MAX_AID_SHARE_OF_COA=0.95 ceiling from the dataset generator.",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "description": "Full price, zero aid awarded",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "R1 Research",
+        "is_in_state": 0,
+        "student_aid_index": 60000.0,
+        "adjusted_gross_income": 280000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.0,
+        "sat_act_percentile": 52.0,
+        "cost_of_attendance": 58000.0,
+        "miles_from_campus": 950.0,
+        "fafsa_month_sin": -1.0,
+        "fafsa_month_cos": 0.0,
+        "demonstrated_interest": 25.0,
+        "merit_scholarship_amt": 0.0,
+        "need_grant_amt": 0.0,
+        "net_price": 58000.0,
+        "net_price_to_income_ratio": 0.21,
+        "financial_aid_discount_rate": 0.0,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.03
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "description": "Extreme financial need at the FAFSA-simplification SAI floor (-1500)",
+      "payload": {
+        "urban_centric_locale": "Town",
+        "institutional_tier": "Community College",
+        "is_in_state": 1,
+        "student_aid_index": -1500.0,
+        "adjusted_gross_income": 14000.0,
+        "first_gen": 1,
+        "pell_eligible": 1,
+        "hs_gpa": 2.6,
+        "sat_act_percentile": 22.0,
+        "cost_of_attendance": 19000.0,
+        "miles_from_campus": 18.0,
+        "fafsa_month_sin": 0.966,
+        "fafsa_month_cos": 0.259,
+        "demonstrated_interest": 48.0,
+        "merit_scholarship_amt": 500.0,
+        "need_grant_amt": 9700.0,
+        "net_price": 8800.0,
+        "net_price_to_income_ratio": 0.63,
+        "financial_aid_discount_rate": 0.54,
+        "unmet_financial_need_gap": 1300.0,
+        "engagement_velocity": 0.11
+      },
+      "note": "student_aid_index=-1500 is the real federal floor per the dataset generator's notes, not a data error.",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "description": "Boundary values: maximum hs_gpa (4.0) and sat_act_percentile (99)",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "R1 Research",
+        "is_in_state": 0,
+        "student_aid_index": 30000.0,
+        "adjusted_gross_income": 150000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 4.0,
+        "sat_act_percentile": 99.0,
+        "cost_of_attendance": 58000.0,
+        "miles_from_campus": 200.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 85.0,
+        "merit_scholarship_amt": 30000.0,
+        "need_grant_amt": 1000.0,
+        "net_price": 27000.0,
+        "net_price_to_income_ratio": 0.18,
+        "financial_aid_discount_rate": 0.53,
+        "unmet_financial_need_gap": 0.0,
+        "engagement_velocity": 0.3
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "description": "Boundary values: minimum hs_gpa (1.5) and sat_act_percentile (1)",
+      "payload": {
+        "urban_centric_locale": "Rural",
+        "institutional_tier": "Community College",
+        "is_in_state": 1,
+        "student_aid_index": 4000.0,
+        "adjusted_gross_income": 41000.0,
+        "first_gen": 1,
+        "pell_eligible": 1,
+        "hs_gpa": 1.5,
+        "sat_act_percentile": 1.0,
+        "cost_of_attendance": 19000.0,
+        "miles_from_campus": 22.0,
+        "fafsa_month_sin": -0.966,
+        "fafsa_month_cos": 0.259,
+        "demonstrated_interest": 30.0,
+        "merit_scholarship_amt": 0.0,
+        "need_grant_amt": 4500.0,
+        "net_price": 14500.0,
+        "net_price_to_income_ratio": 0.35,
+        "financial_aid_discount_rate": 0.24,
+        "unmet_financial_need_gap": 6100.0,
+        "engagement_velocity": 0.04
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "description": "Demonstrated-interest sensitivity: HIGH engagement (pairs with TC-17)",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 8000.0,
+        "adjusted_gross_income": 70000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.3,
+        "sat_act_percentile": 60.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 60.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 98.0,
+        "merit_scholarship_amt": 4000.0,
+        "need_grant_amt": 3000.0,
+        "net_price": 24000.0,
+        "net_price_to_income_ratio": 0.34,
+        "financial_aid_discount_rate": 0.23,
+        "unmet_financial_need_gap": 2000.0,
+        "engagement_velocity": 0.45
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "description": "Demonstrated-interest sensitivity: LOW engagement, otherwise identical to TC-16",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 8000.0,
+        "adjusted_gross_income": 70000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.3,
+        "sat_act_percentile": 60.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 60.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 3.0,
+        "merit_scholarship_amt": 4000.0,
+        "need_grant_amt": 3000.0,
+        "net_price": 24000.0,
+        "net_price_to_income_ratio": 0.34,
+        "financial_aid_discount_rate": 0.23,
+        "unmet_financial_need_gap": 2000.0,
+        "engagement_velocity": 0.01
+      },
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "description": "All numeric fields sent as JSON integers instead of floats",
+      "payload": {
+        "urban_centric_locale": "Town",
+        "institutional_tier": "R2 Doctoral",
+        "is_in_state": 1,
+        "student_aid_index": 12000,
+        "adjusted_gross_income": 91000,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3,
+        "sat_act_percentile": 70,
+        "cost_of_attendance": 42000,
+        "miles_from_campus": 45,
+        "fafsa_month_sin": 0,
+        "fafsa_month_cos": 1,
+        "demonstrated_interest": 50,
+        "merit_scholarship_amt": 8000,
+        "need_grant_amt": 3500,
+        "net_price": 30500,
+        "net_price_to_income_ratio": 0.34,
+        "financial_aid_discount_rate": 0.27,
+        "unmet_financial_need_gap": 0,
+        "engagement_velocity": 0.1
+      },
+      "note": "Confirms the API accepts plain JSON integers, not just floats, for numeric fields.",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "description": "Extra, unrecognized fields in the payload alongside all required fields",
+      "payload": {
+        "urban_centric_locale": "Suburb",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 8000.0,
+        "adjusted_gross_income": 70000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.3,
+        "sat_act_percentile": 60.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 60.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 55.0,
+        "merit_scholarship_amt": 4000.0,
+        "need_grant_amt": 3000.0,
+        "net_price": 24000.0,
+        "net_price_to_income_ratio": 0.34,
+        "financial_aid_discount_rate": 0.23,
+        "unmet_financial_need_gap": 2000.0,
+        "engagement_velocity": 0.1,
+        "applicant_name": "Jordan Rivera",
+        "favorite_color": "blue"
+      },
+      "note": "Unknown extra keys must be silently ignored, not rejected.",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "description": "Unusual but well-typed input: negative unmet_financial_need_gap",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "Regional Comprehensive",
+        "is_in_state": 1,
+        "student_aid_index": 5000.0,
+        "adjusted_gross_income": 65000.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.1,
+        "sat_act_percentile": 50.0,
+        "cost_of_attendance": 31000.0,
+        "miles_from_campus": 40.0,
+        "fafsa_month_sin": 0.5,
+        "fafsa_month_cos": 0.866,
+        "demonstrated_interest": 55.0,
+        "merit_scholarship_amt": 6000.0,
+        "need_grant_amt": 5000.0,
+        "net_price": 20000.0,
+        "net_price_to_income_ratio": 0.31,
+        "financial_aid_discount_rate": 0.35,
+        "unmet_financial_need_gap": -500.0,
+        "engagement_velocity": 0.12
+      },
+      "note": "API performs type/category validation only, not business-range validation - out-of-distribution numeric values are still accepted and scored, not rejected.",
+      "expect_status": 200,
+      "expect_fields": [
+        "yield_probability",
+        "predicted_enrolled"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "description": "Missing several required fields",
+      "payload": {
+        "institutional_tier": "R1 Research",
+        "urban_centric_locale": "City"
+      },
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-22",
+      "description": "Wrong type: is_in_state sent as a string instead of a number",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "R1 Research",
+        "is_in_state": "yes",
+        "student_aid_index": 1.0,
+        "adjusted_gross_income": 1.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.0,
+        "sat_act_percentile": 50.0,
+        "cost_of_attendance": 1.0,
+        "miles_from_campus": 1.0,
+        "fafsa_month_sin": 0.0,
+        "fafsa_month_cos": 1.0,
+        "demonstrated_interest": 1.0,
+        "merit_scholarship_amt": 1.0,
+        "need_grant_amt": 1.0,
+        "net_price": 1.0,
+        "net_price_to_income_ratio": 1.0,
+        "financial_aid_discount_rate": 1.0,
+        "unmet_financial_need_gap": 1.0,
+        "engagement_velocity": 1.0
+      },
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-23",
+      "description": "Wrong type: boolean literal sent for a numeric field (bool is rejected even though it's technically an int subclass)",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "R1 Research",
+        "is_in_state": true,
+        "student_aid_index": 1.0,
+        "adjusted_gross_income": 1.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.0,
+        "sat_act_percentile": 50.0,
+        "cost_of_attendance": 1.0,
+        "miles_from_campus": 1.0,
+        "fafsa_month_sin": 0.0,
+        "fafsa_month_cos": 1.0,
+        "demonstrated_interest": 1.0,
+        "merit_scholarship_amt": 1.0,
+        "need_grant_amt": 1.0,
+        "net_price": 1.0,
+        "net_price_to_income_ratio": 1.0,
+        "financial_aid_discount_rate": 1.0,
+        "unmet_financial_need_gap": 1.0,
+        "engagement_velocity": 1.0
+      },
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-24",
+      "description": "Unknown institutional_tier category not seen during training",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "Ivy League",
+        "is_in_state": 0,
+        "student_aid_index": 1.0,
+        "adjusted_gross_income": 1.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.0,
+        "sat_act_percentile": 50.0,
+        "cost_of_attendance": 1.0,
+        "miles_from_campus": 1.0,
+        "fafsa_month_sin": 0.0,
+        "fafsa_month_cos": 1.0,
+        "demonstrated_interest": 1.0,
+        "merit_scholarship_amt": 1.0,
+        "need_grant_amt": 1.0,
+        "net_price": 1.0,
+        "net_price_to_income_ratio": 1.0,
+        "financial_aid_discount_rate": 1.0,
+        "unmet_financial_need_gap": 1.0,
+        "engagement_velocity": 1.0
+      },
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-25",
+      "description": "Unknown urban_centric_locale category not seen during training",
+      "payload": {
+        "urban_centric_locale": "Metropolis",
+        "institutional_tier": "R1 Research",
+        "is_in_state": 0,
+        "student_aid_index": 1.0,
+        "adjusted_gross_income": 1.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.0,
+        "sat_act_percentile": 50.0,
+        "cost_of_attendance": 1.0,
+        "miles_from_campus": 1.0,
+        "fafsa_month_sin": 0.0,
+        "fafsa_month_cos": 1.0,
+        "demonstrated_interest": 1.0,
+        "merit_scholarship_amt": 1.0,
+        "need_grant_amt": 1.0,
+        "net_price": 1.0,
+        "net_price_to_income_ratio": 1.0,
+        "financial_aid_discount_rate": 1.0,
+        "unmet_financial_need_gap": 1.0,
+        "engagement_velocity": 1.0
+      },
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-26",
+      "description": "Request body is a JSON array, not a JSON object",
+      "payload": [
+        1,
+        2,
+        3
+      ],
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-27",
+      "description": "Request body is valid JSON but an empty object",
+      "payload": {},
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-28",
+      "description": "Request body is not valid JSON at all",
+      "payload": "not json",
+      "raw_payload": "literal",
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    },
+    {
+      "id": "TC-29",
+      "description": "sat_act_percentile sent as a non-numeric string instead of a number or null",
+      "payload": {
+        "urban_centric_locale": "City",
+        "institutional_tier": "R1 Research",
+        "is_in_state": 0,
+        "student_aid_index": 1.0,
+        "adjusted_gross_income": 1.0,
+        "first_gen": 0,
+        "pell_eligible": 0,
+        "hs_gpa": 3.0,
+        "sat_act_percentile": "not-submitted",
+        "cost_of_attendance": 1.0,
+        "miles_from_campus": 1.0,
+        "fafsa_month_sin": 0.0,
+        "fafsa_month_cos": 1.0,
+        "demonstrated_interest": 1.0,
+        "merit_scholarship_amt": 1.0,
+        "need_grant_amt": 1.0,
+        "net_price": 1.0,
+        "net_price_to_income_ratio": 1.0,
+        "financial_aid_discount_rate": 1.0,
+        "unmet_financial_need_gap": 1.0,
+        "engagement_velocity": 1.0
+      },
+      "expect_status": 400,
+      "expect_fields": [
+        "error"
+      ]
+    }
+  ],
+  "relational_checks": [
+    {
+      "id": "RC-01",
+      "description": "Higher demonstrated interest (TC-16) should score at least as high as an otherwise-identical low-interest applicant (TC-17), within a noise tolerance.",
+      "higher_id": "TC-16",
+      "lower_id": "TC-17",
+      "tolerance": 0.03
+    }
+  ]
+}

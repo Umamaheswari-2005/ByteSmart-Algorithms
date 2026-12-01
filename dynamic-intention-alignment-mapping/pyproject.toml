@@ -1,0 +1,20 @@
+[project]
+name = "dynamic-intention-alignment-mapping"
+version = "1.0.0"
+description = "DIAM: predicts whether a student's academic path will be Aligned, At Risk or Misaligned next term (FastAPI)."
+requires-python = ">=3.12"
+dependencies = [
+    # API
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    # data + model: pinned to the versions your server already installed,
+    # so model/model.pkl loads exactly as it was trained
+    "numpy==2.5.3",
+    "pandas==3.0.6",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+]
+
+[tool.uv]
+# this is an application, not a package to be built and installed
+package = false

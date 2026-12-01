@@ -1,0 +1,22 @@
+{
+  "test_with_history": {
+    "macro_roc_auc": 0.777904525242557,
+    "macro_f1": 0.4758973451953316,
+    "balanced_accuracy": 0.5424193164123283,
+    "accuracy": 0.6339259259259259,
+    "high_recall": 0.6828571428571428,
+    "high_precision": 0.27855477855477856,
+    "high_roc_auc": 0.8355672963400236,
+    "capture_top10pct_high": 0.4114285714285714
+  },
+  "test_no_history": {
+    "macro_roc_auc": 0.7738703286459946,
+    "macro_f1": 0.4634688093577897,
+    "balanced_accuracy": 0.5342428918629106,
+    "accuracy": 0.6300740740740741,
+    "high_recall": 0.6871428571428572,
+    "high_precision": 0.26722222222222225,
+    "high_roc_auc": 0.8281332939787485,
+    "capture_top10pct_high": 0.4114285714285714
+  }
+}

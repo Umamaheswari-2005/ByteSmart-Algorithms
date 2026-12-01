@@ -1,0 +1,5 @@
+source_dataset,rows_before,rows_after,missing_key_rows_removed,duplicates_removed
+software_skills.csv,31821,31821,0,0
+essential_skills.csv,18200,18200,0,0
+Transferable Skills.xlsx,45500,45500,0,0
+corporate-partnership-alignment-engine-ml-algorithm-company-dataset.csv,95521,95521,0,0

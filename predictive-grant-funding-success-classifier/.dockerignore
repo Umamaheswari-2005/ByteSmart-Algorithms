@@ -1,0 +1,16 @@
+.git
+.gitignore
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+notebooks/
+build_notebooks.py
+*.log
+grant_funding_synthetic_dataset.csv
+yield_model_pipeline.pkl
+app.py

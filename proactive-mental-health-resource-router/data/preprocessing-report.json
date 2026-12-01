@@ -1,0 +1,1660 @@
+{
+  "project": "Proactive Mental Health Resource Router",
+  "generated_at_utc": "2026-10-29T06:38:35.932303+00:00",
+  "input_directory": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data",
+  "output_directory": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data",
+  "purpose": "Clean and validate source CSV datasets separately.",
+  "limitations": [
+    "The three datasets have different schemas.",
+    "The datasets are processed separately, not concatenated.",
+    "These datasets alone do not provide labelled resource recommendation outcomes.",
+    "This script does not train or evaluate a recommendation model.",
+    "This tool is intended for resource navigation, not mental health diagnosis."
+  ],
+  "datasets": {
+    "mental_health2425v8in.csv": {
+      "input_rows": 579,
+      "input_columns": 118,
+      "output_rows": 579,
+      "output_columns": 118,
+      "duplicate_rows_removed": 0,
+      "missing_values_before_deduplication": {
+        "acha_services_1": 181,
+        "acha_services_2": 185,
+        "acha_services_3": 184,
+        "international": 1,
+        "race_1": 211,
+        "race_2": 524,
+        "race_3": 507,
+        "race_4": 458,
+        "race_5": 570,
+        "race_6": 575
+      },
+      "missing_values_after_cleaning": {
+        "acha_services_1": 181,
+        "acha_services_2": 185,
+        "acha_services_3": 184,
+        "international": 1,
+        "race_1": 211,
+        "race_2": 524,
+        "race_3": 507,
+        "race_4": 458,
+        "race_5": 570,
+        "race_6": 575
+      },
+      "constant_columns_for_review": [
+        "race_1",
+        "race_2",
+        "race_3",
+        "race_4",
+        "race_5",
+        "race_6"
+      ],
+      "columns": [
+        {
+          "column_name": "year_1",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 28
+        },
+        {
+          "column_name": "state_1",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 48
+        },
+        {
+          "column_name": "general_health",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "phq9_1",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_2",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_3",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_4",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_5",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_6",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_7",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_8",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_9",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_1NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_2NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_3NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_4NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_5NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_6 NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_7NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_8NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_9NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "phq9_COMP",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 28
+        },
+        {
+          "column_name": "phq9_severity",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "gad7_1",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_2",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_3",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_4",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_5",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_6",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_7",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_1NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_2NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_3NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_4NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_5NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_6NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_7NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "gad7_COMP",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 22
+        },
+        {
+          "column_name": "gad7_severity",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "acha_12months_times_1",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "acha_12months_times_2",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "acha_12months_times_3",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "acha_12months_times_4",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "acha_12months_times_5",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "acha_12months_times_6",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "acha_12months_times_7",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "acha_depression",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_services_1",
+          "data_type": "string",
+          "non_missing_values": 398,
+          "missing_values": 181,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_services_2",
+          "data_type": "string",
+          "non_missing_values": 394,
+          "missing_values": 185,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_services_3",
+          "data_type": "string",
+          "non_missing_values": 395,
+          "missing_values": 184,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_1",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_2",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_3",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_4",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_5",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_6",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_7",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_8",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_9",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_10",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_11",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_12",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_13",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_14",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_15",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_16",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_17",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_18",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_19",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_20",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_21",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_22",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_23",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_24",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_25",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_26",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_27",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_28",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_29",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_1NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_2NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_3NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_4NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_5NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_6NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_7NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_8NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_9NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_10NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_11NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_12NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_13NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_14NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_15NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_16NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_17NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_18NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_19NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_20NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_21NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_22NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_23NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_24NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_25NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_26NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_27NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_28NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_29NUM",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "acha_12months_any_comp",
+          "data_type": "int64",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 13
+        },
+        {
+          "column_name": "sex",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "fulltime",
+          "data_type": "string",
+          "non_missing_values": 579,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "international",
+          "data_type": "string",
+          "non_missing_values": 578,
+          "missing_values": 1,
+          "unique_values": 2
+        },
+        {
+          "column_name": "race_1",
+          "data_type": "string",
+          "non_missing_values": 368,
+          "missing_values": 211,
+          "unique_values": 1
+        },
+        {
+          "column_name": "race_2",
+          "data_type": "string",
+          "non_missing_values": 55,
+          "missing_values": 524,
+          "unique_values": 1
+        },
+        {
+          "column_name": "race_3",
+          "data_type": "string",
+          "non_missing_values": 72,
+          "missing_values": 507,
+          "unique_values": 1
+        },
+        {
+          "column_name": "race_4",
+          "data_type": "string",
+          "non_missing_values": 121,
+          "missing_values": 458,
+          "unique_values": 1
+        },
+        {
+          "column_name": "race_5",
+          "data_type": "string",
+          "non_missing_values": 9,
+          "missing_values": 570,
+          "unique_values": 1
+        },
+        {
+          "column_name": "race_6",
+          "data_type": "string",
+          "non_missing_values": 4,
+          "missing_values": 575,
+          "unique_values": 1
+        }
+      ],
+      "cleaning_actions": [
+        "Trimmed whitespace from column names.",
+        "Trimmed whitespace from text values.",
+        "Converted empty text values to missing values.",
+        "Removed 0 exact duplicate rows, keeping the first occurrence.",
+        "Did not fill or impute missing values.",
+        "Did not create synthetic rows or columns.",
+        "Did not merge the three datasets.",
+        "Did not automatically remove constant columns."
+      ],
+      "source_file": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data/mental_health2425v8in.csv",
+      "output_file": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data/mental_health2425v8in-cleaned.csv",
+      "source_column_names": [
+        "year_1",
+        "state_1",
+        "general_health",
+        "phq9_1",
+        "phq9_2",
+        "phq9_3",
+        "phq9_4",
+        "phq9_5",
+        "phq9_6",
+        "phq9_7",
+        "phq9_8",
+        "phq9_9",
+        "phq9_1NUM",
+        "phq9_2NUM",
+        "phq9_3NUM",
+        "phq9_4NUM",
+        "phq9_5NUM",
+        "phq9_6 NUM",
+        "phq9_7NUM",
+        "phq9_8NUM",
+        "phq9_9NUM",
+        "phq9_COMP",
+        "phq9_severity",
+        "gad7_1",
+        "gad7_2",
+        "gad7_3",
+        "gad7_4",
+        "gad7_5",
+        "gad7_6",
+        "gad7_7",
+        "gad7_1NUM",
+        "gad7_2NUM",
+        "gad7_3NUM",
+        "gad7_4NUM",
+        "gad7_5NUM",
+        "gad7_6NUM",
+        "gad7_7NUM",
+        "gad7_COMP",
+        "gad7_severity",
+        "acha_12months_times_1",
+        "acha_12months_times_2",
+        "acha_12months_times_3",
+        "acha_12months_times_4",
+        "acha_12months_times_5",
+        "acha_12months_times_6",
+        "acha_12months_times_7",
+        "acha_depression",
+        "acha_services_1",
+        "acha_services_2",
+        "acha_services_3",
+        "acha_12months_any_1",
+        "acha_12months_any_2",
+        "acha_12months_any_3",
+        "acha_12months_any_4",
+        "acha_12months_any_5",
+        "acha_12months_any_6",
+        "acha_12months_any_7",
+        "acha_12months_any_8",
+        "acha_12months_any_9",
+        "acha_12months_any_10",
+        "acha_12months_any_11",
+        "acha_12months_any_12",
+        "acha_12months_any_13",
+        "acha_12months_any_14",
+        "acha_12months_any_15",
+        "acha_12months_any_16",
+        "acha_12months_any_17",
+        "acha_12months_any_18",
+        "acha_12months_any_19",
+        "acha_12months_any_20",
+        "acha_12months_any_21",
+        "acha_12months_any_22",
+        "acha_12months_any_23",
+        "acha_12months_any_24",
+        "acha_12months_any_25",
+        "acha_12months_any_26",
+        "acha_12months_any_27",
+        "acha_12months_any_28",
+        "acha_12months_any_29",
+        "acha_12months_any_1NUM",
+        "acha_12months_any_2NUM",
+        "acha_12months_any_3NUM",
+        "acha_12months_any_4NUM",
+        "acha_12months_any_5NUM",
+        "acha_12months_any_6NUM",
+        "acha_12months_any_7NUM",
+        "acha_12months_any_8NUM",
+        "acha_12months_any_9NUM",
+        "acha_12months_any_10NUM",
+        "acha_12months_any_11NUM",
+        "acha_12months_any_12NUM",
+        "acha_12months_any_13NUM",
+        "acha_12months_any_14NUM",
+        "acha_12months_any_15NUM",
+        "acha_12months_any_16NUM",
+        "acha_12months_any_17NUM",
+        "acha_12months_any_18NUM",
+        "acha_12months_any_19NUM",
+        "acha_12months_any_20NUM",
+        "acha_12months_any_21NUM",
+        "acha_12months_any_22NUM",
+        "acha_12months_any_23NUM",
+        "acha_12months_any_24NUM",
+        "acha_12months_any_25NUM",
+        "acha_12months_any_26NUM",
+        "acha_12months_any_27NUM",
+        "acha_12months_any_28NUM",
+        "acha_12months_any_29NUM",
+        "acha_12months_any_comp",
+        "sex",
+        "fulltime",
+        "international",
+        "race_1",
+        "race_2",
+        "race_3",
+        "race_4",
+        "race_5",
+        "race_6"
+      ],
+      "output_column_names": [
+        "year_1",
+        "state_1",
+        "general_health",
+        "phq9_1",
+        "phq9_2",
+        "phq9_3",
+        "phq9_4",
+        "phq9_5",
+        "phq9_6",
+        "phq9_7",
+        "phq9_8",
+        "phq9_9",
+        "phq9_1NUM",
+        "phq9_2NUM",
+        "phq9_3NUM",
+        "phq9_4NUM",
+        "phq9_5NUM",
+        "phq9_6 NUM",
+        "phq9_7NUM",
+        "phq9_8NUM",
+        "phq9_9NUM",
+        "phq9_COMP",
+        "phq9_severity",
+        "gad7_1",
+        "gad7_2",
+        "gad7_3",
+        "gad7_4",
+        "gad7_5",
+        "gad7_6",
+        "gad7_7",
+        "gad7_1NUM",
+        "gad7_2NUM",
+        "gad7_3NUM",
+        "gad7_4NUM",
+        "gad7_5NUM",
+        "gad7_6NUM",
+        "gad7_7NUM",
+        "gad7_COMP",
+        "gad7_severity",
+        "acha_12months_times_1",
+        "acha_12months_times_2",
+        "acha_12months_times_3",
+        "acha_12months_times_4",
+        "acha_12months_times_5",
+        "acha_12months_times_6",
+        "acha_12months_times_7",
+        "acha_depression",
+        "acha_services_1",
+        "acha_services_2",
+        "acha_services_3",
+        "acha_12months_any_1",
+        "acha_12months_any_2",
+        "acha_12months_any_3",
+        "acha_12months_any_4",
+        "acha_12months_any_5",
+        "acha_12months_any_6",
+        "acha_12months_any_7",
+        "acha_12months_any_8",
+        "acha_12months_any_9",
+        "acha_12months_any_10",
+        "acha_12months_any_11",
+        "acha_12months_any_12",
+        "acha_12months_any_13",
+        "acha_12months_any_14",
+        "acha_12months_any_15",
+        "acha_12months_any_16",
+        "acha_12months_any_17",
+        "acha_12months_any_18",
+        "acha_12months_any_19",
+        "acha_12months_any_20",
+        "acha_12months_any_21",
+        "acha_12months_any_22",
+        "acha_12months_any_23",
+        "acha_12months_any_24",
+        "acha_12months_any_25",
+        "acha_12months_any_26",
+        "acha_12months_any_27",
+        "acha_12months_any_28",
+        "acha_12months_any_29",
+        "acha_12months_any_1NUM",
+        "acha_12months_any_2NUM",
+        "acha_12months_any_3NUM",
+        "acha_12months_any_4NUM",
+        "acha_12months_any_5NUM",
+        "acha_12months_any_6NUM",
+        "acha_12months_any_7NUM",
+        "acha_12months_any_8NUM",
+        "acha_12months_any_9NUM",
+        "acha_12months_any_10NUM",
+        "acha_12months_any_11NUM",
+        "acha_12months_any_12NUM",
+        "acha_12months_any_13NUM",
+        "acha_12months_any_14NUM",
+        "acha_12months_any_15NUM",
+        "acha_12months_any_16NUM",
+        "acha_12months_any_17NUM",
+        "acha_12months_any_18NUM",
+        "acha_12months_any_19NUM",
+        "acha_12months_any_20NUM",
+        "acha_12months_any_21NUM",
+        "acha_12months_any_22NUM",
+        "acha_12months_any_23NUM",
+        "acha_12months_any_24NUM",
+        "acha_12months_any_25NUM",
+        "acha_12months_any_26NUM",
+        "acha_12months_any_27NUM",
+        "acha_12months_any_28NUM",
+        "acha_12months_any_29NUM",
+        "acha_12months_any_comp",
+        "sex",
+        "fulltime",
+        "international",
+        "race_1",
+        "race_2",
+        "race_3",
+        "race_4",
+        "race_5",
+        "race_6"
+      ]
+    },
+    "Data_cleaned.csv": {
+      "input_rows": 300,
+      "input_columns": 31,
+      "output_rows": 300,
+      "output_columns": 31,
+      "duplicate_rows_removed": 0,
+      "missing_values_before_deduplication": {},
+      "missing_values_after_cleaning": {},
+      "constant_columns_for_review": [],
+      "columns": [
+        {
+          "column_name": "Q Number",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 300
+        },
+        {
+          "column_name": "Age",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 11
+        },
+        {
+          "column_name": "Gender",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Type_of_residence",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Current_CGPA",
+          "data_type": "float64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 94
+        },
+        {
+          "column_name": "Financial_stress_level",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Discipline_Program",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 7
+        },
+        {
+          "column_name": "Current_Study_Year",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "Current_stress_level",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Depression_level",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Anxiety_level",
+          "data_type": "int64",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Overwhelmed_by_academic_workload",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Used_counseling_services",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Family_history_of_health_issues",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Strength_of_social_support",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Focus_on_academic_tasks",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Average_sleep_duration_per_night",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "Bedtime_on_regular_nights",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "Sleep_quality",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Difficulty_falling_asleep",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Use_of_electronic_devices_before_bed",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Night_time_caffeine_consumption",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Daytime_sleepiness_during_classes",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "Hours_spent_daily_on_academic_activities",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        },
+        {
+          "column_name": "Physical_activity_per_week",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Diet_quality",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Smoking_or_substance_use",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "Chronic_illness",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Awareness_of_recommended_sleep",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Skipped_class_due_to_poor_sleep_or_stress",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "Impact_of_stress_on_academic_performance",
+          "data_type": "string",
+          "non_missing_values": 300,
+          "missing_values": 0,
+          "unique_values": 5
+        }
+      ],
+      "cleaning_actions": [
+        "Trimmed whitespace from column names.",
+        "Trimmed whitespace from text values.",
+        "Converted empty text values to missing values.",
+        "Removed 0 exact duplicate rows, keeping the first occurrence.",
+        "Did not fill or impute missing values.",
+        "Did not create synthetic rows or columns.",
+        "Did not merge the three datasets.",
+        "Did not automatically remove constant columns."
+      ],
+      "source_file": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data/Data_cleaned.csv",
+      "output_file": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data/Data_cleaned-cleaned.csv",
+      "source_column_names": [
+        "Q Number",
+        "Age",
+        "Gender",
+        "Type_of_residence",
+        "Current_CGPA",
+        "Financial_stress_level",
+        "Discipline_Program",
+        "Current_Study_Year",
+        "Current_stress_level",
+        "Depression_level",
+        "Anxiety_level",
+        "Overwhelmed_by_academic_workload",
+        "Used_counseling_services",
+        "Family_history_of_health_issues",
+        "Strength_of_social_support",
+        "Focus_on_academic_tasks",
+        "Average_sleep_duration_per_night",
+        "Bedtime_on_regular_nights",
+        "Sleep_quality",
+        "Difficulty_falling_asleep",
+        "Use_of_electronic_devices_before_bed",
+        "Night_time_caffeine_consumption",
+        "Daytime_sleepiness_during_classes",
+        "Hours_spent_daily_on_academic_activities",
+        "Physical_activity_per_week",
+        "Diet_quality",
+        "Smoking_or_substance_use",
+        "Chronic_illness",
+        "Awareness_of_recommended_sleep",
+        "Skipped_class_due_to_poor_sleep_or_stress",
+        "Impact_of_stress_on_academic_performance"
+      ],
+      "output_column_names": [
+        "Q Number",
+        "Age",
+        "Gender",
+        "Type_of_residence",
+        "Current_CGPA",
+        "Financial_stress_level",
+        "Discipline_Program",
+        "Current_Study_Year",
+        "Current_stress_level",
+        "Depression_level",
+        "Anxiety_level",
+        "Overwhelmed_by_academic_workload",
+        "Used_counseling_services",
+        "Family_history_of_health_issues",
+        "Strength_of_social_support",
+        "Focus_on_academic_tasks",
+        "Average_sleep_duration_per_night",
+        "Bedtime_on_regular_nights",
+        "Sleep_quality",
+        "Difficulty_falling_asleep",
+        "Use_of_electronic_devices_before_bed",
+        "Night_time_caffeine_consumption",
+        "Daytime_sleepiness_during_classes",
+        "Hours_spent_daily_on_academic_activities",
+        "Physical_activity_per_week",
+        "Diet_quality",
+        "Smoking_or_substance_use",
+        "Chronic_illness",
+        "Awareness_of_recommended_sleep",
+        "Skipped_class_due_to_poor_sleep_or_stress",
+        "Impact_of_stress_on_academic_performance"
+      ]
+    },
+    "StressLevelDataset.csv": {
+      "input_rows": 1100,
+      "input_columns": 21,
+      "output_rows": 1100,
+      "output_columns": 21,
+      "duplicate_rows_removed": 0,
+      "missing_values_before_deduplication": {},
+      "missing_values_after_cleaning": {},
+      "constant_columns_for_review": [],
+      "columns": [
+        {
+          "column_name": "anxiety_level",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 22
+        },
+        {
+          "column_name": "self_esteem",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 31
+        },
+        {
+          "column_name": "mental_health_history",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 2
+        },
+        {
+          "column_name": "depression",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 28
+        },
+        {
+          "column_name": "headache",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "blood_pressure",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 3
+        },
+        {
+          "column_name": "sleep_quality",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "breathing_problem",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "noise_level",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "living_conditions",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "safety",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "basic_needs",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "academic_performance",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "study_load",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "teacher_student_relationship",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "future_career_concerns",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "social_support",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 4
+        },
+        {
+          "column_name": "peer_pressure",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "extracurricular_activities",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "bullying",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 6
+        },
+        {
+          "column_name": "stress_level",
+          "data_type": "int64",
+          "non_missing_values": 1100,
+          "missing_values": 0,
+          "unique_values": 3
+        }
+      ],
+      "cleaning_actions": [
+        "Trimmed whitespace from column names.",
+        "Trimmed whitespace from text values.",
+        "Converted empty text values to missing values.",
+        "Removed 0 exact duplicate rows, keeping the first occurrence.",
+        "Did not fill or impute missing values.",
+        "Did not create synthetic rows or columns.",
+        "Did not merge the three datasets.",
+        "Did not automatically remove constant columns."
+      ],
+      "source_file": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data/StressLevelDataset.csv",
+      "output_file": "/home/zora/algorithms/Proactive-Mental-Health-Resource-Router/data/StressLevelDataset-cleaned.csv",
+      "source_column_names": [
+        "anxiety_level",
+        "self_esteem",
+        "mental_health_history",
+        "depression",
+        "headache",
+        "blood_pressure",
+        "sleep_quality",
+        "breathing_problem",
+        "noise_level",
+        "living_conditions",
+        "safety",
+        "basic_needs",
+        "academic_performance",
+        "study_load",
+        "teacher_student_relationship",
+        "future_career_concerns",
+        "social_support",
+        "peer_pressure",
+        "extracurricular_activities",
+        "bullying",
+        "stress_level"
+      ],
+      "output_column_names": [
+        "anxiety_level",
+        "self_esteem",
+        "mental_health_history",
+        "depression",
+        "headache",
+        "blood_pressure",
+        "sleep_quality",
+        "breathing_problem",
+        "noise_level",
+        "living_conditions",
+        "safety",
+        "basic_needs",
+        "academic_performance",
+        "study_load",
+        "teacher_student_relationship",
+        "future_career_concerns",
+        "social_support",
+        "peer_pressure",
+        "extracurricular_activities",
+        "bullying",
+        "stress_level"
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,9 @@
+institution_id,institution_name,institution_type,state_code,locale,term_system,grade_range,timezone
+INST-01,Prairie Hills High School,Private High School,WA,Suburb,Semester,09-12,America/Los_Angeles
+INST-02,Redwood High School,Public High School,WA,Suburb,Semester,09-12,America/Los_Angeles
+INST-03,Brookside High School,Public High School,NC,Town,Semester,09-12,America/New_York
+INST-04,Northgate High School,Private High School,TX,Town,Semester,09-12,America/Chicago
+INST-05,Westfield Community College,Community College,IL,City,Quarter,Undergraduate,America/Chicago
+INST-06,Summit State University,Public 4-Year College,PA,City,Semester,Undergraduate,America/New_York
+INST-07,Riverbend College,Private 4-Year College,TX,City,Quarter,Undergraduate,America/Chicago
+INST-08,Mesa Verde Community College,Community College,FL,Suburb,Semester,Undergraduate,America/New_York

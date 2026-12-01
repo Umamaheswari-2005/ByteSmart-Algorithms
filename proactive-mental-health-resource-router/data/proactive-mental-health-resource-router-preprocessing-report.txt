@@ -1,0 +1,61 @@
+=== Resource files (catalogue + matching rules) ===
+  written: Proactive-Mental-Health-Resource-Router-resource-catalogue.json
+  written: Proactive-Mental-Health-Resource-Router-matching-rules.json
+  Next step: python model/Proactive-Mental-Health-Resource-Router-recommender.py
+
+=== Preprocessing: mental_health2425v8in.csv ===
+--- Profile: mental_health2425v8in.csv ---
+Rows x columns: 579 x 118
+Duplicate rows: 0
+Columns with missing values: 10 (total missing cells: 3396)
+    acha_services_1: 181
+    acha_services_2: 185
+    acha_services_3: 184
+    international: 1
+    race_1: 211
+    race_2: 524
+    race_3: 507
+    race_4: 458
+    race_5: 570
+    race_6: 575
+Column types: {'str': 69, 'int64': 49}
+Source: Braghieri, Levy & Makarin (2022), 'Data and Code for: Social Media and Mental Health', ICPSR/OPEN, doi 10.3886/E175582V1. Population: US college students (stated in the guidebook).
+--- Codebook vs actual data (differences are documentation problems) ---
+  MISMATCH fulltime: codebook {'No': 520, 'Yes': 59} | data {'Yes': 520, 'No': 59}
+  MISMATCH acha_depression: codebook {'No': 379, 'Yes': 201} | data {'No': 378, 'Yes': 201}
+  MISMATCH acha_services_1: codebook {'No': 62, 'Yes': 336, 'NA': 181} | data {'No': 336, 'NA': 181, 'Yes': 62}
+  MISMATCH acha_services_2: codebook {'No': 83, 'Yes': 311, 'NA': 185} | data {'No': 311, 'NA': 185, 'Yes': 83}
+  MISMATCH acha_services_3: codebook {'No': 273, 'Yes': 123, 'NA': 183} | data {'No': 273, 'NA': 184, 'Yes': 122}
+--- Coding check ---
+PHQ-9 item values found: [0, 1, 2, 3]  (guidebook text says 1-4; codebook table says 0-3)
+Sum of the 9 PHQ-9 numeric items equals phq9_COMP in 100% of rows -> the data really use 0-3 coding.
+--- Selected columns and what they mean ---
+  phq9_3 / phq9_3NUM: Trouble falling or staying asleep, or sleeping too much (last 2 weeks)  -> sleep_difficulty
+  gad7_2 / gad7_2NUM: Not being able to stop or control worrying (last 2 weeks)  -> worry_control
+  gad7_4 / gad7_4NUM: Trouble relaxing (last 2 weeks)  -> difficulty_relaxing
+  acha_12months_times_2: Felt overwhelmed by all you had to do (times in last 12 months)  -> academic_overwhelm (different scale)
+--- Deliberately excluded ---
+  year_1, state_1, sex, race_*, international, fulltime: demographic or sensitive; not needed to route resources (and codebook counts for 'fulltime' are swapped).
+  phq9_9, phq9_9NUM, acha_12months_times_6/7: self-harm / suicide items: need a separate, professionally reviewed safeguarding workflow, not a resource router.
+  phq9_COMP, phq9_severity, gad7_COMP, gad7_severity: severity bands would invite clinical thresholds.
+  acha_depression, acha_services_*, acha_12months_any_*: diagnosis / treatment history; sensitive and skip-logic is inconsistent.
+--- Distributions of kept columns ---
+  phq9_3: {'Several days': 213, 'More than half of the days': 143, 'Not at all': 130, 'Nearly every day': 93}
+  gad7_2: {'Several days': 195, 'Not at all': 180, 'More than half of the days': 114, 'Nearly every day': 90}
+  gad7_4: {'Several days': 233, 'Not at all': 137, 'More than half of the days': 118, 'Nearly every day': 91}
+  acha_12months_times_2: {'11 or more times': 270, '9-10 times': 72, '7-8 times': 60, '5-6 times': 55, '3-4 times': 52, '1-2 times': 41, 'Never': 29}
+Missing values in kept columns: 0 (none replaced; missing would stay <NA>, not 0)
+--- Rule coverage on the primary dataset (descriptive only; NOT validation, NOT labels) ---
+  RULE-FREQ-SLEEP: response 'more than half the days' or higher in 236/579 rows (40.8%)
+  RULE-FREQ-RELAX: response 'more than half the days' or higher in 209/579 rows (36.1%)
+  RULE-FREQ-WORRY: response 'more than half the days' or higher in 204/579 rows (35.2%)
+  RULE-FREQ-ACADEMIC: the ACHA item uses a different scale; '11 or more times' in 270/579 (46.6%). The router's 4-level question is only an adaptation of it.
+  Reading: these rules would fire for a large share of this sample, so they are broad, not selective.
+--- Remaining data-quality issues (not fixed, only flagged) ---
+  * Guidebook says 1-4 coding; data use 0-3 (confirmed via composite scores).
+  * codebook.docx: PHQ-9 item 7 lists code 4 and item 8 lists codes 1,2,2,3 (typos).
+  * Codebook counts for fulltime and acha_services_1/2 are swapped (see MISMATCH lines).
+  * acha_12months_any_comp has an extreme value (28 of 29 conditions in one row); kept, flagged, unused.
+  * The sleep item also covers 'sleeping too much', so it is not a pure insomnia measure.
+  * Survey measures symptoms, not resource needs; no resource labels exist.
+Saved cleaned dataset: data/Proactive-Mental-Health-Resource-Router-cleaned-dataset.csv (579 rows x 9 columns)

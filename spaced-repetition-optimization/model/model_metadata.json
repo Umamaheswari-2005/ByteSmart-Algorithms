@@ -1,0 +1,27 @@
+{
+  "created_at_utc": "2026-11-27T14:01:01Z",
+  "data_file": "/home/zora/algorithms/spaced-repetition-optimization/data/training.csv",
+  "data_rows": 68923,
+  "features": {
+    "regressor": [
+      "previous_assessment_score_pct",
+      "items_attempted",
+      "empirical_difficulty"
+    ],
+    "classifier": [
+      "days_since_last_review",
+      "previous_assessment_score_pct",
+      "items_attempted",
+      "empirical_difficulty"
+    ]
+  },
+  "target": "days_since_last_review",
+  "label": "recall_success",
+  "model_format": "pickle",
+  "note": "The available dataset contains the previous review gap, not the actual next-review interval. The regressor therefore learns historical gap as a proxy.",
+  "holdout_metrics": {
+    "interval_mae_days": 5.509,
+    "recall_accuracy_pct": 68.9,
+    "recall_auc": 0.7684243778529998
+  }
+}

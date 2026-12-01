@@ -1,0 +1,2001 @@
+student_id,entry_term,entry_program,entry_degree_level,major_area,first_time_student,transfer_student,prior_credits_accepted,institution_type,typical_enrollment_status
+S00001,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00002,2023-Fall,BS-DS,Bachelor,DS,0,1,12,Public 4-year,Full-Time
+S00003,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00004,2024-Spring,BS-CS,Bachelor,CS,0,1,18,Public 2-year,Full-Time
+S00005,2023-Fall,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Full-Time
+S00006,2024-Fall,AS-IT,Associate,IT,0,1,45,Public 4-year,Full-Time
+S00007,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00008,2024-Spring,BS-IT,Bachelor,IT,0,1,12,Private nonprofit 4-year,Part-Time
+S00009,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00010,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00011,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00012,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00013,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S00014,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Full-Time
+S00015,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00016,2024-Spring,AS-IT,Associate,IT,0,1,12,Public 2-year,Part-Time
+S00017,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00018,2024-Spring,AS-IT,Associate,IT,0,1,15,Public 4-year,Full-Time
+S00019,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S00020,2023-Fall,BS-CS,Bachelor,CS,0,1,18,Public 2-year,Full-Time
+S00021,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00022,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00023,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00024,2024-Fall,AS-BUS,Associate,BUS,0,1,24,Private nonprofit 4-year,Full-Time
+S00025,2023-Fall,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Part-Time
+S00026,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00027,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00028,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00029,2024-Spring,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S00030,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Full-Time
+S00031,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00032,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00033,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00034,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00035,2023-Fall,BS-CS,Bachelor,CS,0,1,15,Private nonprofit 4-year,Full-Time
+S00036,2023-Fall,BA-BUS,Bachelor,BUS,0,1,30,Public 2-year,Part-Time
+S00037,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00038,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S00039,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00040,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00041,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00042,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00043,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00044,2024-Spring,AS-BUS,Associate,BUS,0,1,30,Public 2-year,Part-Time
+S00045,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00046,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00047,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00048,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00049,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00050,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00051,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00052,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00053,2023-Fall,AS-IT,Associate,IT,0,1,24,Private nonprofit 4-year,Full-Time
+S00054,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00055,2023-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 2-year,Full-Time
+S00056,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00057,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00058,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00059,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00060,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00061,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00062,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00063,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00064,2024-Fall,BS-IT,Bachelor,IT,0,1,12,Private nonprofit 4-year,Full-Time
+S00065,2024-Spring,BS-CS,Bachelor,CS,0,1,60,Public 2-year,Full-Time
+S00066,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00067,2024-Fall,AS-IT,Associate,IT,0,1,12,Private nonprofit 4-year,Full-Time
+S00068,2023-Fall,AS-BUS,Associate,BUS,0,1,12,Private nonprofit 4-year,Full-Time
+S00069,2024-Spring,AS-IT,Associate,IT,0,1,24,Public 4-year,Full-Time
+S00070,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00071,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00072,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00073,2024-Spring,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Full-Time
+S00074,2024-Spring,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00075,2024-Spring,BA-BUS,Bachelor,BUS,0,1,30,Public 4-year,Part-Time
+S00076,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00077,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00078,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00079,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00080,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00081,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00082,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00083,2024-Fall,AS-IT,Associate,IT,0,1,15,Public 4-year,Part-Time
+S00084,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00085,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00086,2024-Spring,CERT-IT,Certificate,IT,0,1,30,Public 4-year,Full-Time
+S00087,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00088,2024-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 4-year,Full-Time
+S00089,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00090,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00091,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00092,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00093,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00094,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00095,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00096,2024-Fall,BA-BUS,Bachelor,BUS,0,1,30,Public 4-year,Part-Time
+S00097,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00098,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00099,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00100,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 2-year,Full-Time
+S00101,2024-Spring,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Part-Time
+S00102,2024-Spring,BA-BUS,Bachelor,BUS,0,1,60,Public 4-year,Full-Time
+S00103,2024-Fall,BS-IT,Bachelor,IT,0,1,18,Private nonprofit 4-year,Full-Time
+S00104,2023-Fall,CERT-IT,Certificate,IT,0,1,12,Public 4-year,Full-Time
+S00105,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00106,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00107,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00108,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00109,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00110,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00111,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00112,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00113,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00114,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00115,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00116,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00117,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00118,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00119,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Part-Time
+S00120,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00121,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00122,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00123,2024-Spring,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00124,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00125,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00126,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00127,2024-Fall,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Full-Time
+S00128,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00129,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00130,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00131,2024-Spring,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Full-Time
+S00132,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00133,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00134,2023-Fall,AS-IT,Associate,IT,0,1,36,Private nonprofit 4-year,Full-Time
+S00135,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00136,2024-Fall,AS-IT,Associate,IT,0,1,60,Public 2-year,Part-Time
+S00137,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00138,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00139,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00140,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00141,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00142,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00143,2023-Fall,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S00144,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00145,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00146,2023-Fall,AS-IT,Associate,IT,0,1,30,Public 4-year,Part-Time
+S00147,2024-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 2-year,Full-Time
+S00148,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00149,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00150,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00151,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00152,2023-Fall,BS-IT,Bachelor,IT,0,1,15,Public 4-year,Full-Time
+S00153,2024-Spring,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Part-Time
+S00154,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00155,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00156,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00157,2023-Fall,BS-CS,Bachelor,CS,0,1,30,Private nonprofit 4-year,Full-Time
+S00158,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00159,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00160,2024-Fall,BS-DS,Bachelor,DS,0,1,12,Public 4-year,Full-Time
+S00161,2024-Fall,BS-CS,Bachelor,CS,0,1,15,Public 2-year,Full-Time
+S00162,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00163,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 2-year,Full-Time
+S00164,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00165,2024-Spring,BA-BUS,Bachelor,BUS,0,1,12,Public 4-year,Full-Time
+S00166,2024-Fall,BS-CS,Bachelor,CS,0,1,12,Private nonprofit 4-year,Full-Time
+S00167,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00168,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00169,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S00170,2023-Fall,AS-IT,Associate,IT,0,1,18,Public 4-year,Part-Time
+S00171,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00172,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00173,2023-Fall,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S00174,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00175,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00176,2024-Fall,AS-IT,Associate,IT,0,1,36,Private nonprofit 4-year,Full-Time
+S00177,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00178,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00179,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 2-year,Part-Time
+S00180,2024-Fall,BS-CS,Bachelor,CS,0,1,18,Private nonprofit 4-year,Full-Time
+S00181,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00182,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00183,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00184,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00185,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00186,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00187,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00188,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00189,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00190,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00191,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00192,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00193,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00194,2023-Fall,BA-BUS,Bachelor,BUS,0,1,30,Private nonprofit 4-year,Full-Time
+S00195,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Full-Time
+S00196,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00197,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00198,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00199,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00200,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00201,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00202,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00203,2023-Fall,BS-CS,Bachelor,CS,0,1,60,Public 2-year,Full-Time
+S00204,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00205,2024-Fall,BS-DS,Bachelor,DS,0,1,36,Public 4-year,Full-Time
+S00206,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00207,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00208,2023-Fall,BS-DS,Bachelor,DS,0,1,18,Public 4-year,Full-Time
+S00209,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00210,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00211,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00212,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00213,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Part-Time
+S00214,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00215,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00216,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00217,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Part-Time
+S00218,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00219,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00220,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00221,2024-Fall,BA-BUS,Bachelor,BUS,0,1,45,Private nonprofit 4-year,Full-Time
+S00222,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00223,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00224,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00225,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00226,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00227,2024-Fall,BS-DS,Bachelor,DS,0,1,12,Public 2-year,Part-Time
+S00228,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00229,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00230,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00231,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00232,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00233,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00234,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00235,2023-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 4-year,Part-Time
+S00236,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00237,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00238,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00239,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S00240,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00241,2023-Fall,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Full-Time
+S00242,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00243,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00244,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00245,2024-Fall,BS-DS,Bachelor,DS,0,1,60,Public 2-year,Full-Time
+S00246,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00247,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00248,2024-Fall,BS-DS,Bachelor,DS,0,1,18,Public 4-year,Full-Time
+S00249,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00250,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00251,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00252,2024-Spring,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S00253,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00254,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00255,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00256,2023-Fall,AS-IT,Associate,IT,0,1,36,Public 4-year,Full-Time
+S00257,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00258,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00259,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00260,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00261,2024-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Part-Time
+S00262,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00263,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00264,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00265,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00266,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00267,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00268,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00269,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Private nonprofit 4-year,Part-Time
+S00270,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S00271,2024-Spring,BS-CS,Bachelor,CS,0,1,24,Public 4-year,Full-Time
+S00272,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00273,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00274,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00275,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00276,2024-Fall,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Part-Time
+S00277,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00278,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00279,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00280,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00281,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00282,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00283,2023-Fall,BS-IT,Bachelor,IT,0,1,12,Public 2-year,Part-Time
+S00284,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00285,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00286,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00287,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00288,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00289,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Private nonprofit 4-year,Full-Time
+S00290,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00291,2023-Fall,BS-DS,Bachelor,DS,0,1,30,Public 2-year,Full-Time
+S00292,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00293,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00294,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00295,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00296,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00297,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00298,2023-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Full-Time
+S00299,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00300,2024-Fall,AS-IT,Associate,IT,0,1,60,Public 2-year,Part-Time
+S00301,2023-Fall,BS-CS,Bachelor,CS,0,1,12,Public 4-year,Part-Time
+S00302,2024-Fall,AS-IT,Associate,IT,0,1,60,Public 2-year,Part-Time
+S00303,2024-Spring,BA-BUS,Bachelor,BUS,0,1,45,Public 2-year,Full-Time
+S00304,2024-Fall,BS-IT,Bachelor,IT,0,1,15,Public 4-year,Full-Time
+S00305,2024-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 4-year,Full-Time
+S00306,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00307,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00308,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00309,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00310,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00311,2024-Fall,BA-BUS,Bachelor,BUS,0,1,24,Public 4-year,Full-Time
+S00312,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00313,2023-Fall,BS-CS,Bachelor,CS,0,1,15,Public 4-year,Part-Time
+S00314,2024-Fall,AS-IT,Associate,IT,0,1,45,Private nonprofit 4-year,Full-Time
+S00315,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S00316,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00317,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00318,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00319,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00320,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00321,2024-Spring,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Full-Time
+S00322,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00323,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00324,2024-Spring,BS-IT,Bachelor,IT,0,1,45,Public 2-year,Full-Time
+S00325,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00326,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00327,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00328,2024-Spring,BS-DS,Bachelor,DS,0,1,60,Private nonprofit 4-year,Full-Time
+S00329,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00330,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00331,2024-Fall,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Part-Time
+S00332,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00333,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00334,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00335,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00336,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00337,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00338,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00339,2024-Spring,AS-IT,Associate,IT,0,1,18,Public 2-year,Full-Time
+S00340,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S00341,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Part-Time
+S00342,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00343,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00344,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00345,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00346,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00347,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00348,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00349,2023-Fall,BS-DS,Bachelor,DS,0,1,12,Public 4-year,Full-Time
+S00350,2024-Spring,BS-CS,Bachelor,CS,0,1,60,Public 4-year,Full-Time
+S00351,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00352,2024-Spring,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Part-Time
+S00353,2024-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 4-year,Full-Time
+S00354,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00355,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00356,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00357,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00358,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00359,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00360,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00361,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00362,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00363,2023-Fall,BS-DS,Bachelor,DS,0,1,60,Public 2-year,Part-Time
+S00364,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00365,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00366,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00367,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00368,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00369,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00370,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S00371,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00372,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00373,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00374,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00375,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00376,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00377,2024-Spring,AS-BUS,Associate,BUS,0,1,45,Public 2-year,Part-Time
+S00378,2024-Spring,BS-DS,Bachelor,DS,0,1,30,Public 2-year,Part-Time
+S00379,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00380,2024-Spring,AS-IT,Associate,IT,0,1,24,Private nonprofit 4-year,Full-Time
+S00381,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00382,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00383,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Full-Time
+S00384,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S00385,2024-Fall,BS-DS,Bachelor,DS,0,1,45,Public 2-year,Full-Time
+S00386,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00387,2023-Fall,AS-IT,Associate,IT,0,1,15,Public 2-year,Full-Time
+S00388,2023-Fall,CERT-IT,Certificate,IT,0,1,36,Public 4-year,Full-Time
+S00389,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00390,2023-Fall,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Part-Time
+S00391,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00392,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00393,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00394,2023-Fall,AS-IT,Associate,IT,0,1,36,Public 4-year,Part-Time
+S00395,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00396,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00397,2024-Spring,BA-BUS,Bachelor,BUS,0,1,15,Public 4-year,Full-Time
+S00398,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S00399,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00400,2024-Spring,CERT-IT,Certificate,IT,0,1,15,Public 2-year,Full-Time
+S00401,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00402,2023-Fall,AS-IT,Associate,IT,0,1,30,Public 4-year,Part-Time
+S00403,2023-Fall,BA-BUS,Bachelor,BUS,0,1,24,Private nonprofit 4-year,Full-Time
+S00404,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00405,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00406,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00407,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00408,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00409,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00410,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00411,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00412,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00413,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00414,2024-Spring,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Part-Time
+S00415,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00416,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00417,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00418,2024-Fall,BS-DS,Bachelor,DS,0,1,36,Private nonprofit 4-year,Full-Time
+S00419,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00420,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00421,2024-Spring,BA-BUS,Bachelor,BUS,0,1,18,Public 4-year,Part-Time
+S00422,2024-Fall,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Part-Time
+S00423,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00424,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00425,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00426,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S00427,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00428,2023-Fall,BA-BUS,Bachelor,BUS,0,1,36,Public 4-year,Full-Time
+S00429,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S00430,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00431,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00432,2023-Fall,AS-BUS,Associate,BUS,0,1,18,Public 4-year,Full-Time
+S00433,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00434,2024-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Full-Time
+S00435,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00436,2024-Fall,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S00437,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00438,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00439,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00440,2024-Fall,AS-IT,Associate,IT,0,1,15,Public 2-year,Full-Time
+S00441,2024-Fall,BS-DS,Bachelor,DS,0,1,45,Public 4-year,Full-Time
+S00442,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00443,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00444,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00445,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00446,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00447,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00448,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00449,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00450,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00451,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00452,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00453,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00454,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00455,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00456,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00457,2024-Fall,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Full-Time
+S00458,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00459,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00460,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00461,2023-Fall,BS-IT,Bachelor,IT,0,1,12,Public 4-year,Full-Time
+S00462,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00463,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00464,2024-Spring,BA-BUS,Bachelor,BUS,0,1,36,Public 4-year,Full-Time
+S00465,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Part-Time
+S00466,2024-Fall,AS-BUS,Associate,BUS,0,1,24,Public 4-year,Part-Time
+S00467,2024-Spring,BS-IT,Bachelor,IT,0,1,60,Private nonprofit 4-year,Full-Time
+S00468,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00469,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00470,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00471,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00472,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00473,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00474,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00475,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00476,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00477,2024-Spring,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Part-Time
+S00478,2024-Spring,BS-CS,Bachelor,CS,0,1,24,Public 2-year,Part-Time
+S00479,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00480,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00481,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00482,2024-Spring,AS-BUS,Associate,BUS,0,1,12,Public 4-year,Full-Time
+S00483,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00484,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00485,2024-Fall,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Full-Time
+S00486,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00487,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00488,2024-Spring,BS-IT,Bachelor,IT,0,1,60,Private nonprofit 4-year,Full-Time
+S00489,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00490,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00491,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Part-Time
+S00492,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00493,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00494,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00495,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00496,2024-Spring,BS-CS,Bachelor,CS,0,1,18,Public 2-year,Part-Time
+S00497,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00498,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00499,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00500,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00501,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00502,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00503,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00504,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00505,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00506,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00507,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00508,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00509,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00510,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00511,2023-Fall,BS-CS,Bachelor,CS,0,1,45,Public 2-year,Part-Time
+S00512,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00513,2024-Fall,BS-CS,Bachelor,CS,0,1,12,Public 4-year,Full-Time
+S00514,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00515,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00516,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00517,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00518,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00519,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00520,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00521,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00522,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00523,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00524,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00525,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00526,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00527,2024-Fall,BS-DS,Bachelor,DS,0,1,60,Public 4-year,Part-Time
+S00528,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00529,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00530,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00531,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00532,2024-Fall,AS-IT,Associate,IT,0,1,15,Public 4-year,Full-Time
+S00533,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00534,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00535,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00536,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Part-Time
+S00537,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00538,2023-Fall,AS-IT,Associate,IT,0,1,15,Public 2-year,Part-Time
+S00539,2024-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Part-Time
+S00540,2023-Fall,CERT-IT,Certificate,IT,0,1,12,Public 2-year,Full-Time
+S00541,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00542,2024-Fall,AS-IT,Associate,IT,0,1,15,Public 4-year,Full-Time
+S00543,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00544,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00545,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00546,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00547,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00548,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00549,2024-Fall,AS-IT,Associate,IT,0,1,30,Public 2-year,Full-Time
+S00550,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00551,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00552,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00553,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00554,2024-Fall,BS-DS,Bachelor,DS,0,1,24,Public 4-year,Full-Time
+S00555,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00556,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00557,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00558,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00559,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00560,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00561,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00562,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00563,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00564,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00565,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00566,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00567,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00568,2023-Fall,AS-IT,Associate,IT,0,1,18,Public 2-year,Part-Time
+S00569,2024-Fall,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Full-Time
+S00570,2024-Fall,CERT-IT,Certificate,IT,0,1,18,Public 2-year,Part-Time
+S00571,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00572,2024-Spring,BA-BUS,Bachelor,BUS,0,1,60,Public 4-year,Full-Time
+S00573,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S00574,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00575,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00576,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00577,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00578,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00579,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00580,2023-Fall,BS-IT,Bachelor,IT,0,1,12,Public 4-year,Full-Time
+S00581,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00582,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00583,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00584,2024-Fall,BS-DS,Bachelor,DS,0,1,15,Public 4-year,Full-Time
+S00585,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00586,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00587,2024-Spring,AS-IT,Associate,IT,0,1,12,Public 4-year,Part-Time
+S00588,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00589,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00590,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00591,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00592,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00593,2024-Spring,BS-IT,Bachelor,IT,0,1,15,Public 4-year,Full-Time
+S00594,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00595,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S00596,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00597,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00598,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00599,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00600,2024-Spring,AS-IT,Associate,IT,0,1,24,Public 4-year,Part-Time
+S00601,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00602,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00603,2023-Fall,AS-BUS,Associate,BUS,0,1,30,Public 4-year,Part-Time
+S00604,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00605,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00606,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00607,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00608,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00609,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00610,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00611,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00612,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S00613,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00614,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00615,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00616,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00617,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00618,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00619,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00620,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Part-Time
+S00621,2024-Spring,AS-IT,Associate,IT,0,1,60,Public 4-year,Full-Time
+S00622,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S00623,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00624,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00625,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00626,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00627,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00628,2023-Fall,BS-IT,Bachelor,IT,0,1,60,Private nonprofit 4-year,Full-Time
+S00629,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S00630,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00631,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00632,2024-Fall,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S00633,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00634,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00635,2024-Spring,CERT-IT,Certificate,IT,0,1,45,Public 2-year,Part-Time
+S00636,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00637,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Part-Time
+S00638,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00639,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Part-Time
+S00640,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00641,2024-Spring,AS-IT,Associate,IT,0,1,45,Public 2-year,Full-Time
+S00642,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00643,2024-Fall,BS-IT,Bachelor,IT,0,1,15,Public 4-year,Full-Time
+S00644,2024-Fall,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S00645,2023-Fall,BS-DS,Bachelor,DS,0,1,45,Public 2-year,Full-Time
+S00646,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00647,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00648,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00649,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00650,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00651,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00652,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00653,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00654,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00655,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00656,2024-Spring,BS-DS,Bachelor,DS,0,1,30,Public 4-year,Full-Time
+S00657,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00658,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00659,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S00660,2024-Fall,BS-CS,Bachelor,CS,0,1,60,Private nonprofit 4-year,Part-Time
+S00661,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00662,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00663,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00664,2024-Fall,BA-BUS,Bachelor,BUS,0,1,24,Public 2-year,Full-Time
+S00665,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00666,2024-Spring,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Full-Time
+S00667,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00668,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00669,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00670,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00671,2023-Fall,BS-IT,Bachelor,IT,0,1,18,Public 2-year,Full-Time
+S00672,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00673,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00674,2023-Fall,CERT-IT,Certificate,IT,0,1,45,Public 4-year,Full-Time
+S00675,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00676,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00677,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00678,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00679,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00680,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00681,2024-Fall,BS-CS,Bachelor,CS,0,1,60,Public 4-year,Full-Time
+S00682,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00683,2024-Spring,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Full-Time
+S00684,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00685,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00686,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00687,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00688,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00689,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00690,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00691,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00692,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00693,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00694,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00695,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00696,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00697,2024-Spring,BS-IT,Bachelor,IT,0,1,12,Public 4-year,Full-Time
+S00698,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00699,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00700,2023-Fall,AS-IT,Associate,IT,0,1,12,Private nonprofit 4-year,Part-Time
+S00701,2024-Spring,AS-BUS,Associate,BUS,0,1,60,Public 4-year,Full-Time
+S00702,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00703,2023-Fall,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Full-Time
+S00704,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00705,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00706,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00707,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S00708,2023-Fall,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Full-Time
+S00709,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00710,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00711,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00712,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00713,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00714,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00715,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00716,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00717,2024-Spring,BS-CS,Bachelor,CS,0,1,12,Public 4-year,Part-Time
+S00718,2024-Fall,AS-IT,Associate,IT,0,1,18,Public 2-year,Full-Time
+S00719,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00720,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00721,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00722,2024-Fall,AS-IT,Associate,IT,0,1,15,Public 4-year,Part-Time
+S00723,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00724,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00725,2023-Fall,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S00726,2023-Fall,AS-IT,Associate,IT,0,1,36,Public 4-year,Part-Time
+S00727,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00728,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00729,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00730,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00731,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00732,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00733,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00734,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00735,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00736,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00737,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S00738,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00739,2024-Fall,BA-BUS,Bachelor,BUS,0,1,30,Private nonprofit 4-year,Full-Time
+S00740,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00741,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00742,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00743,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00744,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00745,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00746,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00747,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00748,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00749,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00750,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00751,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00752,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00753,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00754,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00755,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00756,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00757,2024-Spring,AS-BUS,Associate,BUS,0,1,15,Public 4-year,Full-Time
+S00758,2024-Fall,BS-CS,Bachelor,CS,0,1,24,Public 4-year,Part-Time
+S00759,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00760,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00761,2023-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 4-year,Part-Time
+S00762,2023-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Full-Time
+S00763,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00764,2024-Spring,AS-IT,Associate,IT,0,1,45,Public 4-year,Full-Time
+S00765,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00766,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00767,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00768,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00769,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00770,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00771,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00772,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00773,2024-Spring,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Full-Time
+S00774,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00775,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00776,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00777,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00778,2023-Fall,AS-IT,Associate,IT,0,1,18,Public 4-year,Full-Time
+S00779,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00780,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00781,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00782,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00783,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00784,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00785,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00786,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00787,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00788,2023-Fall,AS-IT,Associate,IT,0,1,15,Public 2-year,Full-Time
+S00789,2024-Fall,BS-IT,Bachelor,IT,0,1,12,Public 4-year,Full-Time
+S00790,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00791,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00792,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00793,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00794,2024-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 4-year,Part-Time
+S00795,2024-Spring,BS-CS,Bachelor,CS,0,1,45,Public 2-year,Full-Time
+S00796,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00797,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00798,2024-Fall,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Full-Time
+S00799,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00800,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00801,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00802,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00803,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00804,2024-Spring,BS-CS,Bachelor,CS,0,1,30,Public 4-year,Part-Time
+S00805,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00806,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00807,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00808,2023-Fall,BS-CS,Bachelor,CS,0,1,18,Public 4-year,Part-Time
+S00809,2024-Spring,AS-IT,Associate,IT,0,1,24,Public 2-year,Full-Time
+S00810,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S00811,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00812,2023-Fall,AS-IT,Associate,IT,0,1,24,Private nonprofit 4-year,Full-Time
+S00813,2023-Fall,BS-CS,Bachelor,CS,0,1,60,Public 2-year,Full-Time
+S00814,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00815,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00816,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S00817,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S00818,2024-Spring,BS-IT,Bachelor,IT,0,1,15,Public 4-year,Full-Time
+S00819,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00820,2023-Fall,BA-BUS,Bachelor,BUS,0,1,12,Private nonprofit 4-year,Full-Time
+S00821,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00822,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00823,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00824,2024-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Full-Time
+S00825,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00826,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00827,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00828,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00829,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00830,2024-Spring,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Full-Time
+S00831,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00832,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00833,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00834,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00835,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00836,2024-Fall,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Full-Time
+S00837,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00838,2024-Fall,BS-CS,Bachelor,CS,0,1,24,Public 2-year,Full-Time
+S00839,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00840,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00841,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00842,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S00843,2023-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 4-year,Full-Time
+S00844,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00845,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00846,2024-Spring,CERT-IT,Certificate,IT,0,1,24,Public 4-year,Full-Time
+S00847,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00848,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00849,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S00850,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00851,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00852,2024-Spring,CERT-IT,Certificate,IT,0,1,60,Public 4-year,Full-Time
+S00853,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S00854,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00855,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00856,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00857,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00858,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00859,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00860,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00861,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00862,2024-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S00863,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00864,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00865,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00866,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00867,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00868,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00869,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00870,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00871,2024-Fall,AS-IT,Associate,IT,0,1,18,Public 2-year,Full-Time
+S00872,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00873,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00874,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00875,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00876,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00877,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00878,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00879,2023-Fall,AS-IT,Associate,IT,0,1,18,Private nonprofit 4-year,Full-Time
+S00880,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S00881,2023-Fall,CERT-IT,Certificate,IT,0,1,30,Public 4-year,Part-Time
+S00882,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00883,2024-Fall,BA-BUS,Bachelor,BUS,0,1,24,Public 4-year,Full-Time
+S00884,2023-Fall,BS-CS,Bachelor,CS,0,1,12,Private nonprofit 4-year,Full-Time
+S00885,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00886,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00887,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00888,2024-Fall,CERT-IT,Certificate,IT,0,1,30,Public 4-year,Part-Time
+S00889,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00890,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00891,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S00892,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00893,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00894,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00895,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00896,2023-Fall,BA-BUS,Bachelor,BUS,0,1,12,Public 4-year,Full-Time
+S00897,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00898,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00899,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00900,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00901,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00902,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00903,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00904,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00905,2024-Spring,BS-DS,Bachelor,DS,0,1,36,Public 4-year,Full-Time
+S00906,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S00907,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00908,2024-Spring,BS-IT,Bachelor,IT,0,1,60,Public 4-year,Part-Time
+S00909,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Full-Time
+S00910,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00911,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00912,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00913,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00914,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00915,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00916,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00917,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S00918,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Full-Time
+S00919,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00920,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S00921,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00922,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00923,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S00924,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00925,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00926,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00927,2024-Fall,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S00928,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00929,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S00930,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00931,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00932,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00933,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S00934,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00935,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00936,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00937,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00938,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Full-Time
+S00939,2024-Spring,BA-BUS,Bachelor,BUS,0,1,36,Public 4-year,Full-Time
+S00940,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S00941,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S00942,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00943,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00944,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00945,2023-Fall,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S00946,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00947,2023-Fall,BS-IT,Bachelor,IT,0,1,36,Private nonprofit 4-year,Full-Time
+S00948,2024-Spring,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Part-Time
+S00949,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00950,2024-Spring,AS-IT,Associate,IT,0,1,18,Public 4-year,Part-Time
+S00951,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00952,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00953,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00954,2024-Spring,AS-IT,Associate,IT,0,1,12,Public 2-year,Full-Time
+S00955,2024-Fall,BS-IT,Bachelor,IT,0,1,60,Public 2-year,Full-Time
+S00956,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00957,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00958,2024-Spring,AS-BUS,Associate,BUS,0,1,18,Public 4-year,Full-Time
+S00959,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00960,2024-Spring,AS-IT,Associate,IT,0,1,60,Public 4-year,Part-Time
+S00961,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00962,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00963,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00964,2024-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 2-year,Part-Time
+S00965,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00966,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S00967,2024-Spring,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00968,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00969,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S00970,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00971,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S00972,2023-Fall,AS-IT,Associate,IT,0,1,12,Public 2-year,Part-Time
+S00973,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00974,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00975,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S00976,2024-Fall,AS-IT,Associate,IT,0,1,60,Public 4-year,Full-Time
+S00977,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S00978,2024-Fall,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Part-Time
+S00979,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00980,2023-Fall,BS-CS,Bachelor,CS,0,1,60,Public 2-year,Full-Time
+S00981,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S00982,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S00983,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00984,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S00985,2023-Fall,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Full-Time
+S00986,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S00987,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S00988,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00989,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00990,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S00991,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S00992,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S00993,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S00994,2024-Spring,BS-CS,Bachelor,CS,0,1,12,Private nonprofit 4-year,Full-Time
+S00995,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S00996,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S00997,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S00998,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S00999,2024-Fall,BS-IT,Bachelor,IT,0,1,36,Public 4-year,Full-Time
+S01000,2024-Spring,AS-IT,Associate,IT,0,1,45,Public 4-year,Full-Time
+S01001,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01002,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01003,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01004,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01005,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01006,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01007,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01008,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01009,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01010,2023-Fall,BS-IT,Bachelor,IT,0,1,15,Public 4-year,Full-Time
+S01011,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01012,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01013,2023-Fall,AS-IT,Associate,IT,0,1,12,Public 4-year,Full-Time
+S01014,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01015,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01016,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01017,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01018,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 2-year,Full-Time
+S01019,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01020,2023-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 2-year,Full-Time
+S01021,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01022,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01023,2024-Spring,BS-DS,Bachelor,DS,0,1,45,Public 4-year,Part-Time
+S01024,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01025,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01026,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01027,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01028,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01029,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01030,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01031,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01032,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01033,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01034,2023-Fall,AS-IT,Associate,IT,0,1,60,Public 4-year,Full-Time
+S01035,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01036,2024-Fall,AS-IT,Associate,IT,0,1,24,Public 4-year,Full-Time
+S01037,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01038,2024-Fall,AS-BUS,Associate,BUS,0,1,60,Public 2-year,Full-Time
+S01039,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01040,2023-Fall,BS-CS,Bachelor,CS,0,1,15,Public 4-year,Full-Time
+S01041,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01042,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01043,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01044,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01045,2023-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 4-year,Full-Time
+S01046,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01047,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01048,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S01049,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 2-year,Full-Time
+S01050,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01051,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01052,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01053,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01054,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01055,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01056,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01057,2024-Fall,BS-CS,Bachelor,CS,0,1,60,Public 4-year,Full-Time
+S01058,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Part-Time
+S01059,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01060,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S01061,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01062,2024-Spring,AS-IT,Associate,IT,0,1,45,Public 4-year,Full-Time
+S01063,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01064,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01065,2024-Fall,BS-CS,Bachelor,CS,0,1,15,Public 4-year,Part-Time
+S01066,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01067,2024-Fall,BS-DS,Bachelor,DS,0,1,30,Public 4-year,Full-Time
+S01068,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01069,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01070,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01071,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01072,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01073,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01074,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01075,2024-Spring,CERT-IT,Certificate,IT,0,1,30,Public 4-year,Part-Time
+S01076,2023-Fall,CERT-IT,Certificate,IT,0,1,18,Public 2-year,Full-Time
+S01077,2023-Fall,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Full-Time
+S01078,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01079,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01080,2023-Fall,BA-BUS,Bachelor,BUS,0,1,18,Public 4-year,Full-Time
+S01081,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01082,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01083,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01084,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01085,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01086,2023-Fall,BS-CS,Bachelor,CS,0,1,24,Public 4-year,Full-Time
+S01087,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01088,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01089,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01090,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01091,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01092,2024-Spring,CERT-IT,Certificate,IT,0,1,24,Public 2-year,Part-Time
+S01093,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01094,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01095,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Part-Time
+S01096,2024-Spring,BS-DS,Bachelor,DS,0,1,24,Public 4-year,Part-Time
+S01097,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01098,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01099,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01100,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01101,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01102,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01103,2024-Spring,BS-CS,Bachelor,CS,0,1,18,Public 2-year,Full-Time
+S01104,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01105,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01106,2023-Fall,AS-BUS,Associate,BUS,0,1,45,Public 4-year,Full-Time
+S01107,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01108,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01109,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01110,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01111,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01112,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01113,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01114,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01115,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01116,2023-Fall,CERT-IT,Certificate,IT,0,1,60,Public 4-year,Part-Time
+S01117,2024-Spring,CERT-IT,Certificate,IT,0,1,18,Public 2-year,Part-Time
+S01118,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01119,2023-Fall,CERT-IT,Certificate,IT,0,1,30,Public 2-year,Part-Time
+S01120,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01121,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01122,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01123,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01124,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01125,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01126,2023-Fall,BS-CS,Bachelor,CS,0,1,24,Public 2-year,Full-Time
+S01127,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01128,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S01129,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01130,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01131,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01132,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01133,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01134,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Full-Time
+S01135,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01136,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01137,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01138,2024-Fall,BS-IT,Bachelor,IT,0,1,60,Public 2-year,Full-Time
+S01139,2024-Fall,BA-BUS,Bachelor,BUS,0,1,24,Public 2-year,Full-Time
+S01140,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01141,2024-Spring,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Full-Time
+S01142,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01143,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01144,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01145,2024-Spring,BA-BUS,Bachelor,BUS,0,1,36,Public 4-year,Part-Time
+S01146,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01147,2024-Fall,AS-IT,Associate,IT,0,1,45,Private nonprofit 4-year,Part-Time
+S01148,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01149,2024-Fall,BS-DS,Bachelor,DS,0,1,36,Public 4-year,Full-Time
+S01150,2023-Fall,AS-IT,Associate,IT,0,1,24,Public 4-year,Part-Time
+S01151,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S01152,2024-Fall,AS-IT,Associate,IT,0,1,45,Public 2-year,Full-Time
+S01153,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01154,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01155,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01156,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01157,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01158,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01159,2023-Fall,BA-BUS,Bachelor,BUS,0,1,30,Public 2-year,Full-Time
+S01160,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01161,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01162,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01163,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01164,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01165,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01166,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01167,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01168,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01169,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01170,2024-Fall,BS-DS,Bachelor,DS,0,1,18,Public 4-year,Part-Time
+S01171,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01172,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Full-Time
+S01173,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01174,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01175,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01176,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01177,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01178,2024-Spring,BS-CS,Bachelor,CS,0,1,15,Public 4-year,Full-Time
+S01179,2024-Spring,BS-CS,Bachelor,CS,0,1,24,Public 4-year,Part-Time
+S01180,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01181,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01182,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01183,2024-Spring,AS-BUS,Associate,BUS,0,1,60,Public 4-year,Full-Time
+S01184,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01185,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01186,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01187,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S01188,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01189,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01190,2023-Fall,BS-DS,Bachelor,DS,0,1,12,Public 2-year,Part-Time
+S01191,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01192,2024-Spring,AS-BUS,Associate,BUS,0,1,12,Public 2-year,Full-Time
+S01193,2024-Fall,AS-BUS,Associate,BUS,0,1,24,Public 4-year,Full-Time
+S01194,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01195,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01196,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01197,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01198,2024-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Part-Time
+S01199,2024-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 2-year,Part-Time
+S01200,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01201,2023-Fall,CERT-IT,Certificate,IT,0,1,18,Public 4-year,Part-Time
+S01202,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01203,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01204,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01205,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01206,2024-Fall,AS-IT,Associate,IT,0,1,24,Public 4-year,Full-Time
+S01207,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01208,2023-Fall,BS-CS,Bachelor,CS,0,1,30,Private nonprofit 4-year,Full-Time
+S01209,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01210,2024-Spring,BS-CS,Bachelor,CS,0,1,15,Public 4-year,Full-Time
+S01211,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01212,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01213,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01214,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01215,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01216,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01217,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01218,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01219,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01220,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01221,2024-Spring,CERT-IT,Certificate,IT,0,1,12,Public 2-year,Full-Time
+S01222,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S01223,2024-Fall,BS-CS,Bachelor,CS,0,1,24,Private nonprofit 4-year,Full-Time
+S01224,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01225,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01226,2024-Spring,BS-IT,Bachelor,IT,0,1,36,Private nonprofit 4-year,Full-Time
+S01227,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01228,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01229,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01230,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01231,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01232,2024-Spring,AS-IT,Associate,IT,0,1,60,Public 2-year,Part-Time
+S01233,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01234,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01235,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01236,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01237,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01238,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01239,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01240,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01241,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01242,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S01243,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01244,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01245,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01246,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01247,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01248,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01249,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01250,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01251,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01252,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01253,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01254,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01255,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01256,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01257,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01258,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01259,2024-Spring,AS-IT,Associate,IT,0,1,12,Public 4-year,Part-Time
+S01260,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01261,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01262,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01263,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01264,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Full-Time
+S01265,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01266,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01267,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01268,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01269,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01270,2023-Fall,AS-IT,Associate,IT,0,1,45,Public 4-year,Full-Time
+S01271,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01272,2023-Fall,BS-DS,Bachelor,DS,0,1,15,Public 2-year,Full-Time
+S01273,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01274,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01275,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01276,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01277,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01278,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01279,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01280,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01281,2024-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 4-year,Full-Time
+S01282,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01283,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01284,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01285,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01286,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01287,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01288,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S01289,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01290,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S01291,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01292,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01293,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01294,2024-Fall,BS-IT,Bachelor,IT,0,1,18,Public 2-year,Full-Time
+S01295,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01296,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01297,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01298,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01299,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01300,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01301,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01302,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01303,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01304,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01305,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01306,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01307,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01308,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01309,2024-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 2-year,Full-Time
+S01310,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01311,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01312,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01313,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01314,2023-Fall,BS-IT,Bachelor,IT,0,1,36,Public 2-year,Full-Time
+S01315,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Full-Time
+S01316,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Part-Time
+S01317,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01318,2024-Fall,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Full-Time
+S01319,2023-Fall,AS-BUS,Associate,BUS,0,1,24,Public 4-year,Full-Time
+S01320,2024-Spring,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S01321,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01322,2024-Fall,BA-BUS,Bachelor,BUS,0,1,36,Public 2-year,Full-Time
+S01323,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01324,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01325,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Part-Time
+S01326,2024-Fall,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S01327,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01328,2024-Fall,BS-DS,Bachelor,DS,0,1,36,Private nonprofit 4-year,Full-Time
+S01329,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01330,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01331,2024-Spring,BS-DS,Bachelor,DS,0,1,60,Private nonprofit 4-year,Full-Time
+S01332,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01333,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01334,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01335,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01336,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01337,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01338,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01339,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01340,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01341,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01342,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01343,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01344,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01345,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01346,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01347,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01348,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01349,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01350,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01351,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01352,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01353,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01354,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S01355,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01356,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01357,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01358,2024-Spring,CERT-IT,Certificate,IT,0,1,12,Public 2-year,Full-Time
+S01359,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01360,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01361,2024-Spring,CERT-IT,Certificate,IT,0,1,15,Public 4-year,Part-Time
+S01362,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Part-Time
+S01363,2024-Fall,BS-IT,Bachelor,IT,0,1,30,Private nonprofit 4-year,Full-Time
+S01364,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01365,2024-Spring,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S01366,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01367,2023-Fall,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Full-Time
+S01368,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01369,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01370,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01371,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01372,2024-Spring,AS-IT,Associate,IT,0,1,60,Public 4-year,Part-Time
+S01373,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01374,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Part-Time
+S01375,2024-Spring,AS-BUS,Associate,BUS,0,1,12,Public 2-year,Full-Time
+S01376,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01377,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01378,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01379,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01380,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Part-Time
+S01381,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01382,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01383,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01384,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01385,2023-Fall,AS-IT,Associate,IT,0,1,24,Public 4-year,Part-Time
+S01386,2024-Spring,CERT-IT,Certificate,IT,0,1,24,Public 4-year,Full-Time
+S01387,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01388,2024-Fall,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Full-Time
+S01389,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01390,2023-Fall,AS-IT,Associate,IT,0,1,12,Public 4-year,Full-Time
+S01391,2024-Spring,BS-CS,Bachelor,CS,0,1,15,Public 2-year,Full-Time
+S01392,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01393,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S01394,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01395,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01396,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01397,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01398,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01399,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01400,2024-Fall,BS-IT,Bachelor,IT,0,1,12,Public 4-year,Part-Time
+S01401,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01402,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01403,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01404,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01405,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01406,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01407,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Part-Time
+S01408,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01409,2024-Spring,AS-BUS,Associate,BUS,0,1,36,Public 4-year,Full-Time
+S01410,2024-Spring,BS-DS,Bachelor,DS,0,1,12,Public 4-year,Full-Time
+S01411,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01412,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01413,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01414,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01415,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01416,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01417,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01418,2024-Fall,AS-IT,Associate,IT,0,1,30,Public 2-year,Full-Time
+S01419,2024-Fall,AS-IT,Associate,IT,0,1,60,Public 4-year,Full-Time
+S01420,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01421,2023-Fall,BS-DS,Bachelor,DS,0,1,18,Public 4-year,Full-Time
+S01422,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01423,2024-Spring,BS-DS,Bachelor,DS,0,1,30,Public 4-year,Full-Time
+S01424,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01425,2024-Fall,BS-DS,Bachelor,DS,0,1,60,Public 2-year,Part-Time
+S01426,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01427,2023-Fall,AS-IT,Associate,IT,0,1,15,Public 4-year,Full-Time
+S01428,2023-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 2-year,Full-Time
+S01429,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01430,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Part-Time
+S01431,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01432,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01433,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01434,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01435,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01436,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01437,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01438,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01439,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01440,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01441,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01442,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01443,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01444,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 2-year,Full-Time
+S01445,2024-Fall,AS-IT,Associate,IT,0,1,24,Public 2-year,Full-Time
+S01446,2024-Fall,CERT-IT,Certificate,IT,0,1,12,Public 2-year,Full-Time
+S01447,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01448,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01449,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01450,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01451,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01452,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01453,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01454,2023-Fall,BS-DS,Bachelor,DS,0,1,36,Private nonprofit 4-year,Full-Time
+S01455,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01456,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S01457,2024-Spring,AS-IT,Associate,IT,0,1,24,Public 4-year,Full-Time
+S01458,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01459,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01460,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01461,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01462,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01463,2023-Fall,AS-IT,Associate,IT,0,1,12,Public 2-year,Full-Time
+S01464,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01465,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01466,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01467,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01468,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01469,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01470,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01471,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01472,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S01473,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01474,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01475,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01476,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01477,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01478,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01479,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01480,2024-Spring,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Part-Time
+S01481,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01482,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01483,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01484,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01485,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01486,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01487,2023-Fall,AS-IT,Associate,IT,0,1,36,Public 4-year,Part-Time
+S01488,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01489,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01490,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01491,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01492,2024-Fall,AS-BUS,Associate,BUS,0,1,15,Private nonprofit 4-year,Part-Time
+S01493,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01494,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01495,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01496,2024-Fall,BS-IT,Bachelor,IT,0,1,15,Private nonprofit 4-year,Full-Time
+S01497,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01498,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01499,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01500,2024-Fall,BS-DS,Bachelor,DS,0,1,15,Public 4-year,Full-Time
+S01501,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01502,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01503,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01504,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01505,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01506,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01507,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01508,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01509,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01510,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01511,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Full-Time
+S01512,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01513,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01514,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01515,2024-Fall,BS-CS,Bachelor,CS,0,1,60,Public 2-year,Full-Time
+S01516,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01517,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01518,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01519,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01520,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01521,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01522,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01523,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01524,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01525,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01526,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01527,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01528,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01529,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01530,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01531,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01532,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01533,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01534,2024-Fall,AS-BUS,Associate,BUS,0,1,36,Private nonprofit 4-year,Part-Time
+S01535,2024-Spring,CERT-IT,Certificate,IT,0,1,24,Private nonprofit 4-year,Part-Time
+S01536,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01537,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01538,2024-Fall,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Full-Time
+S01539,2024-Fall,BS-IT,Bachelor,IT,0,1,45,Public 4-year,Full-Time
+S01540,2024-Fall,BA-BUS,Bachelor,BUS,0,1,45,Public 2-year,Part-Time
+S01541,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01542,2024-Spring,CERT-IT,Certificate,IT,0,1,30,Private nonprofit 4-year,Full-Time
+S01543,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01544,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01545,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01546,2024-Spring,AS-IT,Associate,IT,0,1,15,Public 2-year,Full-Time
+S01547,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01548,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01549,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01550,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01551,2023-Fall,AS-BUS,Associate,BUS,0,1,15,Public 4-year,Full-Time
+S01552,2023-Fall,AS-IT,Associate,IT,0,1,15,Public 2-year,Full-Time
+S01553,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01554,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01555,2024-Spring,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Full-Time
+S01556,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01557,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01558,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01559,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01560,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01561,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01562,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01563,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01564,2023-Fall,AS-IT,Associate,IT,0,1,18,Public 2-year,Full-Time
+S01565,2024-Spring,BA-BUS,Bachelor,BUS,0,1,60,Public 4-year,Full-Time
+S01566,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01567,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01568,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01569,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01570,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01571,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01572,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Part-Time
+S01573,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01574,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01575,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01576,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01577,2023-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 4-year,Full-Time
+S01578,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01579,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01580,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01581,2024-Spring,BS-DS,Bachelor,DS,0,1,30,Public 2-year,Full-Time
+S01582,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01583,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01584,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01585,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01586,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01587,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01588,2023-Fall,BA-BUS,Bachelor,BUS,0,1,30,Public 2-year,Full-Time
+S01589,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01590,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01591,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01592,2024-Fall,AS-IT,Associate,IT,0,1,30,Public 2-year,Full-Time
+S01593,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01594,2024-Spring,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01595,2023-Fall,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Full-Time
+S01596,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01597,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01598,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01599,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01600,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01601,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01602,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01603,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01604,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01605,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01606,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01607,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01608,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01609,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Part-Time
+S01610,2024-Spring,AS-BUS,Associate,BUS,0,1,45,Public 4-year,Part-Time
+S01611,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01612,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01613,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01614,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01615,2024-Fall,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Part-Time
+S01616,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01617,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01618,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01619,2023-Fall,BS-CS,Bachelor,CS,0,1,45,Public 2-year,Full-Time
+S01620,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01621,2024-Fall,AS-IT,Associate,IT,0,1,36,Public 2-year,Part-Time
+S01622,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01623,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Full-Time
+S01624,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Part-Time
+S01625,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01626,2024-Fall,BS-CS,Bachelor,CS,0,1,12,Public 4-year,Part-Time
+S01627,2024-Spring,CERT-IT,Certificate,IT,0,1,45,Public 4-year,Full-Time
+S01628,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01629,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01630,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01631,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01632,2024-Spring,BS-CS,Bachelor,CS,0,1,36,Public 2-year,Part-Time
+S01633,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S01634,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01635,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01636,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01637,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01638,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01639,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01640,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01641,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01642,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01643,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01644,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01645,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01646,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01647,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Part-Time
+S01648,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S01649,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01650,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01651,2024-Fall,BS-DS,Bachelor,DS,0,1,45,Public 4-year,Full-Time
+S01652,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01653,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01654,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01655,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01656,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01657,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01658,2023-Fall,BS-DS,Bachelor,DS,0,1,30,Public 4-year,Full-Time
+S01659,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01660,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01661,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01662,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01663,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01664,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01665,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01666,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01667,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01668,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01669,2024-Spring,AS-IT,Associate,IT,0,1,24,Public 4-year,Full-Time
+S01670,2023-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 2-year,Full-Time
+S01671,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01672,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01673,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01674,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01675,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01676,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01677,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01678,2024-Spring,BS-IT,Bachelor,IT,0,1,18,Public 2-year,Full-Time
+S01679,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01680,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01681,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01682,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01683,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01684,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01685,2024-Fall,BS-IT,Bachelor,IT,0,1,18,Public 2-year,Full-Time
+S01686,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Private nonprofit 4-year,Part-Time
+S01687,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01688,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01689,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01690,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01691,2024-Spring,BS-DS,Bachelor,DS,0,1,36,Private nonprofit 4-year,Full-Time
+S01692,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01693,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01694,2023-Fall,BS-IT,Bachelor,IT,0,1,12,Private nonprofit 4-year,Full-Time
+S01695,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01696,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01697,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01698,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01699,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01700,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Part-Time
+S01701,2024-Fall,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Full-Time
+S01702,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01703,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01704,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01705,2023-Fall,BS-IT,Bachelor,IT,0,1,60,Public 2-year,Part-Time
+S01706,2024-Spring,BS-DS,Bachelor,DS,0,1,60,Public 4-year,Full-Time
+S01707,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01708,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01709,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01710,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01711,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01712,2023-Fall,BA-BUS,Bachelor,BUS,0,1,30,Public 4-year,Part-Time
+S01713,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01714,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01715,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01716,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01717,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01718,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01719,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01720,2024-Spring,BS-CS,Bachelor,CS,0,1,12,Public 2-year,Full-Time
+S01721,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01722,2024-Fall,BA-BUS,Bachelor,BUS,0,1,18,Public 4-year,Full-Time
+S01723,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01724,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01725,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01726,2024-Fall,CERT-IT,Certificate,IT,0,1,24,Private nonprofit 4-year,Full-Time
+S01727,2024-Spring,BS-DS,Bachelor,DS,0,1,36,Public 2-year,Full-Time
+S01728,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01729,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01730,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01731,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01732,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01733,2023-Fall,AS-BUS,Associate,BUS,0,1,24,Public 2-year,Part-Time
+S01734,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01735,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Private nonprofit 4-year,Full-Time
+S01736,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01737,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01738,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01739,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01740,2023-Fall,AS-BUS,Associate,BUS,0,1,60,Public 4-year,Part-Time
+S01741,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01742,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01743,2023-Fall,BS-CS,Bachelor,CS,0,1,30,Public 4-year,Full-Time
+S01744,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01745,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01746,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01747,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01748,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01749,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01750,2024-Fall,BA-BUS,Bachelor,BUS,0,1,60,Public 2-year,Full-Time
+S01751,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01752,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01753,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01754,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01755,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01756,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01757,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01758,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01759,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01760,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01761,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S01762,2024-Spring,BS-IT,Bachelor,IT,0,1,45,Public 2-year,Part-Time
+S01763,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01764,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01765,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01766,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01767,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01768,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01769,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01770,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01771,2024-Spring,BS-CS,Bachelor,CS,0,1,45,Public 4-year,Part-Time
+S01772,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01773,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01774,2024-Fall,BS-CS,Bachelor,CS,0,1,60,Public 4-year,Full-Time
+S01775,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01776,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01777,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01778,2024-Fall,BS-CS,Bachelor,CS,0,1,30,Public 4-year,Part-Time
+S01779,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01780,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01781,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01782,2024-Fall,CERT-IT,Certificate,IT,0,1,15,Public 4-year,Full-Time
+S01783,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01784,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01785,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01786,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01787,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01788,2023-Fall,BS-CS,Bachelor,CS,0,1,12,Public 4-year,Full-Time
+S01789,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01790,2024-Spring,CERT-IT,Certificate,IT,0,1,60,Public 2-year,Full-Time
+S01791,2024-Fall,BS-CS,Bachelor,CS,0,1,36,Public 4-year,Part-Time
+S01792,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01793,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01794,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01795,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01796,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01797,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01798,2024-Fall,BA-BUS,Bachelor,BUS,0,1,36,Private nonprofit 4-year,Full-Time
+S01799,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01800,2024-Spring,BS-IT,Bachelor,IT,0,1,15,Public 2-year,Full-Time
+S01801,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01802,2024-Fall,AS-IT,Associate,IT,0,1,18,Public 4-year,Part-Time
+S01803,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01804,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01805,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01806,2024-Fall,AS-IT,Associate,IT,0,1,12,Public 2-year,Full-Time
+S01807,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01808,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01809,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01810,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01811,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01812,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01813,2024-Fall,BS-DS,Bachelor,DS,0,1,36,Public 2-year,Part-Time
+S01814,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01815,2023-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 4-year,Full-Time
+S01816,2024-Fall,CERT-IT,Certificate,IT,0,1,12,Public 4-year,Full-Time
+S01817,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01818,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01819,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01820,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01821,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01822,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01823,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01824,2023-Fall,CERT-IT,Certificate,IT,0,1,45,Public 4-year,Full-Time
+S01825,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01826,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01827,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01828,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01829,2024-Fall,BS-IT,Bachelor,IT,0,1,30,Public 2-year,Full-Time
+S01830,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01831,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01832,2024-Fall,BS-CS,Bachelor,CS,0,1,24,Public 2-year,Full-Time
+S01833,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Part-Time
+S01834,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01835,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01836,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01837,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01838,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01839,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01840,2023-Fall,BS-CS,Bachelor,CS,0,1,15,Public 2-year,Full-Time
+S01841,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01842,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01843,2024-Spring,BS-CS,Bachelor,CS,0,1,18,Private nonprofit 4-year,Full-Time
+S01844,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01845,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01846,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01847,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01848,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01849,2023-Fall,BA-BUS,Bachelor,BUS,0,1,36,Public 2-year,Part-Time
+S01850,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01851,2023-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Part-Time
+S01852,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01853,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01854,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01855,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01856,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Part-Time
+S01857,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01858,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01859,2023-Fall,AS-IT,Associate,IT,0,1,36,Public 2-year,Part-Time
+S01860,2023-Fall,BA-BUS,Bachelor,BUS,0,1,36,Public 4-year,Full-Time
+S01861,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01862,2024-Fall,AS-IT,Associate,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01863,2023-Fall,CERT-IT,Certificate,IT,0,1,15,Public 4-year,Part-Time
+S01864,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01865,2024-Spring,CERT-IT,Certificate,IT,0,1,12,Public 2-year,Part-Time
+S01866,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01867,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01868,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01869,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01870,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01871,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01872,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01873,2024-Spring,AS-BUS,Associate,BUS,0,1,18,Public 2-year,Full-Time
+S01874,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01875,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01876,2023-Fall,BS-CS,Bachelor,CS,0,1,18,Public 2-year,Part-Time
+S01877,2023-Fall,BS-IT,Bachelor,IT,0,1,36,Public 2-year,Full-Time
+S01878,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01879,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01880,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Private nonprofit 4-year,Full-Time
+S01881,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01882,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01883,2023-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01884,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01885,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Part-Time
+S01886,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01887,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01888,2023-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Full-Time
+S01889,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01890,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01891,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01892,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01893,2023-Fall,BS-IT,Bachelor,IT,0,1,45,Public 2-year,Full-Time
+S01894,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01895,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01896,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01897,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01898,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Part-Time
+S01899,2023-Fall,BS-DS,Bachelor,DS,0,1,15,Private nonprofit 4-year,Full-Time
+S01900,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01901,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01902,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01903,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Part-Time
+S01904,2023-Fall,CERT-IT,Certificate,IT,0,1,24,Private nonprofit 4-year,Part-Time
+S01905,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01906,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01907,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01908,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01909,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01910,2024-Fall,BS-IT,Bachelor,IT,0,1,30,Public 4-year,Full-Time
+S01911,2023-Fall,BS-DS,Bachelor,DS,0,1,45,Public 4-year,Full-Time
+S01912,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01913,2024-Spring,BS-IT,Bachelor,IT,0,1,24,Public 4-year,Part-Time
+S01914,2024-Fall,CERT-IT,Certificate,IT,0,1,18,Public 4-year,Full-Time
+S01915,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01916,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01917,2024-Fall,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01918,2024-Spring,AS-IT,Associate,IT,0,1,24,Private nonprofit 4-year,Part-Time
+S01919,2024-Spring,BS-IT,Bachelor,IT,0,1,12,Public 4-year,Full-Time
+S01920,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01921,2024-Fall,BA-BUS,Bachelor,BUS,0,1,15,Public 2-year,Full-Time
+S01922,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01923,2023-Fall,BS-CS,Bachelor,CS,0,1,60,Public 4-year,Full-Time
+S01924,2023-Fall,BS-CS,Bachelor,CS,0,1,30,Public 4-year,Full-Time
+S01925,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 4-year,Full-Time
+S01926,2023-Fall,AS-BUS,Associate,BUS,0,1,45,Public 4-year,Part-Time
+S01927,2023-Fall,BS-DS,Bachelor,DS,0,1,36,Public 4-year,Full-Time
+S01928,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01929,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01930,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01931,2024-Fall,AS-IT,Associate,IT,0,1,36,Public 4-year,Full-Time
+S01932,2024-Fall,AS-IT,Associate,IT,0,1,18,Public 4-year,Full-Time
+S01933,2024-Spring,BS-DS,Bachelor,DS,0,1,24,Public 4-year,Full-Time
+S01934,2024-Spring,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Full-Time
+S01935,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01936,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01937,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01938,2024-Fall,AS-IT,Associate,IT,0,1,15,Public 4-year,Part-Time
+S01939,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01940,2023-Fall,CERT-IT,Certificate,IT,0,1,18,Public 4-year,Part-Time
+S01941,2024-Fall,AS-BUS,Associate,BUS,1,0,0,Public 2-year,Full-Time
+S01942,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01943,2024-Spring,CERT-IT,Certificate,IT,1,0,0,Public 2-year,Full-Time
+S01944,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01945,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01946,2023-Fall,AS-IT,Associate,IT,0,1,24,Public 4-year,Part-Time
+S01947,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01948,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Full-Time
+S01949,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01950,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01951,2023-Fall,BA-BUS,Bachelor,BUS,0,1,36,Public 4-year,Full-Time
+S01952,2023-Fall,BS-IT,Bachelor,IT,0,1,18,Public 4-year,Full-Time
+S01953,2024-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 4-year,Full-Time
+S01954,2024-Fall,AS-IT,Associate,IT,0,1,12,Public 4-year,Full-Time
+S01955,2024-Spring,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01956,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01957,2024-Spring,AS-IT,Associate,IT,0,1,15,Public 4-year,Part-Time
+S01958,2023-Fall,BS-CS,Bachelor,CS,0,1,18,Public 4-year,Full-Time
+S01959,2023-Fall,AS-IT,Associate,IT,0,1,45,Public 2-year,Full-Time
+S01960,2023-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01961,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01962,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01963,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Private nonprofit 4-year,Full-Time
+S01964,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01965,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01966,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Full-Time
+S01967,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Full-Time
+S01968,2023-Fall,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01969,2024-Spring,BS-DS,Bachelor,DS,1,0,0,Public 2-year,Full-Time
+S01970,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Part-Time
+S01971,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Part-Time
+S01972,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01973,2024-Spring,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S01974,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01975,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01976,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01977,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01978,2023-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01979,2024-Fall,BA-BUS,Bachelor,BUS,0,1,30,Private nonprofit 4-year,Full-Time
+S01980,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Private nonprofit 4-year,Full-Time
+S01981,2023-Fall,BS-IT,Bachelor,IT,0,1,18,Public 2-year,Part-Time
+S01982,2024-Fall,CERT-IT,Certificate,IT,0,1,30,Public 2-year,Full-Time
+S01983,2023-Fall,AS-IT,Associate,IT,0,1,30,Public 2-year,Full-Time
+S01984,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 2-year,Full-Time
+S01985,2024-Fall,AS-IT,Associate,IT,1,0,0,Public 4-year,Full-Time
+S01986,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01987,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01988,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 4-year,Part-Time
+S01989,2024-Spring,AS-IT,Associate,IT,1,0,0,Public 4-year,Part-Time
+S01990,2024-Spring,BS-DS,Bachelor,DS,0,1,30,Public 2-year,Full-Time
+S01991,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time
+S01992,2023-Fall,AS-IT,Associate,IT,0,1,45,Public 2-year,Full-Time
+S01993,2024-Fall,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Full-Time
+S01994,2023-Fall,AS-BUS,Associate,BUS,1,0,0,Public 4-year,Part-Time
+S01995,2024-Fall,BS-DS,Bachelor,DS,1,0,0,Public 4-year,Full-Time
+S01996,2024-Spring,BS-IT,Bachelor,IT,1,0,0,Public 2-year,Part-Time
+S01997,2023-Fall,AS-IT,Associate,IT,1,0,0,Public 2-year,Part-Time
+S01998,2024-Spring,AS-IT,Associate,IT,0,1,30,Public 4-year,Full-Time
+S01999,2023-Fall,BA-BUS,Bachelor,BUS,1,0,0,Public 2-year,Full-Time
+S02000,2024-Fall,BS-CS,Bachelor,CS,1,0,0,Public 4-year,Part-Time

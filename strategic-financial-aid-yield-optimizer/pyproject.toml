@@ -1,0 +1,20 @@
+[project]
+name = "strategic-financial-aid-yield-optimizer"
+version = "0.1.0"
+description = "XGBoost financial-aid yield prediction API (FastAPI + Redis + RabbitMQ)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pandas==3.0.2",
+    "numpy==2.4.4",
+    "scikit-learn==1.8.0",
+    "xgboost==3.4.1",
+    "redis==5.2.1",
+    "pika==1.3.2",
+]
+
+[tool.uv]
+# This is an application, not an installable package - just manage the deps.
+package = false

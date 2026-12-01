@@ -1,0 +1,58 @@
+course_id,course_name,subject_area,credits,course_level,prerequisite_course_id,delivery_mode
+IT101,Introduction to Information Technology,IT,3,100,,Online
+IT110,Computer Applications,IT,3,100,,In Person
+IT120,Networking Fundamentals,IT,3,100,,In Person
+IT201,Systems Analysis,IT,3,200,IT101,In Person
+IT210,Database Fundamentals,IT,3,200,IT101,Online
+IT220,Web Systems,IT,3,200,IT101,Online
+IT301,Cloud Computing,IT,3,300,IT120,Hybrid
+IT310,Information Security,IT,3,300,IT120,In Person
+IT320,IT Project Management,IT,3,300,IT201,In Person
+IT401,Enterprise Systems,IT,3,400,IT201,In Person
+IT410,Advanced Information Security,IT,3,400,IT310,In Person
+IT420,IT Capstone,IT,3,400,IT320,In Person
+CS101,Programming I,CS,3,100,,In Person
+CS120,Computer Science Foundations,CS,3,100,,In Person
+CS201,Programming II,CS,3,200,CS101,Online
+CS210,Data Structures,CS,3,200,CS201,In Person
+CS220,Computer Organization,CS,3,200,CS120,In Person
+CS301,Algorithms,CS,3,300,CS210,Online
+CS310,Operating Systems,CS,3,300,CS220,Hybrid
+CS320,Database Systems,CS,3,300,CS201,In Person
+CS401,Software Engineering,CS,3,400,CS301,Hybrid
+CS410,Computer Networks,CS,3,400,CS220,Online
+CS420,Computer Science Capstone,CS,3,400,CS401,In Person
+DS101,Introduction to Data Science,DS,3,100,,In Person
+DS110,Data Literacy,DS,3,100,,Hybrid
+DS201,Data Wrangling,DS,3,200,DS101,In Person
+DS210,Statistics for Data Science,DS,3,200,MATH201,In Person
+DS220,Python for Data Science,DS,3,200,CS101,In Person
+DS301,Machine Learning,DS,3,300,DS201,Hybrid
+DS310,Data Visualization,DS,3,300,DS201,Online
+DS320,Database Analytics,DS,3,300,DS201,Hybrid
+DS401,Applied Predictive Modeling,DS,3,400,DS301,Online
+DS410,Data Science Capstone,DS,3,400,DS401,In Person
+BUS101,Introduction to Business,BUS,3,100,,Hybrid
+BUS110,Business Communication,BUS,3,100,,In Person
+BUS201,Financial Accounting,BUS,3,200,BUS101,Online
+BUS210,Managerial Accounting,BUS,3,200,BUS201,Hybrid
+BUS220,Principles of Marketing,BUS,3,200,BUS101,Online
+BUS301,Operations Management,BUS,3,300,BUS101,Hybrid
+BUS310,Business Analytics,BUS,3,300,MATH201,Online
+BUS320,Organizational Behavior,BUS,3,300,BUS101,Online
+BUS401,Strategic Management,BUS,3,400,BUS301,In Person
+BUS410,Business Capstone,BUS,3,400,BUS401,In Person
+ENG101,College Writing,GENED,3,100,,In Person
+ENG201,Writing in the Disciplines,GENED,3,200,ENG101,In Person
+MATH101,College Algebra,GENED,3,100,,In Person
+MATH201,Statistics,GENED,4,200,MATH101,In Person
+MATH210,Applied Calculus,GENED,3,200,MATH101,In Person
+SCI101,General Science,GENED,3,100,,Online
+SCI110,Laboratory Science,GENED,4,100,SCI101,In Person
+HIST101,U.S. History,GENED,3,100,,In Person
+COMM101,Public Speaking,GENED,3,100,,In Person
+PSY101,Introduction to Psychology,GENED,3,100,,In Person
+SOC101,Introduction to Sociology,GENED,3,100,,Hybrid
+ART101,Arts and Humanities,GENED,3,100,,Online
+ECON101,Principles of Economics,GENED,3,100,,Online
+ELEC200,General Elective Seminar,ELECTIVE,3,200,,In Person

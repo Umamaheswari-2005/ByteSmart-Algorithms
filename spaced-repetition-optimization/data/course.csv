@@ -1,0 +1,289 @@
+course_id,institution_id,course_title,subject_area,course_level,course_type,credit_value,modality,instructor_id
+INST-01-FA25-ALG1-S1,INST-01,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-01-001
+INST-01-FA25-ALG1-S2,INST-01,Algebra I,Mathematics,Regular,Core,0.5,Online,INS-01-004
+INST-01-FA25-GEOM-S1,INST-01,Honors Geometry,Mathematics,Honors,Core,0.5,In-person,INS-01-015
+INST-01-FA25-GEOM-S2,INST-01,Honors Geometry,Mathematics,Honors,Core,0.5,In-person,INS-01-001
+INST-01-FA25-BIO-S1,INST-01,Honors Biology,Science,Honors,Core,0.5,In-person,INS-01-013
+INST-01-FA25-BIO-S2,INST-01,Honors Biology,Science,Honors,Core,0.5,In-person,INS-01-009
+INST-01-FA25-CHEM-S1,INST-01,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-01-012
+INST-01-FA25-CHEM-S2,INST-01,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-01-011
+INST-01-FA25-ENG10-S1,INST-01,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-01-013
+INST-01-FA25-ENG10-S2,INST-01,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-01-009
+INST-01-FA25-USHIST-S1,INST-01,US History,Social Studies,Regular,Core,0.5,In-person,INS-01-002
+INST-01-FA25-USHIST-S2,INST-01,US History,Social Studies,Regular,Core,0.5,In-person,INS-01-013
+INST-01-FA25-APCALCAB-S1,INST-01,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-01-007
+INST-01-FA25-APCALCAB-S2,INST-01,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-01-002
+INST-01-FA25-APSTAT-S1,INST-01,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-01-015
+INST-01-FA25-APSTAT-S2,INST-01,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-01-007
+INST-01-SP26-ALG1-S1,INST-01,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-01-014
+INST-01-SP26-ALG1-S2,INST-01,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-01-002
+INST-01-SP26-GEOM-S1,INST-01,Honors Geometry,Mathematics,Honors,Core,0.5,In-person,INS-01-011
+INST-01-SP26-GEOM-S2,INST-01,Honors Geometry,Mathematics,Honors,Core,0.5,In-person,INS-01-005
+INST-01-SP26-BIO-S1,INST-01,Honors Biology,Science,Honors,Core,0.5,In-person,INS-01-005
+INST-01-SP26-BIO-S2,INST-01,Honors Biology,Science,Honors,Core,0.5,Hybrid,INS-01-005
+INST-01-SP26-CHEM-S1,INST-01,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-01-011
+INST-01-SP26-CHEM-S2,INST-01,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-01-004
+INST-01-SP26-ENG10-S1,INST-01,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-01-001
+INST-01-SP26-ENG10-S2,INST-01,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-01-005
+INST-01-SP26-USHIST-S1,INST-01,US History,Social Studies,Regular,Core,0.5,In-person,INS-01-007
+INST-01-SP26-USHIST-S2,INST-01,US History,Social Studies,Regular,Core,0.5,In-person,INS-01-004
+INST-01-SP26-APCALCAB-S1,INST-01,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-01-008
+INST-01-SP26-APCALCAB-S2,INST-01,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-01-004
+INST-01-SP26-APSTAT-S1,INST-01,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-01-015
+INST-01-SP26-APSTAT-S2,INST-01,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-01-014
+INST-02-FA25-ALG1-S1,INST-02,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-02-007
+INST-02-FA25-ALG1-S2,INST-02,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-02-009
+INST-02-FA25-GEOM-S1,INST-02,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-02-012
+INST-02-FA25-GEOM-S2,INST-02,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-02-006
+INST-02-FA25-BIO-S1,INST-02,Biology,Science,Regular,Core,0.5,In-person,INS-02-013
+INST-02-FA25-BIO-S2,INST-02,Biology,Science,Regular,Core,0.5,In-person,INS-02-005
+INST-02-FA25-CHEM-S1,INST-02,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-02-012
+INST-02-FA25-CHEM-S2,INST-02,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-02-013
+INST-02-FA25-ENG10-S1,INST-02,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-02-010
+INST-02-FA25-ENG10-S2,INST-02,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-02-001
+INST-02-FA25-USHIST-S1,INST-02,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-02-003
+INST-02-FA25-USHIST-S2,INST-02,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-02-002
+INST-02-FA25-APCALCAB-S1,INST-02,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-02-013
+INST-02-FA25-APCALCAB-S2,INST-02,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-02-011
+INST-02-FA25-APSTAT-S1,INST-02,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-02-015
+INST-02-FA25-APSTAT-S2,INST-02,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-02-006
+INST-02-SP26-ALG1-S1,INST-02,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-02-014
+INST-02-SP26-ALG1-S2,INST-02,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-02-006
+INST-02-SP26-GEOM-S1,INST-02,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-02-012
+INST-02-SP26-GEOM-S2,INST-02,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-02-002
+INST-02-SP26-BIO-S1,INST-02,Biology,Science,Regular,Core,0.5,Hybrid,INS-02-015
+INST-02-SP26-BIO-S2,INST-02,Biology,Science,Regular,Core,0.5,In-person,INS-02-006
+INST-02-SP26-CHEM-S1,INST-02,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-02-014
+INST-02-SP26-CHEM-S2,INST-02,Honors Chemistry,Science,Honors,Core,0.5,In-person,INS-02-008
+INST-02-SP26-ENG10-S1,INST-02,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-02-006
+INST-02-SP26-ENG10-S2,INST-02,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-02-006
+INST-02-SP26-USHIST-S1,INST-02,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-02-009
+INST-02-SP26-USHIST-S2,INST-02,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-02-001
+INST-02-SP26-APCALCAB-S1,INST-02,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-02-015
+INST-02-SP26-APCALCAB-S2,INST-02,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-02-013
+INST-02-SP26-APSTAT-S1,INST-02,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-02-006
+INST-02-SP26-APSTAT-S2,INST-02,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-02-007
+INST-03-FA25-ALG1-S1,INST-03,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-03-012
+INST-03-FA25-ALG1-S2,INST-03,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-03-003
+INST-03-FA25-GEOM-S1,INST-03,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-03-013
+INST-03-FA25-GEOM-S2,INST-03,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-03-008
+INST-03-FA25-BIO-S1,INST-03,Biology,Science,Regular,Core,0.5,In-person,INS-03-013
+INST-03-FA25-BIO-S2,INST-03,Biology,Science,Regular,Core,0.5,In-person,INS-03-009
+INST-03-FA25-CHEM-S1,INST-03,Chemistry,Science,Regular,Core,0.5,In-person,INS-03-015
+INST-03-FA25-CHEM-S2,INST-03,Chemistry,Science,Regular,Core,0.5,In-person,INS-03-005
+INST-03-FA25-ENG10-S1,INST-03,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-03-007
+INST-03-FA25-ENG10-S2,INST-03,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-03-013
+INST-03-FA25-USHIST-S1,INST-03,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-03-008
+INST-03-FA25-USHIST-S2,INST-03,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-03-012
+INST-03-FA25-APCALCAB-S1,INST-03,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-03-013
+INST-03-FA25-APCALCAB-S2,INST-03,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-03-013
+INST-03-FA25-APSTAT-S1,INST-03,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-03-005
+INST-03-FA25-APSTAT-S2,INST-03,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-03-010
+INST-03-SP26-ALG1-S1,INST-03,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-03-014
+INST-03-SP26-ALG1-S2,INST-03,Honors Algebra I,Mathematics,Honors,Core,0.5,In-person,INS-03-004
+INST-03-SP26-GEOM-S1,INST-03,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-03-012
+INST-03-SP26-GEOM-S2,INST-03,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-03-001
+INST-03-SP26-BIO-S1,INST-03,Biology,Science,Regular,Core,0.5,In-person,INS-03-011
+INST-03-SP26-BIO-S2,INST-03,Biology,Science,Regular,Core,0.5,In-person,INS-03-008
+INST-03-SP26-CHEM-S1,INST-03,Chemistry,Science,Regular,Core,0.5,In-person,INS-03-012
+INST-03-SP26-CHEM-S2,INST-03,Chemistry,Science,Regular,Core,0.5,In-person,INS-03-002
+INST-03-SP26-ENG10-S1,INST-03,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-03-009
+INST-03-SP26-ENG10-S2,INST-03,Honors English 10,English Language Arts,Honors,Core,0.5,In-person,INS-03-005
+INST-03-SP26-USHIST-S1,INST-03,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-03-003
+INST-03-SP26-USHIST-S2,INST-03,Honors US History,Social Studies,Honors,Core,0.5,In-person,INS-03-001
+INST-03-SP26-APCALCAB-S1,INST-03,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-03-015
+INST-03-SP26-APCALCAB-S2,INST-03,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-03-014
+INST-03-SP26-APSTAT-S1,INST-03,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-03-015
+INST-03-SP26-APSTAT-S2,INST-03,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-03-014
+INST-04-FA25-ALG1-S1,INST-04,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-04-002
+INST-04-FA25-ALG1-S2,INST-04,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-04-015
+INST-04-FA25-GEOM-S1,INST-04,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-04-004
+INST-04-FA25-GEOM-S2,INST-04,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-04-007
+INST-04-FA25-BIO-S1,INST-04,Biology,Science,Regular,Core,0.5,In-person,INS-04-002
+INST-04-FA25-BIO-S2,INST-04,Biology,Science,Regular,Core,0.5,In-person,INS-04-015
+INST-04-FA25-CHEM-S1,INST-04,Chemistry,Science,Regular,Core,0.5,In-person,INS-04-011
+INST-04-FA25-CHEM-S2,INST-04,Chemistry,Science,Regular,Core,0.5,In-person,INS-04-012
+INST-04-FA25-ENG10-S1,INST-04,English 10,English Language Arts,Regular,Core,0.5,In-person,INS-04-012
+INST-04-FA25-ENG10-S2,INST-04,English 10,English Language Arts,Regular,Core,0.5,In-person,INS-04-012
+INST-04-FA25-USHIST-S1,INST-04,US History,Social Studies,Regular,Core,0.5,In-person,INS-04-013
+INST-04-FA25-USHIST-S2,INST-04,US History,Social Studies,Regular,Core,0.5,In-person,INS-04-010
+INST-04-FA25-APCALCAB-S1,INST-04,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-04-014
+INST-04-FA25-APCALCAB-S2,INST-04,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-04-010
+INST-04-FA25-APSTAT-S1,INST-04,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-04-014
+INST-04-FA25-APSTAT-S2,INST-04,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-04-002
+INST-04-SP26-ALG1-S1,INST-04,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-04-007
+INST-04-SP26-ALG1-S2,INST-04,Algebra I,Mathematics,Regular,Core,0.5,In-person,INS-04-010
+INST-04-SP26-GEOM-S1,INST-04,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-04-014
+INST-04-SP26-GEOM-S2,INST-04,Geometry,Mathematics,Regular,Core,0.5,In-person,INS-04-002
+INST-04-SP26-BIO-S1,INST-04,Biology,Science,Regular,Core,0.5,In-person,INS-04-005
+INST-04-SP26-BIO-S2,INST-04,Biology,Science,Regular,Core,0.5,Hybrid,INS-04-009
+INST-04-SP26-CHEM-S1,INST-04,Chemistry,Science,Regular,Core,0.5,In-person,INS-04-007
+INST-04-SP26-CHEM-S2,INST-04,Chemistry,Science,Regular,Core,0.5,In-person,INS-04-010
+INST-04-SP26-ENG10-S1,INST-04,English 10,English Language Arts,Regular,Core,0.5,In-person,INS-04-012
+INST-04-SP26-ENG10-S2,INST-04,English 10,English Language Arts,Regular,Core,0.5,In-person,INS-04-001
+INST-04-SP26-USHIST-S1,INST-04,US History,Social Studies,Regular,Core,0.5,In-person,INS-04-014
+INST-04-SP26-USHIST-S2,INST-04,US History,Social Studies,Regular,Core,0.5,In-person,INS-04-012
+INST-04-SP26-APCALCAB-S1,INST-04,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-04-010
+INST-04-SP26-APCALCAB-S2,INST-04,AP Calculus AB,Mathematics,AP,Elective,0.5,In-person,INS-04-011
+INST-04-SP26-APSTAT-S1,INST-04,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-04-010
+INST-04-SP26-APSTAT-S2,INST-04,AP Statistics,Mathematics,AP,Elective,0.5,In-person,INS-04-003
+INST-05-FA25-MATH101-S1,INST-05,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-05-011
+INST-05-FA25-MATH101-S2,INST-05,College Algebra,Mathematics,100-level,Core,3.0,Hybrid,INS-05-005
+INST-05-FA25-MATH151-S1,INST-05,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-05-008
+INST-05-FA25-MATH151-S2,INST-05,Calculus I,Mathematics,100-level,Core,4.0,Hybrid,INS-05-009
+INST-05-FA25-STAT201-S1,INST-05,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-05-012
+INST-05-FA25-STAT201-S2,INST-05,Introduction to Statistics,Mathematics,200-level,Core,3.0,Hybrid,INS-05-013
+INST-05-FA25-CHEM111-S1,INST-05,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-05-009
+INST-05-FA25-CHEM111-S2,INST-05,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-05-015
+INST-05-FA25-PSYC101-S1,INST-05,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-05-013
+INST-05-FA25-PSYC101-S2,INST-05,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Hybrid,INS-05-007
+INST-05-FA25-ECON201-S1,INST-05,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-05-003
+INST-05-FA25-ECON201-S2,INST-05,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,Online,INS-05-012
+INST-05-FA25-CSCI101-S1,INST-05,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-05-004
+INST-05-FA25-CSCI101-S2,INST-05,Introduction to Programming,Computer Science,100-level,Core,3.0,Hybrid,INS-05-011
+INST-05-FA25-BIOL220-S1,INST-05,Anatomy and Physiology I,Science,200-level,Core,4.0,Hybrid,INS-05-010
+INST-05-FA25-BIOL220-S2,INST-05,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-05-008
+INST-05-WI26-MATH101-S1,INST-05,College Algebra,Mathematics,100-level,Core,3.0,Hybrid,INS-05-014
+INST-05-WI26-MATH101-S2,INST-05,College Algebra,Mathematics,100-level,Core,3.0,Hybrid,INS-05-001
+INST-05-WI26-MATH151-S1,INST-05,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-05-002
+INST-05-WI26-MATH151-S2,INST-05,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-05-002
+INST-05-WI26-STAT201-S1,INST-05,Introduction to Statistics,Mathematics,200-level,Core,3.0,Hybrid,INS-05-008
+INST-05-WI26-STAT201-S2,INST-05,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-05-007
+INST-05-WI26-CHEM111-S1,INST-05,General Chemistry I,Science,100-level,Core,4.0,Online,INS-05-006
+INST-05-WI26-CHEM111-S2,INST-05,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-05-014
+INST-05-WI26-PSYC101-S1,INST-05,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-05-001
+INST-05-WI26-PSYC101-S2,INST-05,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Hybrid,INS-05-001
+INST-05-WI26-ECON201-S1,INST-05,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-05-004
+INST-05-WI26-ECON201-S2,INST-05,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-05-015
+INST-05-WI26-CSCI101-S1,INST-05,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-05-008
+INST-05-WI26-CSCI101-S2,INST-05,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-05-005
+INST-05-WI26-BIOL220-S1,INST-05,Anatomy and Physiology I,Science,200-level,Core,4.0,Online,INS-05-014
+INST-05-WI26-BIOL220-S2,INST-05,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-05-012
+INST-05-SP26-MATH101-S1,INST-05,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-05-006
+INST-05-SP26-MATH101-S2,INST-05,College Algebra,Mathematics,100-level,Core,3.0,Hybrid,INS-05-014
+INST-05-SP26-MATH151-S1,INST-05,Calculus I,Mathematics,100-level,Core,4.0,Hybrid,INS-05-010
+INST-05-SP26-MATH151-S2,INST-05,Calculus I,Mathematics,100-level,Core,4.0,Hybrid,INS-05-010
+INST-05-SP26-STAT201-S1,INST-05,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-05-012
+INST-05-SP26-STAT201-S2,INST-05,Introduction to Statistics,Mathematics,200-level,Core,3.0,Online,INS-05-015
+INST-05-SP26-CHEM111-S1,INST-05,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-05-001
+INST-05-SP26-CHEM111-S2,INST-05,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-05-011
+INST-05-SP26-PSYC101-S1,INST-05,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Hybrid,INS-05-002
+INST-05-SP26-PSYC101-S2,INST-05,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Online,INS-05-001
+INST-05-SP26-ECON201-S1,INST-05,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-05-012
+INST-05-SP26-ECON201-S2,INST-05,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-05-013
+INST-05-SP26-CSCI101-S1,INST-05,Introduction to Programming,Computer Science,100-level,Core,3.0,Online,INS-05-010
+INST-05-SP26-CSCI101-S2,INST-05,Introduction to Programming,Computer Science,100-level,Core,3.0,Online,INS-05-008
+INST-05-SP26-BIOL220-S1,INST-05,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-05-007
+INST-05-SP26-BIOL220-S2,INST-05,Anatomy and Physiology I,Science,200-level,Core,4.0,Online,INS-05-007
+INST-06-FA25-MATH101-S1,INST-06,College Algebra,Mathematics,100-level,Core,3.0,Hybrid,INS-06-012
+INST-06-FA25-MATH101-S2,INST-06,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-06-005
+INST-06-FA25-MATH151-S1,INST-06,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-06-001
+INST-06-FA25-MATH151-S2,INST-06,Calculus I,Mathematics,100-level,Core,4.0,Hybrid,INS-06-012
+INST-06-FA25-STAT201-S1,INST-06,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-06-012
+INST-06-FA25-STAT201-S2,INST-06,Introduction to Statistics,Mathematics,200-level,Core,3.0,Online,INS-06-003
+INST-06-FA25-CHEM111-S1,INST-06,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-06-004
+INST-06-FA25-CHEM111-S2,INST-06,General Chemistry I,Science,100-level,Core,4.0,Online,INS-06-015
+INST-06-FA25-PSYC101-S1,INST-06,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Hybrid,INS-06-010
+INST-06-FA25-PSYC101-S2,INST-06,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Online,INS-06-010
+INST-06-FA25-ECON201-S1,INST-06,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,Hybrid,INS-06-011
+INST-06-FA25-ECON201-S2,INST-06,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-06-001
+INST-06-FA25-CSCI101-S1,INST-06,Introduction to Programming,Computer Science,100-level,Core,3.0,Hybrid,INS-06-003
+INST-06-FA25-CSCI101-S2,INST-06,Introduction to Programming,Computer Science,100-level,Core,3.0,Online,INS-06-012
+INST-06-FA25-BIOL220-S1,INST-06,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-06-001
+INST-06-FA25-BIOL220-S2,INST-06,Anatomy and Physiology I,Science,200-level,Core,4.0,Hybrid,INS-06-014
+INST-06-SP26-MATH101-S1,INST-06,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-06-014
+INST-06-SP26-MATH101-S2,INST-06,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-06-010
+INST-06-SP26-MATH151-S1,INST-06,Calculus I,Mathematics,100-level,Core,4.0,Online,INS-06-009
+INST-06-SP26-MATH151-S2,INST-06,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-06-012
+INST-06-SP26-STAT201-S1,INST-06,Introduction to Statistics,Mathematics,200-level,Core,3.0,Hybrid,INS-06-001
+INST-06-SP26-STAT201-S2,INST-06,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-06-012
+INST-06-SP26-CHEM111-S1,INST-06,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-06-013
+INST-06-SP26-CHEM111-S2,INST-06,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-06-005
+INST-06-SP26-PSYC101-S1,INST-06,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-06-011
+INST-06-SP26-PSYC101-S2,INST-06,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Hybrid,INS-06-003
+INST-06-SP26-ECON201-S1,INST-06,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-06-011
+INST-06-SP26-ECON201-S2,INST-06,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-06-009
+INST-06-SP26-CSCI101-S1,INST-06,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-06-004
+INST-06-SP26-CSCI101-S2,INST-06,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-06-004
+INST-06-SP26-BIOL220-S1,INST-06,Anatomy and Physiology I,Science,200-level,Core,4.0,Hybrid,INS-06-014
+INST-06-SP26-BIOL220-S2,INST-06,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-06-003
+INST-07-FA25-MATH101-S1,INST-07,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-07-011
+INST-07-FA25-MATH101-S2,INST-07,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-07-011
+INST-07-FA25-MATH151-S1,INST-07,Calculus I,Mathematics,100-level,Core,4.0,Online,INS-07-006
+INST-07-FA25-MATH151-S2,INST-07,Calculus I,Mathematics,100-level,Core,4.0,Online,INS-07-007
+INST-07-FA25-STAT201-S1,INST-07,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-07-015
+INST-07-FA25-STAT201-S2,INST-07,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-07-014
+INST-07-FA25-CHEM111-S1,INST-07,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-07-010
+INST-07-FA25-CHEM111-S2,INST-07,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-07-006
+INST-07-FA25-PSYC101-S1,INST-07,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-07-006
+INST-07-FA25-PSYC101-S2,INST-07,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Online,INS-07-015
+INST-07-FA25-ECON201-S1,INST-07,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,Hybrid,INS-07-006
+INST-07-FA25-ECON201-S2,INST-07,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-07-002
+INST-07-FA25-CSCI101-S1,INST-07,Introduction to Programming,Computer Science,100-level,Core,3.0,Hybrid,INS-07-008
+INST-07-FA25-CSCI101-S2,INST-07,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-07-003
+INST-07-FA25-BIOL220-S1,INST-07,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-07-012
+INST-07-FA25-BIOL220-S2,INST-07,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-07-010
+INST-07-WI26-MATH101-S1,INST-07,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-07-009
+INST-07-WI26-MATH101-S2,INST-07,College Algebra,Mathematics,100-level,Core,3.0,Online,INS-07-012
+INST-07-WI26-MATH151-S1,INST-07,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-07-012
+INST-07-WI26-MATH151-S2,INST-07,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-07-008
+INST-07-WI26-STAT201-S1,INST-07,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-07-002
+INST-07-WI26-STAT201-S2,INST-07,Introduction to Statistics,Mathematics,200-level,Core,3.0,Online,INS-07-002
+INST-07-WI26-CHEM111-S1,INST-07,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-07-005
+INST-07-WI26-CHEM111-S2,INST-07,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-07-015
+INST-07-WI26-PSYC101-S1,INST-07,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Online,INS-07-014
+INST-07-WI26-PSYC101-S2,INST-07,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-07-001
+INST-07-WI26-ECON201-S1,INST-07,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-07-004
+INST-07-WI26-ECON201-S2,INST-07,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-07-010
+INST-07-WI26-CSCI101-S1,INST-07,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-07-013
+INST-07-WI26-CSCI101-S2,INST-07,Introduction to Programming,Computer Science,100-level,Core,3.0,Online,INS-07-008
+INST-07-WI26-BIOL220-S1,INST-07,Anatomy and Physiology I,Science,200-level,Core,4.0,Hybrid,INS-07-001
+INST-07-WI26-BIOL220-S2,INST-07,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-07-011
+INST-07-SP26-MATH101-S1,INST-07,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-07-009
+INST-07-SP26-MATH101-S2,INST-07,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-07-013
+INST-07-SP26-MATH151-S1,INST-07,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-07-006
+INST-07-SP26-MATH151-S2,INST-07,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-07-005
+INST-07-SP26-STAT201-S1,INST-07,Introduction to Statistics,Mathematics,200-level,Core,3.0,Online,INS-07-003
+INST-07-SP26-STAT201-S2,INST-07,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-07-006
+INST-07-SP26-CHEM111-S1,INST-07,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-07-015
+INST-07-SP26-CHEM111-S2,INST-07,General Chemistry I,Science,100-level,Core,4.0,Hybrid,INS-07-003
+INST-07-SP26-PSYC101-S1,INST-07,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-07-012
+INST-07-SP26-PSYC101-S2,INST-07,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-07-006
+INST-07-SP26-ECON201-S1,INST-07,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-07-012
+INST-07-SP26-ECON201-S2,INST-07,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-07-002
+INST-07-SP26-CSCI101-S1,INST-07,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-07-012
+INST-07-SP26-CSCI101-S2,INST-07,Introduction to Programming,Computer Science,100-level,Core,3.0,Hybrid,INS-07-009
+INST-07-SP26-BIOL220-S1,INST-07,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-07-005
+INST-07-SP26-BIOL220-S2,INST-07,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-07-010
+INST-08-FA25-MATH101-S1,INST-08,College Algebra,Mathematics,100-level,Core,3.0,Online,INS-08-005
+INST-08-FA25-MATH101-S2,INST-08,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-08-006
+INST-08-FA25-MATH151-S1,INST-08,Calculus I,Mathematics,100-level,Core,4.0,Hybrid,INS-08-009
+INST-08-FA25-MATH151-S2,INST-08,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-08-011
+INST-08-FA25-STAT201-S1,INST-08,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-08-006
+INST-08-FA25-STAT201-S2,INST-08,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-08-012
+INST-08-FA25-CHEM111-S1,INST-08,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-08-001
+INST-08-FA25-CHEM111-S2,INST-08,General Chemistry I,Science,100-level,Core,4.0,In-person,INS-08-007
+INST-08-FA25-PSYC101-S1,INST-08,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Online,INS-08-006
+INST-08-FA25-PSYC101-S2,INST-08,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-08-010
+INST-08-FA25-ECON201-S1,INST-08,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,Online,INS-08-007
+INST-08-FA25-ECON201-S2,INST-08,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,Online,INS-08-009
+INST-08-FA25-CSCI101-S1,INST-08,Introduction to Programming,Computer Science,100-level,Core,3.0,In-person,INS-08-010
+INST-08-FA25-CSCI101-S2,INST-08,Introduction to Programming,Computer Science,100-level,Core,3.0,Hybrid,INS-08-008
+INST-08-FA25-BIOL220-S1,INST-08,Anatomy and Physiology I,Science,200-level,Core,4.0,Online,INS-08-004
+INST-08-FA25-BIOL220-S2,INST-08,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-08-005
+INST-08-SP26-MATH101-S1,INST-08,College Algebra,Mathematics,100-level,Core,3.0,Hybrid,INS-08-003
+INST-08-SP26-MATH101-S2,INST-08,College Algebra,Mathematics,100-level,Core,3.0,In-person,INS-08-009
+INST-08-SP26-MATH151-S1,INST-08,Calculus I,Mathematics,100-level,Core,4.0,Online,INS-08-007
+INST-08-SP26-MATH151-S2,INST-08,Calculus I,Mathematics,100-level,Core,4.0,In-person,INS-08-005
+INST-08-SP26-STAT201-S1,INST-08,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-08-002
+INST-08-SP26-STAT201-S2,INST-08,Introduction to Statistics,Mathematics,200-level,Core,3.0,In-person,INS-08-001
+INST-08-SP26-CHEM111-S1,INST-08,General Chemistry I,Science,100-level,Core,4.0,Hybrid,INS-08-002
+INST-08-SP26-CHEM111-S2,INST-08,General Chemistry I,Science,100-level,Core,4.0,Online,INS-08-004
+INST-08-SP26-PSYC101-S1,INST-08,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,In-person,INS-08-014
+INST-08-SP26-PSYC101-S2,INST-08,Introduction to Psychology,Social Sciences,100-level,Elective,3.0,Online,INS-08-003
+INST-08-SP26-ECON201-S1,INST-08,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,Online,INS-08-014
+INST-08-SP26-ECON201-S2,INST-08,Principles of Microeconomics,Social Sciences,200-level,Core,3.0,In-person,INS-08-001
+INST-08-SP26-CSCI101-S1,INST-08,Introduction to Programming,Computer Science,100-level,Core,3.0,Online,INS-08-006
+INST-08-SP26-CSCI101-S2,INST-08,Introduction to Programming,Computer Science,100-level,Core,3.0,Hybrid,INS-08-014
+INST-08-SP26-BIOL220-S1,INST-08,Anatomy and Physiology I,Science,200-level,Core,4.0,In-person,INS-08-008
+INST-08-SP26-BIOL220-S2,INST-08,Anatomy and Physiology I,Science,200-level,Core,4.0,Online,INS-08-015

@@ -1,0 +1,580 @@
+respondent_row_id,phq9_3,phq9_3NUM,gad7_2,gad7_2NUM,gad7_4,gad7_4NUM,acha_12months_times_2,acha_12months_times_2_ordinal
+1,Not at all,0,Not at all,0,Not at all,0,11 or more times,6
+2,Nearly every day,3,Not at all,0,Not at all,0,5-6 times,3
+3,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+4,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+5,Several days,1,Nearly every day,3,Nearly every day,3,3-4 times,2
+6,Not at all,0,Several days,1,More than half of the days,2,9-10 times,5
+7,Several days,1,Nearly every day,3,Nearly every day,3,9-10 times,5
+8,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+9,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+10,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+11,More than half of the days,2,Not at all,0,Not at all,0,1-2 times,1
+12,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+13,Several days,1,Several days,1,Several days,1,11 or more times,6
+14,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+15,Several days,1,More than half of the days,2,Nearly every day,3,11 or more times,6
+16,More than half of the days,2,Several days,1,Several days,1,5-6 times,3
+17,Several days,1,Not at all,0,More than half of the days,2,11 or more times,6
+18,Several days,1,Several days,1,More than half of the days,2,Never,0
+19,Not at all,0,Several days,1,Several days,1,11 or more times,6
+20,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+21,Several days,1,Several days,1,Several days,1,5-6 times,3
+22,More than half of the days,2,Not at all,0,Not at all,0,9-10 times,5
+23,Several days,1,More than half of the days,2,Nearly every day,3,9-10 times,5
+24,More than half of the days,2,Several days,1,Not at all,0,7-8 times,4
+25,Several days,1,More than half of the days,2,Not at all,0,11 or more times,6
+26,Several days,1,Not at all,0,Not at all,0,9-10 times,5
+27,More than half of the days,2,Not at all,0,Not at all,0,9-10 times,5
+28,More than half of the days,2,Nearly every day,3,Several days,1,11 or more times,6
+29,Nearly every day,3,Several days,1,More than half of the days,2,9-10 times,5
+30,Nearly every day,3,Nearly every day,3,Nearly every day,3,11 or more times,6
+31,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+32,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+33,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+34,Several days,1,Several days,1,Not at all,0,7-8 times,4
+35,Several days,1,More than half of the days,2,More than half of the days,2,9-10 times,5
+36,Not at all,0,Not at all,0,Several days,1,1-2 times,1
+37,More than half of the days,2,Not at all,0,Not at all,0,7-8 times,4
+38,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+39,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+40,Not at all,0,Several days,1,More than half of the days,2,7-8 times,4
+41,Not at all,0,Not at all,0,Not at all,0,5-6 times,3
+42,Not at all,0,Not at all,0,Not at all,0,1-2 times,1
+43,Several days,1,Several days,1,Not at all,0,Never,0
+44,Not at all,0,Several days,1,Several days,1,9-10 times,5
+45,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+46,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+47,Nearly every day,3,Not at all,0,Not at all,0,5-6 times,3
+48,Several days,1,Not at all,0,Not at all,0,5-6 times,3
+49,More than half of the days,2,Several days,1,More than half of the days,2,7-8 times,4
+50,Not at all,0,Not at all,0,Several days,1,9-10 times,5
+51,Not at all,0,Several days,1,Several days,1,11 or more times,6
+52,More than half of the days,2,Not at all,0,Not at all,0,3-4 times,2
+53,Not at all,0,Not at all,0,Not at all,0,3-4 times,2
+54,Nearly every day,3,Not at all,0,Several days,1,1-2 times,1
+55,Several days,1,Several days,1,More than half of the days,2,3-4 times,2
+56,More than half of the days,2,Not at all,0,Not at all,0,11 or more times,6
+57,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+58,More than half of the days,2,Not at all,0,Several days,1,5-6 times,3
+59,More than half of the days,2,Not at all,0,Several days,1,5-6 times,3
+60,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+61,Several days,1,Several days,1,Several days,1,9-10 times,5
+62,Nearly every day,3,More than half of the days,2,More than half of the days,2,11 or more times,6
+63,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+64,Nearly every day,3,Not at all,0,Not at all,0,Never,0
+65,Not at all,0,Not at all,0,Not at all,0,Never,0
+66,Several days,1,Not at all,0,Not at all,0,Never,0
+67,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+68,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+69,Nearly every day,3,Nearly every day,3,Nearly every day,3,9-10 times,5
+70,More than half of the days,2,Not at all,0,Not at all,0,3-4 times,2
+71,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+72,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+73,Nearly every day,3,More than half of the days,2,More than half of the days,2,11 or more times,6
+74,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+75,More than half of the days,2,More than half of the days,2,Several days,1,7-8 times,4
+76,Several days,1,More than half of the days,2,Nearly every day,3,7-8 times,4
+77,Several days,1,More than half of the days,2,Several days,1,9-10 times,5
+78,Several days,1,Several days,1,Several days,1,11 or more times,6
+79,Several days,1,More than half of the days,2,Nearly every day,3,11 or more times,6
+80,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+81,More than half of the days,2,Several days,1,Several days,1,1-2 times,1
+82,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+83,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+84,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+85,Several days,1,Several days,1,Several days,1,5-6 times,3
+86,Nearly every day,3,Several days,1,More than half of the days,2,11 or more times,6
+87,More than half of the days,2,Not at all,0,Not at all,0,5-6 times,3
+88,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+89,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+90,Several days,1,Not at all,0,Not at all,0,Never,0
+91,Not at all,0,More than half of the days,2,More than half of the days,2,9-10 times,5
+92,Not at all,0,Several days,1,Several days,1,11 or more times,6
+93,More than half of the days,2,Not at all,0,Not at all,0,3-4 times,2
+94,Several days,1,Several days,1,Not at all,0,5-6 times,3
+95,Several days,1,Not at all,0,Several days,1,7-8 times,4
+96,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+97,Several days,1,Not at all,0,Several days,1,5-6 times,3
+98,More than half of the days,2,Not at all,0,Not at all,0,1-2 times,1
+99,Several days,1,Several days,1,Several days,1,1-2 times,1
+100,Nearly every day,3,Several days,1,Several days,1,7-8 times,4
+101,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+102,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+103,More than half of the days,2,Several days,1,Several days,1,5-6 times,3
+104,Not at all,0,More than half of the days,2,Several days,1,11 or more times,6
+105,More than half of the days,2,Several days,1,Several days,1,9-10 times,5
+106,More than half of the days,2,Not at all,0,Not at all,0,Never,0
+107,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+108,Several days,1,Not at all,0,Not at all,0,1-2 times,1
+109,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+110,Several days,1,Not at all,0,Not at all,0,5-6 times,3
+111,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+112,Not at all,0,Several days,1,Several days,1,11 or more times,6
+113,Several days,1,Not at all,0,Not at all,0,Never,0
+114,More than half of the days,2,Several days,1,Several days,1,1-2 times,1
+115,Several days,1,More than half of the days,2,Several days,1,9-10 times,5
+116,Nearly every day,3,Not at all,0,Not at all,0,1-2 times,1
+117,More than half of the days,2,Not at all,0,Not at all,0,1-2 times,1
+118,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+119,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+120,Nearly every day,3,Several days,1,Nearly every day,3,11 or more times,6
+121,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+122,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+123,Nearly every day,3,Not at all,0,Several days,1,3-4 times,2
+124,More than half of the days,2,More than half of the days,2,Several days,1,7-8 times,4
+125,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+126,Several days,1,Several days,1,Nearly every day,3,11 or more times,6
+127,Several days,1,Several days,1,More than half of the days,2,3-4 times,2
+128,More than half of the days,2,Not at all,0,Not at all,0,Never,0
+129,Several days,1,Several days,1,Nearly every day,3,11 or more times,6
+130,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+131,More than half of the days,2,Several days,1,Several days,1,9-10 times,5
+132,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+133,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+134,Nearly every day,3,Not at all,0,Not at all,0,Never,0
+135,More than half of the days,2,More than half of the days,2,Not at all,0,11 or more times,6
+136,More than half of the days,2,More than half of the days,2,Several days,1,3-4 times,2
+137,Several days,1,Several days,1,Several days,1,11 or more times,6
+138,Several days,1,Several days,1,Several days,1,7-8 times,4
+139,Several days,1,Several days,1,Several days,1,11 or more times,6
+140,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+141,Not at all,0,Not at all,0,Several days,1,1-2 times,1
+142,Nearly every day,3,Not at all,0,Not at all,0,5-6 times,3
+143,More than half of the days,2,More than half of the days,2,Several days,1,11 or more times,6
+144,More than half of the days,2,Not at all,0,Not at all,0,5-6 times,3
+145,Nearly every day,3,More than half of the days,2,Nearly every day,3,11 or more times,6
+146,More than half of the days,2,Not at all,0,More than half of the days,2,11 or more times,6
+147,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+148,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+149,Not at all,0,Several days,1,Several days,1,1-2 times,1
+150,Several days,1,More than half of the days,2,Several days,1,7-8 times,4
+151,Nearly every day,3,Not at all,0,Not at all,0,Never,0
+152,More than half of the days,2,Nearly every day,3,Several days,1,9-10 times,5
+153,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+154,Not at all,0,Not at all,0,Not at all,0,3-4 times,2
+155,Not at all,0,Not at all,0,Not at all,0,Never,0
+156,Several days,1,Several days,1,Not at all,0,7-8 times,4
+157,Several days,1,Several days,1,Several days,1,11 or more times,6
+158,Several days,1,Not at all,0,Several days,1,1-2 times,1
+159,Not at all,0,Several days,1,Several days,1,3-4 times,2
+160,Several days,1,Not at all,0,Not at all,0,1-2 times,1
+161,Several days,1,Not at all,0,Several days,1,1-2 times,1
+162,More than half of the days,2,Not at all,0,Several days,1,11 or more times,6
+163,Not at all,0,Several days,1,Not at all,0,3-4 times,2
+164,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+165,Several days,1,More than half of the days,2,Not at all,0,7-8 times,4
+166,Several days,1,More than half of the days,2,More than half of the days,2,9-10 times,5
+167,Not at all,0,Several days,1,Several days,1,11 or more times,6
+168,Several days,1,Not at all,0,Not at all,0,11 or more times,6
+169,More than half of the days,2,Not at all,0,Several days,1,1-2 times,1
+170,Not at all,0,Not at all,0,Not at all,0,9-10 times,5
+171,More than half of the days,2,Not at all,0,Several days,1,5-6 times,3
+172,Several days,1,Not at all,0,Not at all,0,Never,0
+173,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+174,Nearly every day,3,More than half of the days,2,More than half of the days,2,11 or more times,6
+175,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+176,Several days,1,More than half of the days,2,Nearly every day,3,9-10 times,5
+177,Not at all,0,Several days,1,Several days,1,11 or more times,6
+178,Several days,1,Not at all,0,Several days,1,3-4 times,2
+179,Several days,1,Not at all,0,Several days,1,1-2 times,1
+180,Nearly every day,3,Not at all,0,Several days,1,11 or more times,6
+181,Several days,1,Not at all,0,Several days,1,11 or more times,6
+182,Several days,1,Not at all,0,Not at all,0,Never,0
+183,More than half of the days,2,Several days,1,Several days,1,3-4 times,2
+184,Several days,1,Several days,1,Several days,1,9-10 times,5
+185,More than half of the days,2,Several days,1,Several days,1,1-2 times,1
+186,Not at all,0,More than half of the days,2,Several days,1,11 or more times,6
+187,More than half of the days,2,Several days,1,Not at all,0,11 or more times,6
+188,Nearly every day,3,More than half of the days,2,More than half of the days,2,11 or more times,6
+189,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+190,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+191,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+192,Not at all,0,More than half of the days,2,More than half of the days,2,5-6 times,3
+193,More than half of the days,2,Not at all,0,Not at all,0,Never,0
+194,Not at all,0,Several days,1,Several days,1,7-8 times,4
+195,Several days,1,Not at all,0,Not at all,0,11 or more times,6
+196,Not at all,0,Several days,1,More than half of the days,2,9-10 times,5
+197,More than half of the days,2,Several days,1,Several days,1,7-8 times,4
+198,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+199,Nearly every day,3,More than half of the days,2,Several days,1,11 or more times,6
+200,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+201,Several days,1,Not at all,0,Not at all,0,11 or more times,6
+202,Several days,1,Several days,1,Several days,1,9-10 times,5
+203,Nearly every day,3,More than half of the days,2,Not at all,0,9-10 times,5
+204,Nearly every day,3,More than half of the days,2,Several days,1,11 or more times,6
+205,Not at all,0,Nearly every day,3,Several days,1,7-8 times,4
+206,Several days,1,Not at all,0,Not at all,0,5-6 times,3
+207,Nearly every day,3,Nearly every day,3,More than half of the days,2,5-6 times,3
+208,Not at all,0,Not at all,0,Not at all,0,Never,0
+209,More than half of the days,2,Not at all,0,Not at all,0,5-6 times,3
+210,Several days,1,Not at all,0,Several days,1,1-2 times,1
+211,Nearly every day,3,Several days,1,Not at all,0,7-8 times,4
+212,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+213,Nearly every day,3,More than half of the days,2,Nearly every day,3,3-4 times,2
+214,More than half of the days,2,More than half of the days,2,Nearly every day,3,9-10 times,5
+215,Several days,1,More than half of the days,2,More than half of the days,2,7-8 times,4
+216,Nearly every day,3,Not at all,0,Not at all,0,11 or more times,6
+217,More than half of the days,2,More than half of the days,2,Several days,1,9-10 times,5
+218,Nearly every day,3,Not at all,0,Several days,1,5-6 times,3
+219,Several days,1,More than half of the days,2,Several days,1,9-10 times,5
+220,Several days,1,Several days,1,Several days,1,5-6 times,3
+221,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+222,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+223,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+224,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+225,Not at all,0,Several days,1,More than half of the days,2,7-8 times,4
+226,Several days,1,Not at all,0,More than half of the days,2,11 or more times,6
+227,More than half of the days,2,More than half of the days,2,Nearly every day,3,11 or more times,6
+228,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+229,Several days,1,Nearly every day,3,Several days,1,9-10 times,5
+230,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+231,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+232,Several days,1,Several days,1,Several days,1,7-8 times,4
+233,Several days,1,Several days,1,Several days,1,9-10 times,5
+234,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+235,Nearly every day,3,More than half of the days,2,Several days,1,11 or more times,6
+236,Not at all,0,More than half of the days,2,Nearly every day,3,11 or more times,6
+237,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+238,More than half of the days,2,Several days,1,Several days,1,9-10 times,5
+239,More than half of the days,2,Nearly every day,3,More than half of the days,2,11 or more times,6
+240,Several days,1,Several days,1,Not at all,0,3-4 times,2
+241,Nearly every day,3,Several days,1,Several days,1,5-6 times,3
+242,Several days,1,Several days,1,Several days,1,9-10 times,5
+243,More than half of the days,2,Not at all,0,More than half of the days,2,5-6 times,3
+244,Several days,1,Several days,1,Several days,1,5-6 times,3
+245,Several days,1,Several days,1,Several days,1,11 or more times,6
+246,Not at all,0,Several days,1,Nearly every day,3,11 or more times,6
+247,Not at all,0,Not at all,0,Not at all,0,11 or more times,6
+248,Several days,1,Several days,1,Several days,1,3-4 times,2
+249,Several days,1,Not at all,0,Not at all,0,9-10 times,5
+250,More than half of the days,2,More than half of the days,2,Several days,1,9-10 times,5
+251,More than half of the days,2,Nearly every day,3,More than half of the days,2,11 or more times,6
+252,Nearly every day,3,Nearly every day,3,More than half of the days,2,7-8 times,4
+253,Nearly every day,3,Not at all,0,Several days,1,11 or more times,6
+254,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+255,Nearly every day,3,Not at all,0,Several days,1,Never,0
+256,Nearly every day,3,Not at all,0,Not at all,0,3-4 times,2
+257,More than half of the days,2,Nearly every day,3,Nearly every day,3,7-8 times,4
+258,Not at all,0,More than half of the days,2,More than half of the days,2,9-10 times,5
+259,Not at all,0,Several days,1,Several days,1,11 or more times,6
+260,Several days,1,Several days,1,More than half of the days,2,9-10 times,5
+261,Not at all,0,Several days,1,Several days,1,3-4 times,2
+262,Several days,1,Not at all,0,Several days,1,3-4 times,2
+263,Several days,1,Not at all,0,Not at all,0,5-6 times,3
+264,Not at all,0,Several days,1,Several days,1,9-10 times,5
+265,Not at all,0,Not at all,0,Not at all,0,5-6 times,3
+266,Several days,1,Not at all,0,Not at all,0,9-10 times,5
+267,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+268,Several days,1,Not at all,0,Several days,1,11 or more times,6
+269,Several days,1,Several days,1,Several days,1,1-2 times,1
+270,Not at all,0,Several days,1,Not at all,0,Never,0
+271,More than half of the days,2,Not at all,0,Not at all,0,11 or more times,6
+272,Not at all,0,More than half of the days,2,Nearly every day,3,11 or more times,6
+273,Nearly every day,3,Not at all,0,Several days,1,7-8 times,4
+274,Not at all,0,Several days,1,Not at all,0,1-2 times,1
+275,More than half of the days,2,Not at all,0,Not at all,0,1-2 times,1
+276,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+277,Several days,1,More than half of the days,2,Nearly every day,3,11 or more times,6
+278,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+279,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+280,Several days,1,Not at all,0,Several days,1,3-4 times,2
+281,Several days,1,Several days,1,Several days,1,7-8 times,4
+282,More than half of the days,2,Several days,1,Several days,1,7-8 times,4
+283,Several days,1,More than half of the days,2,Nearly every day,3,11 or more times,6
+284,Several days,1,Several days,1,Several days,1,9-10 times,5
+285,Nearly every day,3,Not at all,0,Several days,1,5-6 times,3
+286,Several days,1,Not at all,0,Several days,1,5-6 times,3
+287,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+288,Several days,1,Not at all,0,Several days,1,7-8 times,4
+289,Not at all,0,Several days,1,Not at all,0,11 or more times,6
+290,Several days,1,Not at all,0,Several days,1,7-8 times,4
+291,More than half of the days,2,More than half of the days,2,Several days,1,7-8 times,4
+292,More than half of the days,2,More than half of the days,2,More than half of the days,2,7-8 times,4
+293,Several days,1,Several days,1,Several days,1,9-10 times,5
+294,Not at all,0,Not at all,0,Several days,1,9-10 times,5
+295,Several days,1,Nearly every day,3,Several days,1,3-4 times,2
+296,More than half of the days,2,Not at all,0,Several days,1,11 or more times,6
+297,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+298,Several days,1,Not at all,0,Several days,1,9-10 times,5
+299,More than half of the days,2,Several days,1,Not at all,0,3-4 times,2
+300,Several days,1,Several days,1,Several days,1,11 or more times,6
+301,More than half of the days,2,Not at all,0,Not at all,0,5-6 times,3
+302,Several days,1,Several days,1,Several days,1,1-2 times,1
+303,Not at all,0,Not at all,0,Several days,1,9-10 times,5
+304,Several days,1,Nearly every day,3,Nearly every day,3,3-4 times,2
+305,Not at all,0,Several days,1,Not at all,0,5-6 times,3
+306,Not at all,0,More than half of the days,2,Several days,1,3-4 times,2
+307,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+308,Several days,1,Not at all,0,Several days,1,Never,0
+309,Nearly every day,3,Several days,1,Not at all,0,5-6 times,3
+310,More than half of the days,2,Not at all,0,Several days,1,9-10 times,5
+311,Not at all,0,Not at all,0,Several days,1,5-6 times,3
+312,Several days,1,Several days,1,Several days,1,Never,0
+313,Several days,1,Several days,1,Not at all,0,5-6 times,3
+314,Not at all,0,Not at all,0,Several days,1,7-8 times,4
+315,More than half of the days,2,Not at all,0,Not at all,0,1-2 times,1
+316,Not at all,0,Several days,1,More than half of the days,2,9-10 times,5
+317,Nearly every day,3,Several days,1,Several days,1,5-6 times,3
+318,More than half of the days,2,Not at all,0,Not at all,0,1-2 times,1
+319,Nearly every day,3,Not at all,0,Several days,1,11 or more times,6
+320,More than half of the days,2,Not at all,0,Several days,1,11 or more times,6
+321,Nearly every day,3,Several days,1,Several days,1,3-4 times,2
+322,Several days,1,More than half of the days,2,Not at all,0,3-4 times,2
+323,Several days,1,Several days,1,Several days,1,5-6 times,3
+324,Several days,1,Several days,1,Several days,1,3-4 times,2
+325,Nearly every day,3,Not at all,0,Several days,1,7-8 times,4
+326,Not at all,0,Not at all,0,Not at all,0,11 or more times,6
+327,Several days,1,Not at all,0,Not at all,0,1-2 times,1
+328,Not at all,0,Not at all,0,Several days,1,3-4 times,2
+329,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+330,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+331,Several days,1,Not at all,0,Not at all,0,Never,0
+332,Several days,1,Not at all,0,Several days,1,5-6 times,3
+333,Not at all,0,Not at all,0,Several days,1,3-4 times,2
+334,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+335,Not at all,0,Not at all,0,Several days,1,11 or more times,6
+336,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+337,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+338,Not at all,0,Several days,1,Several days,1,3-4 times,2
+339,More than half of the days,2,Not at all,0,Not at all,0,3-4 times,2
+340,Nearly every day,3,Not at all,0,Several days,1,5-6 times,3
+341,Nearly every day,3,Not at all,0,Not at all,0,3-4 times,2
+342,Not at all,0,Several days,1,More than half of the days,2,11 or more times,6
+343,Several days,1,Not at all,0,Not at all,0,11 or more times,6
+344,Not at all,0,Several days,1,Several days,1,1-2 times,1
+345,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+346,Not at all,0,Not at all,0,Several days,1,3-4 times,2
+347,More than half of the days,2,Not at all,0,Not at all,0,Never,0
+348,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+349,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+350,Nearly every day,3,Not at all,0,Not at all,0,9-10 times,5
+351,More than half of the days,2,More than half of the days,2,More than half of the days,2,9-10 times,5
+352,Not at all,0,Several days,1,More than half of the days,2,5-6 times,3
+353,Not at all,0,Not at all,0,Not at all,0,Never,0
+354,Several days,1,More than half of the days,2,Nearly every day,3,9-10 times,5
+355,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+356,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+357,Not at all,0,Not at all,0,Several days,1,1-2 times,1
+358,Nearly every day,3,Not at all,0,Not at all,0,7-8 times,4
+359,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+360,Not at all,0,More than half of the days,2,Several days,1,11 or more times,6
+361,More than half of the days,2,Not at all,0,Several days,1,7-8 times,4
+362,More than half of the days,2,Several days,1,Several days,1,5-6 times,3
+363,Several days,1,Nearly every day,3,Nearly every day,3,9-10 times,5
+364,Not at all,0,Several days,1,Several days,1,Never,0
+365,Several days,1,Not at all,0,Not at all,0,Never,0
+366,Not at all,0,More than half of the days,2,Nearly every day,3,11 or more times,6
+367,Several days,1,Several days,1,Several days,1,11 or more times,6
+368,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+369,Not at all,0,Not at all,0,Several days,1,1-2 times,1
+370,Several days,1,Several days,1,Several days,1,3-4 times,2
+371,Not at all,0,Not at all,0,Not at all,0,1-2 times,1
+372,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+373,Nearly every day,3,Several days,1,More than half of the days,2,11 or more times,6
+374,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+375,Several days,1,Several days,1,Not at all,0,1-2 times,1
+376,Not at all,0,Not at all,0,Several days,1,1-2 times,1
+377,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+378,Several days,1,Several days,1,Not at all,0,9-10 times,5
+379,Not at all,0,Several days,1,Several days,1,5-6 times,3
+380,More than half of the days,2,Not at all,0,More than half of the days,2,11 or more times,6
+381,Several days,1,Several days,1,Several days,1,11 or more times,6
+382,Nearly every day,3,More than half of the days,2,More than half of the days,2,11 or more times,6
+383,Not at all,0,Several days,1,More than half of the days,2,11 or more times,6
+384,Not at all,0,Nearly every day,3,Several days,1,Never,0
+385,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+386,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+387,Several days,1,More than half of the days,2,More than half of the days,2,3-4 times,2
+388,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+389,Several days,1,Several days,1,Several days,1,11 or more times,6
+390,Several days,1,More than half of the days,2,Several days,1,9-10 times,5
+391,More than half of the days,2,More than half of the days,2,Nearly every day,3,1-2 times,1
+392,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+393,More than half of the days,2,Several days,1,Several days,1,7-8 times,4
+394,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+395,Nearly every day,3,More than half of the days,2,More than half of the days,2,5-6 times,3
+396,Nearly every day,3,More than half of the days,2,Several days,1,7-8 times,4
+397,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+398,Not at all,0,Not at all,0,Not at all,0,Never,0
+399,Several days,1,Not at all,0,Not at all,0,11 or more times,6
+400,Nearly every day,3,Nearly every day,3,Nearly every day,3,11 or more times,6
+401,More than half of the days,2,More than half of the days,2,Several days,1,7-8 times,4
+402,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+403,Several days,1,Nearly every day,3,Nearly every day,3,7-8 times,4
+404,Several days,1,Not at all,0,Several days,1,11 or more times,6
+405,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+406,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+407,Not at all,0,Several days,1,Several days,1,9-10 times,5
+408,Several days,1,Several days,1,Several days,1,5-6 times,3
+409,Several days,1,Several days,1,Several days,1,11 or more times,6
+410,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+411,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+412,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+413,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+414,Nearly every day,3,Several days,1,Not at all,0,7-8 times,4
+415,Nearly every day,3,Several days,1,More than half of the days,2,9-10 times,5
+416,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+417,Nearly every day,3,More than half of the days,2,More than half of the days,2,7-8 times,4
+418,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+419,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+420,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+421,Nearly every day,3,More than half of the days,2,More than half of the days,2,11 or more times,6
+422,Not at all,0,More than half of the days,2,More than half of the days,2,5-6 times,3
+423,Several days,1,Several days,1,Not at all,0,11 or more times,6
+424,More than half of the days,2,Several days,1,Nearly every day,3,11 or more times,6
+425,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+426,Not at all,0,More than half of the days,2,Several days,1,11 or more times,6
+427,Several days,1,Not at all,0,Not at all,0,5-6 times,3
+428,Not at all,0,Not at all,0,Not at all,0,5-6 times,3
+429,More than half of the days,2,Not at all,0,Several days,1,11 or more times,6
+430,Nearly every day,3,Not at all,0,Not at all,0,11 or more times,6
+431,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+432,Not at all,0,Not at all,0,Several days,1,1-2 times,1
+433,Nearly every day,3,Several days,1,Several days,1,1-2 times,1
+434,Not at all,0,More than half of the days,2,Nearly every day,3,11 or more times,6
+435,Nearly every day,3,Several days,1,Several days,1,5-6 times,3
+436,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+437,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+438,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+439,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+440,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+441,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+442,Not at all,0,Not at all,0,More than half of the days,2,1-2 times,1
+443,Not at all,0,Several days,1,More than half of the days,2,11 or more times,6
+444,More than half of the days,2,Not at all,0,Not at all,0,11 or more times,6
+445,Nearly every day,3,More than half of the days,2,Several days,1,7-8 times,4
+446,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+447,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+448,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+449,Several days,1,More than half of the days,2,Nearly every day,3,11 or more times,6
+450,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+451,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+452,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+453,Several days,1,Not at all,0,Several days,1,7-8 times,4
+454,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+455,More than half of the days,2,Not at all,0,Several days,1,11 or more times,6
+456,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+457,Several days,1,Several days,1,Several days,1,11 or more times,6
+458,More than half of the days,2,Several days,1,Several days,1,1-2 times,1
+459,Not at all,0,Several days,1,More than half of the days,2,11 or more times,6
+460,Nearly every day,3,Not at all,0,Several days,1,Never,0
+461,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+462,Several days,1,Several days,1,Several days,1,9-10 times,5
+463,Several days,1,Several days,1,Several days,1,11 or more times,6
+464,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+465,Nearly every day,3,Several days,1,More than half of the days,2,11 or more times,6
+466,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+467,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+468,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+469,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+470,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+471,Several days,1,Nearly every day,3,Nearly every day,3,5-6 times,3
+472,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+473,Several days,1,Not at all,0,Several days,1,11 or more times,6
+474,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+475,Not at all,0,Several days,1,Not at all,0,11 or more times,6
+476,Nearly every day,3,Not at all,0,Several days,1,11 or more times,6
+477,More than half of the days,2,More than half of the days,2,Nearly every day,3,11 or more times,6
+478,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+479,More than half of the days,2,More than half of the days,2,Nearly every day,3,11 or more times,6
+480,Nearly every day,3,Not at all,0,Not at all,0,7-8 times,4
+481,Nearly every day,3,More than half of the days,2,Nearly every day,3,11 or more times,6
+482,Not at all,0,Several days,1,Several days,1,11 or more times,6
+483,Not at all,0,Nearly every day,3,Nearly every day,3,7-8 times,4
+484,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+485,Not at all,0,Several days,1,Several days,1,11 or more times,6
+486,Not at all,0,More than half of the days,2,More than half of the days,2,9-10 times,5
+487,Not at all,0,Several days,1,More than half of the days,2,9-10 times,5
+488,More than half of the days,2,Several days,1,More than half of the days,2,5-6 times,3
+489,More than half of the days,2,Nearly every day,3,More than half of the days,2,11 or more times,6
+490,Not at all,0,Not at all,0,More than half of the days,2,11 or more times,6
+491,Several days,1,Not at all,0,Not at all,0,7-8 times,4
+492,More than half of the days,2,Not at all,0,Several days,1,5-6 times,3
+493,More than half of the days,2,Several days,1,Not at all,0,3-4 times,2
+494,More than half of the days,2,Nearly every day,3,More than half of the days,2,11 or more times,6
+495,Not at all,0,More than half of the days,2,Several days,1,11 or more times,6
+496,Not at all,0,Not at all,0,Not at all,0,11 or more times,6
+497,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+498,Nearly every day,3,Nearly every day,3,Nearly every day,3,11 or more times,6
+499,More than half of the days,2,Nearly every day,3,Several days,1,11 or more times,6
+500,Not at all,0,Not at all,0,Not at all,0,1-2 times,1
+501,More than half of the days,2,Several days,1,Several days,1,5-6 times,3
+502,Several days,1,More than half of the days,2,Nearly every day,3,11 or more times,6
+503,Several days,1,Several days,1,Several days,1,11 or more times,6
+504,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+505,More than half of the days,2,Not at all,0,Several days,1,5-6 times,3
+506,More than half of the days,2,More than half of the days,2,Nearly every day,3,11 or more times,6
+507,More than half of the days,2,Several days,1,Several days,1,11 or more times,6
+508,Nearly every day,3,Several days,1,More than half of the days,2,3-4 times,2
+509,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+510,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+511,More than half of the days,2,Several days,1,Nearly every day,3,11 or more times,6
+512,Several days,1,Several days,1,Several days,1,11 or more times,6
+513,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+514,More than half of the days,2,More than half of the days,2,Nearly every day,3,11 or more times,6
+515,Not at all,0,Nearly every day,3,More than half of the days,2,11 or more times,6
+516,Nearly every day,3,Not at all,0,Several days,1,7-8 times,4
+517,Several days,1,Several days,1,Several days,1,11 or more times,6
+518,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+519,More than half of the days,2,Several days,1,Nearly every day,3,11 or more times,6
+520,Nearly every day,3,Nearly every day,3,More than half of the days,2,7-8 times,4
+521,Several days,1,Several days,1,Nearly every day,3,1-2 times,1
+522,Several days,1,Not at all,0,Several days,1,11 or more times,6
+523,More than half of the days,2,More than half of the days,2,More than half of the days,2,11 or more times,6
+524,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+525,More than half of the days,2,Nearly every day,3,Not at all,0,11 or more times,6
+526,Not at all,0,Not at all,0,Several days,1,11 or more times,6
+527,More than half of the days,2,Several days,1,Several days,1,3-4 times,2
+528,Nearly every day,3,Several days,1,More than half of the days,2,11 or more times,6
+529,Several days,1,Several days,1,More than half of the days,2,11 or more times,6
+530,Not at all,0,Not at all,0,Not at all,0,Never,0
+531,More than half of the days,2,More than half of the days,2,Several days,1,5-6 times,3
+532,Several days,1,More than half of the days,2,Several days,1,9-10 times,5
+533,Not at all,0,Several days,1,Not at all,0,11 or more times,6
+534,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+535,Several days,1,Several days,1,Not at all,0,7-8 times,4
+536,Several days,1,Not at all,0,Several days,1,11 or more times,6
+537,Not at all,0,Several days,1,Several days,1,11 or more times,6
+538,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+539,Several days,1,Not at all,0,More than half of the days,2,9-10 times,5
+540,Nearly every day,3,Several days,1,Several days,1,11 or more times,6
+541,Several days,1,Not at all,0,Several days,1,11 or more times,6
+542,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+543,More than half of the days,2,Several days,1,Several days,1,9-10 times,5
+544,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+545,Several days,1,Nearly every day,3,More than half of the days,2,11 or more times,6
+546,Several days,1,Nearly every day,3,Several days,1,11 or more times,6
+547,Several days,1,More than half of the days,2,Not at all,0,11 or more times,6
+548,Not at all,0,Several days,1,Not at all,0,11 or more times,6
+549,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+550,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+551,Several days,1,More than half of the days,2,Several days,1,11 or more times,6
+552,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+553,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+554,Not at all,0,Several days,1,More than half of the days,2,9-10 times,5
+555,Nearly every day,3,Nearly every day,3,Nearly every day,3,11 or more times,6
+556,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+557,Nearly every day,3,Nearly every day,3,Nearly every day,3,11 or more times,6
+558,Not at all,0,Nearly every day,3,Nearly every day,3,7-8 times,4
+559,Not at all,0,Nearly every day,3,Nearly every day,3,11 or more times,6
+560,Several days,1,Not at all,0,Not at all,0,3-4 times,2
+561,Nearly every day,3,Not at all,0,Nearly every day,3,11 or more times,6
+562,More than half of the days,2,Several days,1,More than half of the days,2,11 or more times,6
+563,Several days,1,Nearly every day,3,Nearly every day,3,11 or more times,6
+564,Several days,1,Not at all,0,Not at all,0,11 or more times,6
+565,Several days,1,Not at all,0,Several days,1,1-2 times,1
+566,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+567,Nearly every day,3,Several days,1,Several days,1,9-10 times,5
+568,Not at all,0,Not at all,0,Several days,1,7-8 times,4
+569,Not at all,0,More than half of the days,2,More than half of the days,2,9-10 times,5
+570,Not at all,0,Several days,1,Several days,1,11 or more times,6
+571,Not at all,0,More than half of the days,2,More than half of the days,2,11 or more times,6
+572,Nearly every day,3,Several days,1,Not at all,0,5-6 times,3
+573,Several days,1,Several days,1,Several days,1,9-10 times,5
+574,Several days,1,Several days,1,Several days,1,11 or more times,6
+575,Several days,1,More than half of the days,2,More than half of the days,2,11 or more times,6
+576,More than half of the days,2,Several days,1,Not at all,0,11 or more times,6
+577,More than half of the days,2,Nearly every day,3,Nearly every day,3,11 or more times,6
+578,Several days,1,Several days,1,Nearly every day,3,7-8 times,4
+579,Not at all,0,Several days,1,Several days,1,7-8 times,4

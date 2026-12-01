@@ -1,0 +1,16 @@
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.ipynb_checkpoints/
+*.ipynb
+data/
+predictions/
+.DS_Store
+*.log
+.env
+

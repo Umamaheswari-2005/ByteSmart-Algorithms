@@ -1,0 +1,10 @@
+.env
+*.env
+__pycache__/
+*.pyc
+.git
+Notebooks/
+Dataset/
+*.zip
+*.ipynb
+README*
