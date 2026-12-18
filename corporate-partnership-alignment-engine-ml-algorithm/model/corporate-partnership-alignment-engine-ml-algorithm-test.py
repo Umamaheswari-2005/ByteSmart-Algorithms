@@ -1,19 +1,20 @@
 """Standalone tests for the Corporate Partnership Alignment Engine.
 
-Loads the saved pickle directly. This file does NOT import train.py.
+Loads the safe JSON/NPZ model bundle. This file does NOT import train.py.
 Run from the project root:
     python3 model/Corporate-Partnership-Alignment-Engine-ML-Algorithm-test.py
 """
-import pickle
-import re
 import time
 from pathlib import Path
+import sys
 
-import numpy as np
+if str(Path(__file__).resolve().parent.parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = Path(__file__).resolve().parent / "corporate-partnership-alignment-engine-ml-algorithm-model.pkl"
+MODEL_METADATA_PATH = Path(__file__).resolve().parent / ("corporate-partnership-alignment-engine-ml-algorithm-model.json")
+MODEL_ARRAYS_PATH = Path(__file__).resolve().parent / ("corporate-partnership-alignment-engine-ml-algorithm-model.npz")
 PREFIX = "corporate-partnership-alignment-engine-ml-algorithm-"
 CONFIG = {
     "partnerships_csv": ROOT / "data" / (PREFIX + "synthetic-partnership-history.csv"),
@@ -21,130 +22,7 @@ CONFIG = {
     "p_uni": "university_id",
     "p_outcome": "synthetic_outcome_label",
 }
-ABBREVIATIONS = {
-    r"\bai\b": "artificial intelligence", r"\bml\b": "machine learning",
-    r"\bdl\b": "deep learning", r"\bnlp\b": "natural language processing",
-    r"\bllms?\b": "large language models",
-}
-
-
-def normalize_text(value):
-    result = str(value or "")
-    for pattern, replacement in ABBREVIATIONS.items():
-        result = re.sub(pattern, replacement, result, flags=re.IGNORECASE)
-    return result
-
-
-def cosine_to_unit(values, kind):
-    if kind == "sentence-transformer":
-        values = (values + 1.0) / 2.0
-    return np.clip(values, 0.0, 1.0)
-
-
-# The class name is intentionally present in this file so pickle files created
-# by running `python3 model/train.py` (where the class is __main__.MatchingModel)
-# can be loaded without importing train.py.
-class MatchingModel:
-    """Inference methods needed by tests; model parameters come from the pickle."""
-
-    @staticmethod
-    def _check_k(k):
-        if not isinstance(k, int) or isinstance(k, bool) or k < 1:
-            raise ValueError("k must be a positive integer")
-
-    def _row(self, company_index, university_index):
-        return {
-            "university_id": self.uids[university_index],
-            "university_name": self.unames[university_index],
-            "score": round(float(self.score[company_index, university_index]), 4),
-            "text_similarity": round(float(self.sim[company_index, university_index]), 4),
-            "skill_coverage": round(float(self.cov[company_index, university_index]), 4),
-            "graph_score": round(float(self.aa[company_index, university_index]), 4),
-            "shared_skills": sorted(self.c_skills[company_index] & self.u_skills[university_index]),
-        }
-
-    def recommend(self, company_id, k=5):
-        self._check_k(k)
-        company_id = str(company_id)
-        if company_id not in self._cindex:
-            raise KeyError(f"Unknown company_id: {company_id}")
-        i = self._cindex[company_id]
-        order = np.argsort(-self.score[i], kind="stable")[:min(k, len(self.uids))]
-        return [self._row(i, int(j)) for j in order]
-
-    def _embed_query(self, text):
-        if not text.strip():
-            return np.zeros(len(self.uids), dtype=np.float32)
-        if self.meta["embedder"] == "tfidf":
-            query_vector = self.vectorizer.transform([text]).toarray().astype(np.float32)
-        else:
-            if getattr(self, "_st", None) is None:
-                from sentence_transformers import SentenceTransformer
-                self._st = SentenceTransformer(self.meta["st_model"])
-            query_vector = np.asarray(self._st.encode([text], normalize_embeddings=True), dtype=np.float32)
-        return cosine_to_unit(query_vector @ self.uni_emb.T, self.meta["embedder"])[0]
-
-    def map_skills(self, skills, fuzzy_threshold=0.6):
-        vocab = set(self._vocab_list)
-        mapping = {}
-        for skill in skills:
-            skill = str(skill).strip().lower()
-            if skill in vocab:
-                mapping[skill] = {"method": "exact", "matched": [skill]}
-            elif skill in self.meta["skill_aliases"]:
-                mapping[skill] = {"method": "alias", "matched": list(self.meta["skill_aliases"][skill])}
-            else:
-                best = None
-                if getattr(self, "_vocab_mat", None) is not None:
-                    similarities = (self.skill_vectorizer.transform([skill]) @ self._vocab_mat.T).toarray()[0]
-                    if len(similarities):
-                        index = int(np.argmax(similarities))
-                        if similarities[index] >= fuzzy_threshold:
-                            best = (self._vocab_list[index], float(similarities[index]))
-                mapping[skill] = (
-                    {"method": "fuzzy", "matched": [best[0]], "similarity": round(best[1], 3)}
-                    if best else {"method": "none", "matched": []}
-                )
-        return mapping
-
-    def recommend_custom(self, description="", required_skills=(), k=5):
-        self._check_k(k)
-        description = normalize_text(description or "")
-        skills = sorted({str(s).strip().lower() for s in required_skills if s and str(s).strip()})
-        if not skills and not description.strip():
-            raise ValueError("Provide a description and/or required_skills")
-        similarities = self._embed_query(description)
-        mapping = self.map_skills(skills)
-        target_skills = {target for item in mapping.values() for target in item["matched"]}
-        coverage = np.zeros(len(self.uids), dtype=np.float32)
-        graph_scores = np.zeros(len(self.uids), dtype=np.float32)
-        shared_all = []
-        for j, university_skills in enumerate(self.u_skills):
-            if skills:
-                covered_count = sum(
-                    1 for skill in skills
-                    if mapping[skill]["matched"] and set(mapping[skill]["matched"]) & university_skills
-                )
-                coverage[j] = covered_count / len(skills)
-            shared = target_skills & university_skills
-            shared_all.append(sorted(shared))
-            graph_scores[j] = sum(self.meta["skill_weight"].get(skill, 0.0) for skill in shared)
-        graph_scores = np.clip(graph_scores / self.meta["aa_max"], 0.0, 1.0)
-        weights = self.meta["weights"]
-        scores = weights["embed"] * similarities + weights["skill"] * coverage + weights["graph"] * graph_scores
-        order = np.argsort(-scores, kind="stable")[:min(k, len(self.uids))]
-        return {
-            "skill_mapping": mapping,
-            "unmapped_skills": [skill for skill, result in mapping.items() if not result["matched"]],
-            "recommendations": [{
-                "university_id": self.uids[j], "university_name": self.unames[j],
-                "score": round(float(scores[j]), 4),
-                "text_similarity": round(float(similarities[j]), 4),
-                "skill_coverage": round(float(coverage[j]), 4),
-                "graph_score": round(float(graph_scores[j]), 4),
-                "shared_skills": shared_all[j],
-            } for j in map(int, order)],
-        }
+from model.inference import MatchingModel
 
 
 def print_recommendations(title, recommendations):
@@ -166,14 +44,11 @@ def print_recommendations(title, recommendations):
 
 
 def main():
-    if not MODEL_PATH.exists():
-        print(f"Model pickle not found: {MODEL_PATH}")
-        print("Train the model first, then run this test script again.")
+    if not MODEL_METADATA_PATH.exists() or not MODEL_ARRAYS_PATH.exists():
+        print("Safe model bundle not found. Train the model first.")
         return 1
 
-    # Load the pickle directly here. No import from train.py.
-    with MODEL_PATH.open("rb") as file:
-        model = pickle.load(file)
+    model = MatchingModel.load_safe(MODEL_METADATA_PATH, MODEL_ARRAYS_PATH)
 
     print("=" * 76)
     print("CORPORATE PARTNERSHIP ALIGNMENT ENGINE - TESTS")

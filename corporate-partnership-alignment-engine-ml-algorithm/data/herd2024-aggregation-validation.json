@@ -1,0 +1,50 @@
+{
+  "source_file": "herd2024.csv",
+  "source_sha256": "071673db36b53c04e86382c06f9529c6258aa9446078f667a4d73728a1a502e4",
+  "source_attribution": "National Center for Science and Engineering Statistics (NCSES), Higher Education Research and Development Survey, FY 2024 public-use data",
+  "source_version": "FY 2024",
+  "license": "U.S. federal public-use statistical data; no separate license statement identified in the data guide",
+  "unit": "thousands of current U.S. dollars",
+  "status_codes": {
+    "blank": "normal response",
+    "i": "computer imputed",
+    "e": "estimated by NCSES",
+    "n": "data unavailable"
+  },
+  "coverage_note": "The checked-in file contains standard-form records; the separate FY 2024 short-form microdata file is not present.",
+  "source_records_2024": 264321,
+  "institution_count_in_source": 681,
+  "aggregated_institution_field_rows": 12755,
+  "question_reconciliation": {
+    "federal": {
+      "source_question": "Federal expenditures by field and agency",
+      "institutions_with_all_total": 674,
+      "institutions_reconciled": 674,
+      "exact_matches": 674,
+      "max_absolute_difference_thousands": 0.0,
+      "detail_total_thousands": 64639941.0,
+      "official_all_row_total_thousands": 64639941.0
+    },
+    "nonfederal": {
+      "source_question": "Nonfederal expenditures by field and source",
+      "institutions_with_all_total": 669,
+      "institutions_reconciled": 669,
+      "exact_matches": 669,
+      "max_absolute_difference_thousands": 0.0,
+      "detail_total_thousands": 52914204.0,
+      "official_all_row_total_thousands": 52914204.0
+    }
+  },
+  "published_survey_total_comparison": {
+    "field_total_thousands_from_checked_in_standard_form_file": 117554145.0,
+    "all_population_published_total_billions": 117.7,
+    "comparison_status": "coverage differs: published total includes standard and short-form populations; checked-in file is standard form only"
+  },
+  "university_profile_attachment": {
+    "profile_count": 60,
+    "profile_count_with_herd": 60,
+    "unmatched_source_ids": []
+  },
+  "aggregate_output_file": "herd2024-research-expenditure-by-field.csv",
+  "aggregate_output_sha256": "65e27ca984db1a1d10028b2f7858ec94bbfcf3ddeb63594f41967b4ebf0bcfe9"
+}

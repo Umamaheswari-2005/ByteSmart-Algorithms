@@ -1,0 +1,47 @@
+{
+  "source": "O*NET Database",
+  "publisher": "U.S. Department of Labor, Employment and Training Administration; National Center for O*NET Development",
+  "file_versions": {
+    "software_skills.csv": "O*NET 31.1 (December 2026)",
+    "essential_skills.csv": "O*NET 31.0 (August 2026; most recent content update)",
+    "Transferable Skills.xlsx": "O*NET 31.0 (August 2026; most recent content update)"
+  },
+  "license": "Creative Commons Attribution 4.0 International License",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "This project includes information from the O*NET Database by USDOL/ETA. Used under CC BY 4.0. O*NET\u00ae is a trademark of USDOL/ETA. This project modifies and filters some information; USDOL/ETA has not approved, endorsed, or tested these modifications.",
+  "processed_at_utc": "2026-12-18T10:34:21.619154+00:00",
+  "source_snapshot_collection_date": "not recorded in supplied files",
+  "importance_filter": {
+    "scale_id": "IM",
+    "threshold_inclusive": 3.0,
+    "exclude_recommend_suppress": "Y",
+    "exclude_not_relevant": "Y"
+  },
+  "software_skill_matching": "Workplace examples remain occupation-scoped metadata and are not used as synonym/alias matches; matching uses the canonical Element Name only.",
+  "source_files": {
+    "software_skills.csv": {
+      "sha256": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016",
+      "rows": 31821
+    },
+    "essential_skills.csv": {
+      "sha256": "68c4d31d8c55077238395dca40cc4e6d32e6a608b5474bb8264b1f98ae415bd7",
+      "rows": 18200
+    },
+    "Transferable Skills.xlsx": {
+      "sha256": "6f4bf0a5f9a6462b77a5faeb7d3d6be6311b0fe3ea1958d6a3c23fe2b53c7d6c",
+      "rows": 45500
+    }
+  },
+  "catalog_file": "onet-matching-catalog.csv",
+  "catalog_sha256": "b36d5ce45f6f01b533f5c7fc4cfa7bcc9e7d3cd475560ee3b27b29cea8e6675e",
+  "catalog_rows": 44704,
+  "importance_threshold_rows": {
+    "essential": 5909,
+    "transferable": 6974
+  },
+  "official_row_count_match": {
+    "software": true,
+    "essential": true,
+    "transferable": true
+  }
+}

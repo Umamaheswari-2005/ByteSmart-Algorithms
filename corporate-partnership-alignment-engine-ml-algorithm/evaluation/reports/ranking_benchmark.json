@@ -1,0 +1,17 @@
+{
+  "result_status": "pending_blinded_expert_judgments",
+  "metrics": {
+    "random": null,
+    "popularity": null,
+    "skill_only": null,
+    "text_only": null,
+    "graph_only": null,
+    "current_model": null,
+    "existing_practice": null,
+    "tfidf_vs_sentence_transformers": null,
+    "component_ablations": null,
+    "inter_rater_agreement": null
+  },
+  "judgment_rows": 0,
+  "reason": "No independently blinded relevance judgments or independently verified partnership outcomes are included. Synthetic outcomes and generated profile alignments were not used as ground truth."
+}

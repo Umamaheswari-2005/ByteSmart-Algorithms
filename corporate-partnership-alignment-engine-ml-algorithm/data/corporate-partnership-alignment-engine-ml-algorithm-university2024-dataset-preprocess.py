@@ -1,6 +1,9 @@
 
 from pathlib import Path
 import pandas as pd
+import json
+from datetime import datetime, timezone
+import hashlib
 
 # All files are stored in the same data folder as this script.
 DATA_DIR = Path(__file__).resolve().parent
@@ -11,6 +14,7 @@ OUTPUT_FILE = (
     / "corporate-partnership-alignment-engine-ml-algorithm-university-dataset.csv"
 )
 SUMMARY_FILE = DATA_DIR / "university_dataset_cleaning_summary.txt"
+MANIFEST_FILE = DATA_DIR / "herd2024-lineage.json"
 
 
 def clean_university_dataset():
@@ -27,7 +31,15 @@ def clean_university_dataset():
     df = pd.read_csv(
         INPUT_FILE,
         dtype={
+            # HERD's institution identifiers are identifiers, not measures.
+            # Keep every ID/category as text to preserve leading zeroes.
+            "inst_id": "string",
             "ncses_inst_id": "string",
+            "ipeds_unitid": "string",
+            "toi_code": "string",
+            "hdg_code": "string",
+            "toc_code": "string",
+            "column": "string",
             "inst_name_long": "string",
             "inst_city": "string",
             "inst_state_code": "string",
@@ -74,15 +86,9 @@ def clean_university_dataset():
 
     # Convert fields that are expected to be numeric.
     numeric_columns = [
-        "inst_id",
         "year",
-        "ipeds_unitid",
         "hbcu_flag",
         "hhe_flag",
-        "toi_code",
-        "hdg_code",
-        "toc_code",
-        "column",
         "data",
     ]
 
@@ -109,7 +115,9 @@ def clean_university_dataset():
     # Do not deduplicate by institution name: one institution can have
     # multiple legitimate survey questions and response categories.
     duplicate_count = int(df.duplicated().sum())
-    df = df.drop_duplicates().copy()
+    # HERD's long-form survey rows can legitimately repeat all currently
+    # exported fields. Preserve source row cardinality; report duplicates for
+    # review instead of deleting potentially valid expenditure observations.
 
     # Sort for easier inspection while preserving all distinct survey rows.
     sort_columns = [
@@ -125,8 +133,32 @@ def clean_university_dataset():
             kind="stable",
         )
 
+    # Fail closed if an originally valid expenditure value was lost during
+    # numeric conversion. Keep the source rows intact (including zero values).
+    if "data" in df.columns:
+        source_data = pd.read_csv(INPUT_FILE, usecols=["data"], low_memory=False)["data"]
+        source_numeric = pd.to_numeric(source_data, errors="coerce")
+        output_numeric = pd.to_numeric(df["data"], errors="coerce")
+        if int(source_numeric.notna().sum()) != int(output_numeric.notna().sum()):
+            raise ValueError("HERD expenditure records were lost during preprocessing")
+
     # Save the cleaned dataset.
     df.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
+    manifest = {
+        "source_file": INPUT_FILE.name,
+        "source_sha256": hashlib.sha256(INPUT_FILE.read_bytes()).hexdigest(),
+        "output_file": OUTPUT_FILE.name,
+        "output_sha256": hashlib.sha256(OUTPUT_FILE.read_bytes()).hexdigest(),
+        "source": "NCSES HERD 2024",
+        "data_status": "official_source_processed_locally",
+        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "rows_in": original_rows,
+        "rows_out": len(df),
+        "exact_duplicate_rows_detected_and_retained": duplicate_count,
+        "institution_id_dtype": "string",
+        "research_field_columns_preserved": ["question", "row", "column", "data"],
+    }
+    MANIFEST_FILE.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     # Create a simple cleaning summary.
     missing_cells = int(df.isna().sum().sum())
@@ -139,8 +171,9 @@ def clean_university_dataset():
         f"Output file: {OUTPUT_FILE.name}",
         f"Original rows: {original_rows}",
         f"Original columns: {original_columns}",
-        f"Exact duplicate rows removed: {duplicate_count}",
+        f"Exact duplicate rows detected and retained: {duplicate_count}",
         f"Final rows: {final_rows}",
+        f"Lineage manifest: {MANIFEST_FILE.name}",
         f"Final columns: {len(df.columns)}",
         f"Missing cells remaining: {missing_cells}",
         "",
@@ -149,7 +182,7 @@ def clean_university_dataset():
         "- Converted empty text and common missing markers to null",
         "- Converted selected numeric fields to numeric types",
         "- Standardized state codes and selected categorical flags",
-        "- Removed exact duplicate rows only",
+        "- Preserved all source rows; exact duplicates are reported, not removed",
         "- Preserved distinct survey question and category records",
         "- Preserved ZIP codes and institution identifiers as text where applicable",
         "- Sorted records for easier inspection",
@@ -165,7 +198,7 @@ def clean_university_dataset():
 
     print("\nCleaning completed successfully.")
     print(f"Final rows: {final_rows:,}")
-    print(f"Exact duplicate rows removed: {duplicate_count:,}")
+    print(f"Exact duplicate rows detected and retained: {duplicate_count:,}")
     print(f"Cleaned dataset: {OUTPUT_FILE}")
     print(f"Cleaning summary: {SUMMARY_FILE}")
 

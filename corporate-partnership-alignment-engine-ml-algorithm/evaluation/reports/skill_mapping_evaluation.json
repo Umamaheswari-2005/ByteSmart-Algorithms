@@ -1,0 +1,12 @@
+{
+  "result_status": "pending_independent_annotations",
+  "metrics": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "mapping_coverage": null
+  },
+  "coverage_target": 0.9,
+  "examples_evaluated": 0,
+  "reason": "No real job-description annotation dataset with two independent raters and adjudicated labels is included. Metrics are intentionally not estimated from synthetic profile text."
+}

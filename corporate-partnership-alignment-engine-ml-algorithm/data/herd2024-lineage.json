@@ -1,0 +1,19 @@
+{
+  "source_file": "herd2024.csv",
+  "source_sha256": "071673db36b53c04e86382c06f9529c6258aa9446078f667a4d73728a1a502e4",
+  "output_file": "corporate-partnership-alignment-engine-ml-algorithm-university-dataset.csv",
+  "output_sha256": "e8488db4bd8faf2a3123619a86d20e94d1c5508bd92de1fbd42e5130f057c162",
+  "source": "NCSES HERD 2024",
+  "data_status": "official_source_processed_locally",
+  "collected_at": "2026-12-18T09:44:05.395340+00:00",
+  "rows_in": 264321,
+  "rows_out": 264321,
+  "exact_duplicate_rows_detected_and_retained": 0,
+  "institution_id_dtype": "string",
+  "research_field_columns_preserved": [
+    "question",
+    "row",
+    "column",
+    "data"
+  ]
+}

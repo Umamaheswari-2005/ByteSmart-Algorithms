@@ -1,5 +1,8 @@
 
 from pathlib import Path
+from datetime import datetime, timezone
+import hashlib
+import json
 import pandas as pd
 
 # Use the folder containing this Python script.
@@ -12,6 +15,8 @@ TRANSFERABLE_FILE = DATA_DIR / "Transferable Skills.xlsx"
 COMBINED_FILENAME = (
     "corporate-partnership-alignment-engine-ml-algorithm-company-dataset.csv"
 )
+CATALOG_FILENAME = "onet-matching-catalog.csv"
+IMPORTANCE_THRESHOLD = 3.0
 
 
 def clean_text(df):
@@ -226,6 +231,16 @@ def software_to_common_schema(df, source_name):
     })
 
 
+def filter_important_ratings(df, threshold=IMPORTANCE_THRESHOLD):
+    """Keep relevant, publishable O*NET importance ratings at/above threshold."""
+    return df[
+        df["Scale ID"].astype("string").str.upper().eq("IM")
+        & df["Data Value"].ge(threshold)
+        & df["Recommend Suppress"].fillna("").astype("string").str.upper().ne("Y")
+        & df["Not Relevant"].fillna("").astype("string").str.upper().ne("Y")
+    ].copy()
+
+
 def main():
     # Confirm all three input files exist.
     for path in [
@@ -281,6 +296,73 @@ def main():
     combined_path = DATA_DIR / COMBINED_FILENAME
     combined.to_csv(combined_path, index=False)
 
+    # Software examples remain occupation-scoped and are not aliases for
+    # abstract skill labels. Rated skills use Importance (IM) only.
+    software_catalog = software[[
+        "O*NET-SOC Code", "Title", "Element Name", "Element ID",
+        "Workplace Example", "Hot Technology", "In Demand",
+    ]].copy().rename(columns={
+        "O*NET-SOC Code": "occupation_code", "Title": "occupation_title",
+        "Element Name": "skill_name", "Element ID": "element_id",
+        "Workplace Example": "workplace_example", "Hot Technology": "hot_technology",
+        "In Demand": "in_demand",
+    })
+    software_catalog["skill_category"] = "software_skill"
+    software_catalog["importance"] = pd.NA
+    software_catalog["source_file"] = SOFTWARE_FILE.name
+    software_catalog["matching_surface"] = "canonical_element_only"
+
+    rated_catalog = []
+    for rated, category, source_file in [
+        (essential, "essential_skill", ESSENTIAL_FILE.name),
+        (transferable, "transferable_skill", TRANSFERABLE_FILE.name),
+    ]:
+        selected = filter_important_ratings(rated)
+        rated_catalog.append(pd.DataFrame({
+            "occupation_code": selected["O*NET-SOC Code"],
+            "occupation_title": selected["Title"],
+            "skill_name": selected["Element Name"],
+            "element_id": selected["Element ID"],
+            "workplace_example": pd.NA,
+            "hot_technology": pd.NA,
+            "in_demand": pd.NA,
+            "skill_category": category,
+            "importance": selected["Data Value"],
+            "source_file": source_file,
+            "matching_surface": "exact_canonical_element_only",
+        }))
+    catalog = pd.concat([software_catalog, *rated_catalog], ignore_index=True)
+    catalog["skill_name_normalized"] = catalog["skill_name"].astype("string").str.strip().str.casefold()
+    catalog_path = DATA_DIR / CATALOG_FILENAME
+    catalog.to_csv(catalog_path, index=False)
+
+    source_manifest = {
+        "source": "O*NET Database",
+        "publisher": "U.S. Department of Labor, Employment and Training Administration; National Center for O*NET Development",
+        "file_versions": {
+            "software_skills.csv": "O*NET 31.1 (December 2026)",
+            "essential_skills.csv": "O*NET 31.0 (August 2026; most recent content update)",
+            "Transferable Skills.xlsx": "O*NET 31.0 (August 2026; most recent content update)",
+        },
+        "license": "Creative Commons Attribution 4.0 International License",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "This project includes information from the O*NET Database by USDOL/ETA. Used under CC BY 4.0. O*NET® is a trademark of USDOL/ETA. This project modifies and filters some information; USDOL/ETA has not approved, endorsed, or tested these modifications.",
+        "processed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "source_snapshot_collection_date": "not recorded in supplied files",
+        "importance_filter": {"scale_id": "IM", "threshold_inclusive": IMPORTANCE_THRESHOLD, "exclude_recommend_suppress": "Y", "exclude_not_relevant": "Y"},
+        "software_skill_matching": "Workplace examples remain occupation-scoped metadata and are not used as synonym/alias matches; matching uses the canonical Element Name only.",
+        "source_files": {
+            path.name: {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "rows": int(len(frame))}
+            for path, frame in [(SOFTWARE_FILE, software), (ESSENTIAL_FILE, essential), (TRANSFERABLE_FILE, transferable)]
+        },
+        "catalog_file": CATALOG_FILENAME,
+        "catalog_sha256": hashlib.sha256(catalog_path.read_bytes()).hexdigest(),
+        "catalog_rows": int(len(catalog)),
+        "importance_threshold_rows": {"essential": int(len(rated_catalog[0])), "transferable": int(len(rated_catalog[1]))},
+        "official_row_count_match": {"software": int(len(software)) == 31821, "essential": int(len(essential)) == 18200, "transferable": int(len(transferable)) == 45500},
+    }
+    (DATA_DIR / "onet-data-lineage.json").write_text(json.dumps(source_manifest, indent=2) + "\n", encoding="utf-8")
+
     summary = pd.DataFrame([
         software_stats,
         essential_stats,
@@ -309,6 +391,7 @@ def main():
     print("  transferable_skills_cleaned.csv")
     print(f"  {COMBINED_FILENAME}")
     print("  cleaning_summary.csv")
+    print(f"  {CATALOG_FILENAME}")
 
 
 if __name__ == "__main__":

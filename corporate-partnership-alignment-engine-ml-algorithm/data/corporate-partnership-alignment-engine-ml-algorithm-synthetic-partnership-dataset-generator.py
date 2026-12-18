@@ -357,6 +357,11 @@ def generate_companies(skills, occupations, occupation_skills):
             ),
             "onet_occupation_reference": occupation,
             "data_origin": "synthetic_company_profile_using_cleaned_onet_vocabulary",
+            "source_attribution": "Project-generated synthetic development record",
+            "source_license": "Project dataset license not specified",
+            "source_version": "generator seed 42",
+            "source_collection_date": "not applicable; synthetic record",
+            "verification_status": "synthetic_not_verified",
         })
 
     return rows
@@ -418,6 +423,15 @@ def generate_university_profiles(institutions, skills):
             "research_activity_band": "NOT_GENERATED",
             "institution_identity_origin": "cleaned_HERD_dataset",
             "capability_data_origin": "synthetic_not_verified",
+            "identity_source_attribution": "NCSES HERD FY 2024 public-use data",
+            "identity_source_license": "U.S. federal public-use data; no separate license statement identified in guide",
+            "identity_source_version": "FY 2024",
+            "identity_source_collection_date": "not recorded in checked-in file",
+            "capability_source_attribution": "Project-generated synthetic development record",
+            "capability_source_license": "Project dataset license not specified",
+            "capability_source_version": "generator seed 42",
+            "capability_source_collection_date": "not applicable; synthetic record",
+            "verification_status": "identity_from_official_HERD;capabilities_synthetic_not_verified",
         })
 
     return rows

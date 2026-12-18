@@ -1,0 +1,8 @@
+{
+  "result_status": "partial_data_coverage_only",
+  "audit_metrics": null,
+  "available_profile_count": 60,
+  "university_population_coverage": "60 development records; not representative coverage of all institutions",
+  "algorithm_exposure_findings": null,
+  "reason": "There are no representative company-university query logs or verified institution metadata for an exposure audit. HERD identity fields are available for the 60 development universities; the current model uses synthetic capability descriptions."
+}

@@ -4,17 +4,18 @@ Input file: herd2024.csv
 Output file: corporate-partnership-alignment-engine-ml-algorithm-university-dataset.csv
 Original rows: 264321
 Original columns: 23
-Exact duplicate rows removed: 73791
-Final rows: 190530
+Exact duplicate rows detected and retained: 0
+Final rows: 264321
+Lineage manifest: herd2024-lineage.json
 Final columns: 23
-Missing cells remaining: 952822
+Missing cells remaining: 1078190
 
 Cleaning operations performed:
 - Standardized whitespace in text fields
 - Converted empty text and common missing markers to null
 - Converted selected numeric fields to numeric types
 - Standardized state codes and selected categorical flags
-- Removed exact duplicate rows only
+- Preserved all source rows; exact duplicates are reported, not removed
 - Preserved distinct survey question and category records
 - Preserved ZIP codes and institution identifiers as text where applicable
 - Sorted records for easier inspection
