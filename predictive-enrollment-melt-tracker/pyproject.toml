@@ -1,0 +1,27 @@
+[project]
+name = "enrollment-melt-tracker"
+version = "2.0.0"
+description = "Predicts which deposited students are likely to melt (not enroll) before term start, served through FastAPI on port 9221."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "joblib>=1.3",
+    # The model .pkl is a pickle: the scikit-learn version must match the one used for training.
+    "scikit-learn==1.9.1",
+    "httpx2>=2.18.1",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.27", "pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["app"]

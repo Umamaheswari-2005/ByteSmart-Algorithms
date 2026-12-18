@@ -133,15 +133,16 @@ Stop the services with `Ctrl+C`, or run `docker compose down`. Add `-v` if you a
 
 ## Run locally
 
-Start Redis and RabbitMQ separately, or configure the app to use reachable instances. By default, the application looks for both services at `localhost`.
+To enable caching and event delivery, start the local Redis and RabbitMQ services first. The app reads `.env` values for local runs, while shell environment variables take precedence. Without these services, predictions still run but the API reports `degraded` and skips caching/event delivery.
 
 ```bash
 cd strategic-financial-aid-yield-optimizer
 uv sync
-uv run python app/app.py
+docker compose up -d redis rabbitmq
+uv run python scripts/app.py
 ```
 
-The local API listens on port `9101` by default. Override it with `PORT`, for example `PORT=3000 uv run python app/app.py`.
+The local API listens on port `9101` by default. Override it with `PORT`, for example `PORT=3000 uv run python scripts/app.py`.
 
 ## API
 
@@ -237,7 +238,8 @@ The application reads configuration from environment variables. Common settings 
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `9101` locally; `3000` in Compose | HTTP listen port |
-| `MODEL_PATH` | Bundled pipeline path | Path to the serialized model |
+| `MODEL_PATH` | Bundled XGBoost JSON model path | Path to the model artifact |
+| `MODEL_SHA256` | Value in `.env` for the bundled model | Expected model artifact SHA-256; set this in the environment when using a different model |
 | `REDIS_HOST` / `REDIS_PORT` | `localhost` / `6379` | Redis connection |
 | `REDIS_USERNAME` / `REDIS_PASSWORD` | `default` / empty | Redis authentication |
 | `REDIS_DB` | `0` | Redis database number |

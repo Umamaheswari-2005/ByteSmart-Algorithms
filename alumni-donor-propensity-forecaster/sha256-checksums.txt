@@ -1,0 +1,9 @@
+6d1fb9df46775d8f48fcef8cfcabfaac5b6e05a117369896f489fdc7c1515f02  ./pyproject.toml
+e004832ed183affeeb6efcec38d80226c8cf921aab34e28efc5205ec06ea9819  ./model/alumni-donor-propensity-forecaster-train.py
+8dfbe6fb1fb163df08b4bd91be9f09a4ede66d391c155fed6e46fc17b25a2f13  ./model/alumni-donor-propensity-forecaster-test.py
+7b8f17ceeba0324602e4abc958ff2402a49e1881abb565ffd1c268a3ea070e5f  ./model/Alumni-Donor-Propensity-Forecaster-model_pipeline.pkl
+8d25c33305b0986df18ea52f27211b42fe740512b1a411b670f0050db00c794a  ./app.py
+00d146b32c8d5dac88d9238709d035a3d7a40a82b92b6ffe5b9ff440ea0869ad  ./README.md
+d5f54db6c4b756df131ab8788596ff485d3b8b18908f5e2b3d641eeb582239f4  ./uv.lock
+ff9ee50c8ba3b63315ba63d19c5c2f5d729c7302ed8afe8bd24a74c86f52ae72  ./data/alumni-donor-propensity-forecaster-synthetic-dataset-generator.py
+7fb916e5eff291dae59ae991227039b2a00cdae76cd8a68cf52d9cbbdbaa9099  ./data/Alumni-Donor-Propensity-Forecaster-synthetic-dataset.csv

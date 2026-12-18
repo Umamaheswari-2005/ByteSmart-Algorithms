@@ -1,0 +1,351 @@
+{
+  "catalog_sha256": "be69155d530261f98916a106fca3a3abfa7124c6339097df36ca28c330f9b698",
+  "catalog_courses": 4458,
+  "queries": 5,
+  "human_precision_at_5": null,
+  "human_recall_at_5": null,
+  "note": "No human labels supplied; keyword proxy and TF-IDF/BM25 overlap are descriptive only.",
+  "mean_keyword_proxy_at_5": 1.0,
+  "mean_tfidf_bm25_id_overlap_at_5": 0.48,
+  "distinct_tfidf_courses_covered": 25,
+  "catalog_coverage_fraction": 0.005607895917451772,
+  "department_impressions": {
+    "ECE": 4,
+    "BDI": 1,
+    "CS": 5,
+    "PHIL": 1,
+    "HK": 1,
+    "ANTH": 1,
+    "BSE": 1,
+    "UP": 1,
+    "PS": 1,
+    "ECON": 1,
+    "ABE": 1,
+    "IS": 2,
+    "STAT": 3,
+    "EPOL": 1,
+    "LING": 1
+  },
+  "query_results": [
+    {
+      "query": "Generative AI",
+      "tfidf_top5": [
+        {
+          "course_id": "course:f89adda71339482b",
+          "title": "Artificial Intelligence",
+          "subject": "ECE",
+          "score": 0.5009
+        },
+        {
+          "course_id": "course:6d41ae36c6565698",
+          "title": "AI in Business: Fundamentals, Applications, and the Future",
+          "subject": "BDI",
+          "score": 0.3695
+        },
+        {
+          "course_id": "course:13962b5c8a84492f",
+          "title": "Artificial Intelligence",
+          "subject": "CS",
+          "score": 0.3324
+        },
+        {
+          "course_id": "course:90b953e64d7cf87c",
+          "title": "Ethics of Artificial Intelligence",
+          "subject": "PHIL",
+          "score": 0.332
+        },
+        {
+          "course_id": "course:421286c2985e71f1",
+          "title": "Artificial Intelligence in Public Health",
+          "subject": "HK",
+          "score": 0.2987
+        }
+      ],
+      "bm25_top5": [
+        {
+          "course_id": "course:6d41ae36c6565698",
+          "title": "AI in Business: Fundamentals, Applications, and the Future",
+          "subject": "BDI"
+        },
+        {
+          "course_id": "course:13962b5c8a84492f",
+          "title": "Artificial Intelligence",
+          "subject": "CS"
+        },
+        {
+          "course_id": "course:f89adda71339482b",
+          "title": "Artificial Intelligence",
+          "subject": "ECE"
+        },
+        {
+          "course_id": "course:1ac5dfc2551b7e7e",
+          "title": "Geospatial Artificial Intelligence & Machine Learning",
+          "subject": "GGIS"
+        },
+        {
+          "course_id": "course:421286c2985e71f1",
+          "title": "Artificial Intelligence in Public Health",
+          "subject": "HK"
+        }
+      ],
+      "tfidf_bm25_id_overlap_at_5": 0.8,
+      "keyword_proxy_at_5": 1.0
+    },
+    {
+      "query": "Climate Change",
+      "tfidf_top5": [
+        {
+          "course_id": "course:047b41e890d423c1",
+          "title": "Climate Change & Civilization",
+          "subject": "ANTH",
+          "score": 0.4137
+        },
+        {
+          "course_id": "course:423a52f47b86e44c",
+          "title": "Climate Change, Planetary Health and Sustainability",
+          "subject": "BSE",
+          "score": 0.4029
+        },
+        {
+          "course_id": "course:5c66c885bd55804e",
+          "title": "Planning with Climate Change",
+          "subject": "UP",
+          "score": 0.3588
+        },
+        {
+          "course_id": "course:394101dda654fdb4",
+          "title": "The Politics of Climate Change in Developing States",
+          "subject": "PS",
+          "score": 0.3224
+        },
+        {
+          "course_id": "course:57542fdad8f9324e",
+          "title": "Environmental Economics",
+          "subject": "ECON",
+          "score": 0.2878
+        }
+      ],
+      "bm25_top5": [
+        {
+          "course_id": "course:423a52f47b86e44c",
+          "title": "Climate Change, Planetary Health and Sustainability",
+          "subject": "BSE"
+        },
+        {
+          "course_id": "course:047b41e890d423c1",
+          "title": "Climate Change & Civilization",
+          "subject": "ANTH"
+        },
+        {
+          "course_id": "course:a7f79b0f2ba97849",
+          "title": "Climate and Global Change",
+          "subject": "ATMS"
+        },
+        {
+          "course_id": "course:b09a7cf01867aec9",
+          "title": "General Physical Climate",
+          "subject": "ATMS"
+        },
+        {
+          "course_id": "course:c8b284f3f5d515a8",
+          "title": "Urban Scale Sustainability",
+          "subject": "ARCH"
+        }
+      ],
+      "tfidf_bm25_id_overlap_at_5": 0.4,
+      "keyword_proxy_at_5": 1.0
+    },
+    {
+      "query": "Cybersecurity",
+      "tfidf_top5": [
+        {
+          "course_id": "course:4fdecff9e4edceae",
+          "title": "Computer Security I",
+          "subject": "CS",
+          "score": 0.314
+        },
+        {
+          "course_id": "course:98fd4c1b013e5f06",
+          "title": "Computer Security I",
+          "subject": "ECE",
+          "score": 0.305
+        },
+        {
+          "course_id": "course:943078f512ea0915",
+          "title": "Ethical and Professional Conduct",
+          "subject": "CS",
+          "score": 0.2633
+        },
+        {
+          "course_id": "course:178dc0f5e3631d8e",
+          "title": "Real-Time Systems",
+          "subject": "CS",
+          "score": 0.2469
+        },
+        {
+          "course_id": "course:e558e61a71cac934",
+          "title": "Cryptography",
+          "subject": "ECE",
+          "score": 0.2323
+        }
+      ],
+      "bm25_top5": [
+        {
+          "course_id": "course:4fdecff9e4edceae",
+          "title": "Computer Security I",
+          "subject": "CS"
+        },
+        {
+          "course_id": "course:e558e61a71cac934",
+          "title": "Cryptography",
+          "subject": "ECE"
+        },
+        {
+          "course_id": "course:cbdc9a50c1511e6f",
+          "title": "Computer Security II",
+          "subject": "CS"
+        },
+        {
+          "course_id": "course:943078f512ea0915",
+          "title": "Ethical and Professional Conduct",
+          "subject": "CS"
+        },
+        {
+          "course_id": "course:99a963d65c1d588f",
+          "title": "Advanced Computer Networks",
+          "subject": "CS"
+        }
+      ],
+      "tfidf_bm25_id_overlap_at_5": 0.6,
+      "keyword_proxy_at_5": 1.0
+    },
+    {
+      "query": "Data Science",
+      "tfidf_top5": [
+        {
+          "course_id": "course:71860e6273d94bb7",
+          "title": "Applied Data Science for Agricultural and Biological Engineering",
+          "subject": "ABE",
+          "score": 0.2889
+        },
+        {
+          "course_id": "course:0b77ed1c7fbaa8af",
+          "title": "Data Visualization",
+          "subject": "IS",
+          "score": 0.2224
+        },
+        {
+          "course_id": "course:bfb585b9fe8ee486",
+          "title": "Data Science Discovery",
+          "subject": "STAT",
+          "score": 0.222
+        },
+        {
+          "course_id": "course:52ac25b80d586493",
+          "title": "Machine Learning in Data Science",
+          "subject": "STAT",
+          "score": 0.2161
+        },
+        {
+          "course_id": "course:4514289e37016a81",
+          "title": "Data Science Discovery",
+          "subject": "IS",
+          "score": 0.2127
+        }
+      ],
+      "bm25_top5": [
+        {
+          "course_id": "course:cc8985d560a4baf8",
+          "title": "Weather and Climate Data Science",
+          "subject": "ATMS"
+        },
+        {
+          "course_id": "course:8e8cc7b5327b24f2",
+          "title": "Applied Health Data Analysis",
+          "subject": "HK"
+        },
+        {
+          "course_id": "course:0b77ed1c7fbaa8af",
+          "title": "Data Visualization",
+          "subject": "IS"
+        },
+        {
+          "course_id": "course:5fcd7417b5821322",
+          "title": "Data Science Exploration",
+          "subject": "STAT"
+        },
+        {
+          "course_id": "course:52ac25b80d586493",
+          "title": "Machine Learning in Data Science",
+          "subject": "STAT"
+        }
+      ],
+      "tfidf_bm25_id_overlap_at_5": 0.4,
+      "keyword_proxy_at_5": 1.0
+    },
+    {
+      "query": "Machine Learning",
+      "tfidf_top5": [
+        {
+          "course_id": "course:c06d848ed3537de4",
+          "title": "Machine Learning",
+          "subject": "ECE",
+          "score": 0.3942
+        },
+        {
+          "course_id": "course:28270c6fb9f48135",
+          "title": "Unsupervised Learning",
+          "subject": "STAT",
+          "score": 0.2728
+        },
+        {
+          "course_id": "course:6a6349208546e8e4",
+          "title": "Modeling and Learning in Data Science",
+          "subject": "CS",
+          "score": 0.2647
+        },
+        {
+          "course_id": "course:df3a4c585d26d2de",
+          "title": "Machine Learning and Human Learning",
+          "subject": "EPOL",
+          "score": 0.2436
+        },
+        {
+          "course_id": "course:137602d80cdc1249",
+          "title": "Introductory Machine Learning",
+          "subject": "LING",
+          "score": 0.2432
+        }
+      ],
+      "bm25_top5": [
+        {
+          "course_id": "course:63971ac9d7298cf1",
+          "title": "Basics of Statistical Learning",
+          "subject": "STAT"
+        },
+        {
+          "course_id": "course:c1a24d7b7b59e50c",
+          "title": "Applied Machine Learning",
+          "subject": "CS"
+        },
+        {
+          "course_id": "course:5685710c6564ea98",
+          "title": "Statistical Learning",
+          "subject": "STAT"
+        },
+        {
+          "course_id": "course:6a6349208546e8e4",
+          "title": "Modeling and Learning in Data Science",
+          "subject": "CS"
+        },
+        {
+          "course_id": "course:59444aca11cc7edb",
+          "title": "Methods of Data Science",
+          "subject": "IS"
+        }
+      ],
+      "tfidf_bm25_id_overlap_at_5": 0.2,
+      "keyword_proxy_at_5": 1.0
+    }
+  ]
+}

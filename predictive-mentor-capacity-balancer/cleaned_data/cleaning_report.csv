@@ -1,0 +1,8 @@
+dataset,original_rows,cleaned_rows,duplicates_removed,invalid_rows_removed,rows_removed_total
+courses,22,22,0,0,0
+studentInfo,32593,32593,0,0,0
+studentRegistration,32593,32593,0,0,0
+assessments,206,206,0,0,0
+studentAssessment,173912,173912,0,0,0
+vle,6364,6364,0,0,0
+studentVle,10655280,8459320,2195960,0,2195960

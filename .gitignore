@@ -1,0 +1,42 @@
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+*-venv/
+
+# Environment variables
+.env
+.env.*
+
+# Large datasets and model artifacts (if excluded from Git)
+
+# Excluded folders
+ml-pipeline-workspace/
+category-generation-wizard/
+custom-category-generation-tool/
+smartpm2706/
+
+# Archives
+algorithms_clean.zip
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+*-venv/
+
+# Environment files
+.env
+.env.*
+
+
+# Temporary files
+*.swp
+*.swo
+
+# Large files excluded from GitHub
+explainable-learning-path/data/skill_builder_data.csv
+predictive-mentor-capacity-balancer/cleaned_data/studentVle_cleaned.csv
+predictive-mentor-capacity-balancer/cleaned_data/studentVle_enriched_cleaned.csv
+smartpm2706/progressAgent/progress_agent_bundle.pkl

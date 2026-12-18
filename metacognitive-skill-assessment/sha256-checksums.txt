@@ -1,0 +1,9 @@
+993174a3c204142919c4886011f68f6cde50d0e332e33e650a9fdaac682712ce  ./pyproject.toml
+f68e2bad68a394ea801ccc16ddaf60c72efc381df575bd4a7aba544c30c6560a  ./model/metacognitive-skill-assessment-train.py
+25ac4c5c3a01e992d57f90ae391711a0aac3f5f379e2f427fd8a1f396d8af5c6  ./model/metacognitive-skill-assessment-test.py
+aec6222ea2cafe9a922be91612051f6cb3a7faff4d12584e06874d49ff727bee  ./model/metacognitive-skill-assessment-model.pkl
+4cf923f21c9ba28f5c16d26ca2d0cec517a34d5f366196d6f212a05b37f3d1f7  ./app.py
+db89efc6d372a28fda83a0f07a7f276a839c76a95df2ce18e526f3c525fbb24d  ./README.md
+9e9c91e701da9155e7095503ed3e79e2f9e9ed58f3f5ec77362f1b2bb8248d24  ./uv.lock
+3c83431f25fd53e20ff4775535e68a4da4e9f3644df0d9bf9c2342759aebd9c4  ./data/metacognitive-skill-assessment-dataset.csv
+481ce8476ad7320bed62b9f1325df88e4794af61974ef58c96af81d114a73ce2  ./data/metacognitive-skill-assessment-synthetic-dataset-generator.py

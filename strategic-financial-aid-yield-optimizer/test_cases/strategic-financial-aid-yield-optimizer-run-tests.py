@@ -1,6 +1,6 @@
 """
 Sends every payload in test_payloads.json to a running instance of the
-/predict API (by default the Dockerized container) and checks that the
+/predict API (by default a local instance) and checks that the
 returned JSON matches what's expected: the right HTTP status, the right
 fields present, a probability that actually falls inside [0, 1], and -
 where the test case says so - a directionally-correct prediction (e.g. a
@@ -11,14 +11,14 @@ predicted probabilities (e.g. higher demonstrated_interest should never
 score lower than an otherwise-identical low-interest applicant), the same
 directional-sanity idea as Notebook 3's price-sensitivity monotonicity test.
 
-Run this AFTER the container/app is up, e.g.:
-    docker run --restart always -p 3000:3000 faid-yield-optimizer:v1 &
-    python test_cases/run_tests.py
+Run this AFTER the app is up, e.g.:
+    python scripts/app.py &
+    python3 test_cases/strategic-financial-aid-yield-optimizer-run-tests.py
 
 Usage:
-    python test_cases/run_tests.py [base_url]
+    python3 test_cases/strategic-financial-aid-yield-optimizer-run-tests.py [base_url]
 
-    base_url defaults to http://localhost:3000 (or the API_BASE_URL env var).
+    base_url defaults to http://localhost:9101 (or the API_BASE_URL env var).
 """
 import json
 import os
@@ -26,7 +26,7 @@ import sys
 
 import requests
 
-BASE_URL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("API_BASE_URL", "http://localhost:3000")
+BASE_URL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("API_BASE_URL", "http://localhost:9101")
 PAYLOADS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_payloads.json")
 
 
@@ -116,6 +116,16 @@ def main():
 
     health_ok = check_health()
     print("=" * 70)
+
+    try:
+        requests.get(f"{BASE_URL}/health", timeout=5)
+    except requests.RequestException:
+        print(f"No API is answering at {BASE_URL}, so no test cases were run.")
+        print("Start it in another terminal, from the project root, and leave it running:")
+        print("    export MODEL_SHA256=$(sha256sum model/strategic-financial-aid-yield-model.json | cut -d' ' -f1)")
+        print("    python3 scripts/app.py")
+        print("If it listens on a different port, pass the URL: <this script> http://localhost:PORT")
+        sys.exit(2)
 
     probabilities = {}
     results = []

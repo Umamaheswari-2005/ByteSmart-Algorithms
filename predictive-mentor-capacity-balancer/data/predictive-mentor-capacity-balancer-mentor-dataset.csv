@@ -1,0 +1,323 @@
+mentor_id,department,specialization,secondary_specialization,employment_type,experience_years,weekly_mentoring_hours,max_student_capacity,current_assigned_students
+M0001,STEM,DDD,,full_time,4,5.5,11,5
+M0002,STEM,CCC,,full_time,21,3.5,7,2
+M0003,STEM,EEE,CCC,full_time,2,3.5,7,3
+M0004,Social Sciences,AAA,,part_time,6,2.5,5,2
+M0005,STEM,CCC,,full_time,18,5.0,10,5
+M0006,STEM,CCC,,full_time,10,2.0,4,0
+M0007,STEM,FFF,,full_time,10,5.5,11,3
+M0008,STEM,DDD,,part_time,3,3.0,6,2
+M0009,STEM,EEE,,teaching_assistant,5,5.0,10,1
+M0010,Social Sciences,GGG,,part_time,15,3.5,7,4
+M0011,STEM,EEE,FFF,full_time,2,6.0,12,5
+M0012,STEM,CCC,,teaching_assistant,1,4.0,8,1
+M0013,STEM,FFF,EEE,full_time,11,5.0,10,7
+M0014,STEM,CCC,,full_time,6,5.5,11,6
+M0015,STEM,DDD,,part_time,9,2.5,5,2
+M0016,STEM,FFF,,full_time,3,8.0,16,5
+M0017,STEM,CCC,DDD,full_time,8,5.5,11,2
+M0018,STEM,CCC,,part_time,5,2.5,5,1
+M0019,Social Sciences,BBB,,part_time,3,2.0,4,2
+M0020,Social Sciences,AAA,BBB,part_time,5,3.0,6,2
+M0021,STEM,EEE,CCC,part_time,8,2.5,5,1
+M0022,Social Sciences,BBB,,full_time,5,4.0,8,2
+M0023,Social Sciences,BBB,,part_time,5,3.5,7,3
+M0024,Social Sciences,GGG,AAA,full_time,2,4.5,9,1
+M0025,Social Sciences,GGG,,teaching_assistant,2,3.5,7,0
+M0026,STEM,CCC,EEE,full_time,4,5.0,10,3
+M0027,Social Sciences,BBB,AAA,full_time,8,7.0,14,3
+M0028,Social Sciences,BBB,,part_time,7,2.0,4,0
+M0029,STEM,EEE,FFF,full_time,3,5.5,11,6
+M0030,STEM,FFF,,full_time,12,5.5,11,1
+M0031,STEM,CCC,DDD,full_time,4,5.5,11,4
+M0032,STEM,EEE,,part_time,10,1.5,3,1
+M0033,Social Sciences,BBB,,full_time,3,4.5,9,2
+M0034,STEM,EEE,FFF,part_time,3,4.0,8,2
+M0035,STEM,FFF,,teaching_assistant,4,6.0,12,7
+M0036,STEM,DDD,,full_time,21,5.5,11,3
+M0037,STEM,FFF,DDD,teaching_assistant,1,4.0,8,3
+M0038,Social Sciences,BBB,,full_time,8,5.0,10,1
+M0039,STEM,DDD,FFF,full_time,8,4.5,9,2
+M0040,STEM,DDD,FFF,part_time,7,2.5,5,2
+M0041,Social Sciences,GGG,,teaching_assistant,1,4.5,9,2
+M0042,Social Sciences,BBB,,full_time,17,5.5,11,0
+M0043,Social Sciences,GGG,,teaching_assistant,5,4.5,9,0
+M0044,Social Sciences,GGG,,teaching_assistant,3,3.5,7,1
+M0045,Social Sciences,BBB,,full_time,15,5.5,11,4
+M0046,Social Sciences,GGG,,part_time,4,3.0,6,1
+M0047,STEM,CCC,EEE,full_time,24,5.0,10,5
+M0048,STEM,CCC,FFF,full_time,26,6.0,12,2
+M0049,Social Sciences,BBB,,part_time,2,3.0,6,1
+M0050,Social Sciences,BBB,,part_time,9,2.5,5,0
+M0051,STEM,CCC,,full_time,3,6.0,12,7
+M0052,Social Sciences,AAA,,full_time,6,3.5,7,2
+M0053,STEM,DDD,,full_time,6,5.0,10,2
+M0054,Social Sciences,BBB,,part_time,7,2.5,5,2
+M0055,STEM,FFF,,full_time,11,5.0,10,1
+M0056,STEM,FFF,,full_time,8,6.0,12,4
+M0057,Social Sciences,GGG,,full_time,17,4.5,9,3
+M0058,Social Sciences,AAA,,full_time,10,5.5,11,2
+M0059,STEM,EEE,,full_time,6,5.0,10,5
+M0060,STEM,CCC,,teaching_assistant,2,3.5,7,2
+M0061,STEM,EEE,CCC,full_time,4,5.0,10,4
+M0062,Social Sciences,BBB,,full_time,35,5.0,10,5
+M0063,STEM,FFF,,full_time,6,5.0,10,3
+M0064,STEM,FFF,,part_time,4,3.5,7,4
+M0065,STEM,CCC,EEE,full_time,9,6.0,12,4
+M0066,STEM,DDD,EEE,part_time,5,4.0,8,5
+M0067,Social Sciences,BBB,,teaching_assistant,3,3.0,6,2
+M0068,Social Sciences,BBB,GGG,full_time,10,5.0,10,6
+M0069,STEM,DDD,,part_time,2,5.0,10,3
+M0070,STEM,CCC,,full_time,7,5.0,10,2
+M0071,Social Sciences,BBB,,teaching_assistant,2,2.0,4,0
+M0072,STEM,CCC,,part_time,7,3.5,7,5
+M0073,STEM,CCC,FFF,teaching_assistant,1,5.0,10,3
+M0074,STEM,FFF,,full_time,10,4.0,8,4
+M0075,STEM,FFF,,part_time,2,1.5,3,1
+M0076,STEM,CCC,,full_time,9,5.5,11,4
+M0077,STEM,EEE,,full_time,24,5.5,11,3
+M0078,Social Sciences,GGG,AAA,part_time,7,1.5,3,1
+M0079,STEM,FFF,CCC,full_time,2,6.0,12,6
+M0080,Social Sciences,BBB,AAA,part_time,17,3.5,7,2
+M0081,STEM,FFF,,full_time,4,4.5,9,3
+M0082,STEM,DDD,,teaching_assistant,4,6.0,12,6
+M0083,STEM,DDD,EEE,part_time,5,3.5,7,3
+M0084,STEM,EEE,,full_time,4,5.0,10,4
+M0085,STEM,EEE,FFF,teaching_assistant,3,4.0,8,1
+M0086,STEM,CCC,,part_time,2,3.0,6,1
+M0087,Social Sciences,BBB,,part_time,4,3.5,7,3
+M0088,STEM,DDD,,full_time,2,4.5,9,5
+M0089,Social Sciences,AAA,,part_time,4,2.0,4,0
+M0090,STEM,EEE,,part_time,7,3.5,7,4
+M0091,Social Sciences,BBB,AAA,teaching_assistant,3,2.5,5,0
+M0092,Social Sciences,BBB,GGG,part_time,11,2.5,5,4
+M0093,STEM,FFF,DDD,full_time,11,4.5,9,1
+M0094,STEM,FFF,,teaching_assistant,3,4.0,8,2
+M0095,Social Sciences,BBB,,full_time,16,3.5,7,4
+M0096,STEM,DDD,,full_time,35,5.5,11,2
+M0097,STEM,DDD,,teaching_assistant,4,2.5,5,2
+M0098,STEM,EEE,,teaching_assistant,5,5.0,10,2
+M0099,STEM,CCC,,full_time,12,5.0,10,1
+M0100,STEM,DDD,,part_time,3,1.5,3,2
+M0101,Social Sciences,BBB,,part_time,9,3.5,7,2
+M0102,STEM,EEE,CCC,teaching_assistant,3,2.5,5,0
+M0103,Social Sciences,GGG,,teaching_assistant,5,3.0,6,2
+M0104,STEM,DDD,FFF,full_time,3,3.5,7,6
+M0105,STEM,DDD,,full_time,4,3.0,6,2
+M0106,STEM,CCC,FFF,full_time,11,4.0,8,2
+M0107,STEM,CCC,DDD,full_time,5,4.5,9,1
+M0108,Social Sciences,BBB,,full_time,9,6.5,13,9
+M0109,STEM,EEE,CCC,full_time,3,6.5,13,7
+M0110,Social Sciences,BBB,AAA,full_time,9,6.0,12,1
+M0111,STEM,DDD,,part_time,4,2.0,4,1
+M0112,STEM,DDD,,full_time,13,5.5,11,5
+M0113,Social Sciences,BBB,GGG,part_time,4,4.0,8,1
+M0114,STEM,EEE,CCC,part_time,4,2.5,5,1
+M0115,STEM,CCC,EEE,full_time,11,4.0,8,3
+M0116,STEM,CCC,FFF,part_time,1,2.0,4,4
+M0117,STEM,CCC,,teaching_assistant,1,3.5,7,2
+M0118,STEM,DDD,CCC,full_time,3,7.0,14,5
+M0119,Social Sciences,BBB,,full_time,4,5.5,11,1
+M0120,STEM,CCC,FFF,full_time,12,5.5,11,1
+M0121,Social Sciences,BBB,AAA,full_time,10,6.0,12,3
+M0122,STEM,CCC,FFF,teaching_assistant,1,3.0,6,3
+M0123,Social Sciences,AAA,GGG,full_time,11,4.0,8,2
+M0124,STEM,DDD,,part_time,3,4.0,8,3
+M0125,Social Sciences,BBB,,full_time,11,5.5,11,7
+M0126,STEM,CCC,,part_time,13,4.5,9,5
+M0127,STEM,FFF,,part_time,2,3.0,6,4
+M0128,Social Sciences,BBB,,part_time,4,3.0,6,3
+M0129,Social Sciences,BBB,AAA,full_time,7,6.5,13,1
+M0130,Social Sciences,BBB,,part_time,4,3.0,6,4
+M0131,STEM,FFF,,full_time,5,4.5,9,1
+M0132,Social Sciences,BBB,,full_time,12,3.5,7,4
+M0133,STEM,FFF,CCC,full_time,2,5.0,10,4
+M0134,STEM,FFF,,full_time,4,3.5,7,0
+M0135,STEM,CCC,,full_time,13,5.5,11,4
+M0136,STEM,FFF,,full_time,28,4.5,9,4
+M0137,STEM,CCC,,teaching_assistant,2,3.5,7,1
+M0138,STEM,FFF,,full_time,4,5.5,11,7
+M0139,STEM,DDD,CCC,part_time,4,4.5,9,1
+M0140,STEM,FFF,CCC,full_time,5,7.5,15,10
+M0141,STEM,FFF,EEE,full_time,14,5.5,11,4
+M0142,STEM,FFF,CCC,teaching_assistant,5,4.5,9,5
+M0143,STEM,DDD,,teaching_assistant,1,4.5,9,4
+M0144,STEM,EEE,,part_time,2,3.0,6,2
+M0145,STEM,DDD,,teaching_assistant,3,3.0,6,3
+M0146,STEM,FFF,,teaching_assistant,1,5.0,10,4
+M0147,STEM,CCC,,teaching_assistant,3,4.0,8,3
+M0148,Social Sciences,BBB,GGG,full_time,4,5.0,10,3
+M0149,STEM,EEE,,full_time,2,5.0,10,6
+M0150,STEM,DDD,,full_time,6,4.5,9,1
+M0151,STEM,DDD,EEE,full_time,25,5.0,10,4
+M0152,STEM,CCC,DDD,full_time,8,4.5,9,5
+M0153,STEM,EEE,,full_time,9,3.5,7,4
+M0154,STEM,CCC,,full_time,17,5.5,11,6
+M0155,Social Sciences,GGG,,part_time,6,4.0,8,1
+M0156,Social Sciences,GGG,BBB,full_time,2,5.0,10,3
+M0157,STEM,FFF,DDD,teaching_assistant,1,3.0,6,1
+M0158,STEM,DDD,,teaching_assistant,2,4.0,8,3
+M0159,STEM,FFF,CCC,part_time,6,2.5,5,2
+M0160,STEM,DDD,,full_time,10,5.0,10,3
+M0161,STEM,EEE,,part_time,1,4.0,8,4
+M0162,Social Sciences,AAA,,part_time,4,3.0,6,3
+M0163,STEM,CCC,,teaching_assistant,3,3.0,6,3
+M0164,STEM,DDD,,full_time,8,4.5,9,3
+M0165,STEM,EEE,,part_time,7,4.5,9,1
+M0166,STEM,CCC,,full_time,6,6.5,13,2
+M0167,STEM,FFF,,full_time,14,6.0,12,4
+M0168,STEM,FFF,,part_time,5,2.5,5,1
+M0169,STEM,CCC,FFF,full_time,3,4.5,9,2
+M0170,Social Sciences,BBB,,part_time,15,3.0,6,4
+M0171,Social Sciences,BBB,,full_time,4,5.0,10,7
+M0172,STEM,CCC,,full_time,3,4.5,9,2
+M0173,STEM,FFF,,part_time,2,2.5,5,3
+M0174,STEM,CCC,,teaching_assistant,1,3.5,7,2
+M0175,STEM,DDD,,full_time,5,4.5,9,3
+M0176,STEM,DDD,,part_time,4,3.0,6,2
+M0177,STEM,CCC,EEE,full_time,17,4.5,9,1
+M0178,STEM,EEE,,part_time,2,2.0,4,1
+M0179,STEM,FFF,CCC,full_time,17,4.0,8,1
+M0180,Social Sciences,GGG,,full_time,4,5.5,11,3
+M0181,Social Sciences,BBB,,full_time,23,6.0,12,2
+M0182,STEM,EEE,DDD,part_time,14,3.0,6,3
+M0183,STEM,CCC,,full_time,35,5.5,11,3
+M0184,STEM,FFF,DDD,full_time,5,4.5,9,3
+M0185,STEM,DDD,EEE,full_time,5,5.5,11,7
+M0186,Social Sciences,AAA,,part_time,12,2.5,5,2
+M0187,Social Sciences,BBB,,teaching_assistant,1,2.5,5,2
+M0188,Social Sciences,BBB,,teaching_assistant,3,3.5,7,3
+M0189,STEM,DDD,FFF,full_time,3,6.0,12,3
+M0190,STEM,CCC,,full_time,8,6.5,13,2
+M0191,STEM,EEE,,full_time,6,4.5,9,1
+M0192,STEM,CCC,,teaching_assistant,3,4.5,9,4
+M0193,STEM,DDD,,full_time,9,4.5,9,2
+M0194,Social Sciences,BBB,,full_time,2,6.0,12,2
+M0195,STEM,CCC,,part_time,11,4.5,9,4
+M0196,STEM,FFF,,teaching_assistant,5,3.0,6,3
+M0197,STEM,DDD,FFF,full_time,12,6.0,12,4
+M0198,STEM,FFF,,teaching_assistant,2,4.5,9,2
+M0199,Social Sciences,BBB,,teaching_assistant,3,3.5,7,1
+M0200,STEM,CCC,FFF,full_time,4,4.0,8,2
+M0201,STEM,FFF,,full_time,9,6.5,13,2
+M0202,STEM,CCC,,full_time,12,3.5,7,1
+M0203,Social Sciences,BBB,,teaching_assistant,5,3.5,7,3
+M0204,Social Sciences,GGG,,full_time,3,4.0,8,3
+M0205,STEM,CCC,,part_time,4,3.0,6,1
+M0206,STEM,EEE,FFF,full_time,10,6.0,12,4
+M0207,Social Sciences,AAA,,part_time,8,2.0,4,1
+M0208,STEM,FFF,DDD,full_time,4,6.0,12,4
+M0209,Social Sciences,GGG,BBB,part_time,9,3.5,7,3
+M0210,Social Sciences,GGG,,full_time,6,4.0,8,4
+M0211,STEM,CCC,,part_time,5,1.5,3,1
+M0212,STEM,DDD,FFF,full_time,7,6.5,13,2
+M0213,STEM,FFF,EEE,part_time,2,3.5,7,1
+M0214,STEM,EEE,,full_time,9,4.0,8,3
+M0215,STEM,CCC,FFF,part_time,2,3.0,6,2
+M0216,STEM,DDD,,part_time,9,2.0,4,0
+M0217,STEM,CCC,FFF,full_time,3,5.0,10,6
+M0218,Social Sciences,BBB,,part_time,5,3.0,6,5
+M0219,STEM,FFF,,part_time,15,2.0,4,1
+M0220,Social Sciences,BBB,,full_time,11,4.0,8,3
+M0221,STEM,DDD,CCC,full_time,6,3.5,7,2
+M0222,Social Sciences,BBB,,part_time,15,1.5,3,2
+M0223,STEM,FFF,,full_time,13,3.5,7,4
+M0224,STEM,FFF,DDD,full_time,5,5.5,11,5
+M0225,Social Sciences,AAA,,full_time,8,4.5,9,1
+M0226,Social Sciences,GGG,,part_time,5,3.5,7,5
+M0227,STEM,EEE,CCC,part_time,4,3.0,6,0
+M0228,STEM,FFF,CCC,full_time,17,6.5,13,1
+M0229,Social Sciences,BBB,AAA,full_time,9,5.0,10,1
+M0230,Social Sciences,GGG,,full_time,31,6.0,12,6
+M0231,STEM,EEE,CCC,full_time,5,5.5,11,3
+M0232,Social Sciences,AAA,,full_time,5,4.0,8,5
+M0233,STEM,CCC,,full_time,9,5.0,10,1
+M0234,Social Sciences,BBB,AAA,full_time,7,3.5,7,1
+M0235,STEM,FFF,,part_time,1,3.0,6,2
+M0236,STEM,DDD,,teaching_assistant,4,3.0,6,4
+M0237,STEM,FFF,CCC,full_time,12,4.0,8,0
+M0238,STEM,FFF,,full_time,8,4.0,8,4
+M0239,STEM,CCC,,full_time,4,5.5,11,1
+M0240,Social Sciences,BBB,,full_time,15,4.5,9,4
+M0241,STEM,EEE,,teaching_assistant,1,4.0,8,1
+M0242,STEM,CCC,FFF,teaching_assistant,1,5.5,11,4
+M0243,Social Sciences,GGG,,part_time,8,2.5,5,0
+M0244,STEM,CCC,FFF,full_time,10,5.5,11,0
+M0245,Social Sciences,GGG,,part_time,5,3.5,7,2
+M0246,Social Sciences,AAA,,full_time,7,6.0,12,1
+M0247,Social Sciences,BBB,,teaching_assistant,3,3.0,6,1
+M0248,STEM,FFF,CCC,full_time,3,6.0,12,7
+M0249,Social Sciences,BBB,,part_time,4,2.0,4,1
+M0250,Social Sciences,BBB,,part_time,11,3.5,7,3
+M0251,Social Sciences,BBB,,part_time,5,3.0,6,2
+M0252,STEM,DDD,,full_time,15,3.5,7,2
+M0253,Social Sciences,BBB,GGG,part_time,11,3.0,6,5
+M0254,STEM,FFF,,part_time,5,3.0,6,3
+M0255,STEM,CCC,EEE,part_time,7,3.5,7,3
+M0256,Social Sciences,GGG,,teaching_assistant,4,2.5,5,4
+M0257,STEM,FFF,,full_time,18,4.5,9,1
+M0258,STEM,EEE,FFF,full_time,9,4.0,8,3
+M0259,STEM,FFF,,full_time,10,4.0,8,7
+M0260,STEM,FFF,,teaching_assistant,2,4.0,8,3
+M0261,STEM,EEE,,teaching_assistant,5,4.5,9,3
+M0262,STEM,EEE,FFF,full_time,9,4.5,9,6
+M0263,STEM,FFF,EEE,full_time,4,6.0,12,10
+M0264,STEM,FFF,,teaching_assistant,5,4.0,8,3
+M0265,Social Sciences,GGG,,part_time,4,4.5,9,5
+M0266,STEM,EEE,,full_time,12,4.0,8,3
+M0267,STEM,DDD,EEE,full_time,9,6.0,12,0
+M0268,Social Sciences,BBB,GGG,full_time,5,3.0,6,0
+M0269,STEM,EEE,CCC,full_time,6,5.5,11,3
+M0270,STEM,DDD,EEE,part_time,12,4.0,8,0
+M0271,STEM,FFF,,teaching_assistant,1,4.0,8,2
+M0272,STEM,CCC,DDD,teaching_assistant,1,3.0,6,2
+M0273,Social Sciences,BBB,,part_time,3,2.5,5,1
+M0274,Social Sciences,AAA,,full_time,8,6.0,12,4
+M0275,Social Sciences,BBB,,full_time,13,5.5,11,2
+M0276,STEM,CCC,FFF,full_time,4,5.0,10,0
+M0277,STEM,EEE,,part_time,12,2.5,5,2
+M0278,Social Sciences,BBB,,part_time,3,3.5,7,2
+M0279,STEM,FFF,,teaching_assistant,4,5.0,10,2
+M0280,STEM,CCC,,full_time,2,6.0,12,2
+M0281,Social Sciences,BBB,,teaching_assistant,5,4.0,8,2
+M0282,STEM,FFF,,full_time,11,4.5,9,3
+M0283,STEM,FFF,DDD,full_time,2,4.0,8,2
+M0284,Social Sciences,BBB,AAA,teaching_assistant,4,5.0,10,6
+M0285,STEM,CCC,,full_time,4,4.0,8,5
+M0286,STEM,FFF,,part_time,3,3.0,6,1
+M0287,STEM,DDD,FFF,full_time,2,5.5,11,4
+M0288,Social Sciences,GGG,BBB,full_time,6,5.0,10,6
+M0289,STEM,CCC,,part_time,4,2.0,4,0
+M0290,Social Sciences,GGG,,full_time,8,6.5,13,4
+M0291,STEM,FFF,,part_time,6,2.5,5,2
+M0292,Social Sciences,BBB,GGG,part_time,2,3.5,7,1
+M0293,Social Sciences,BBB,,full_time,7,4.5,9,3
+M0294,STEM,DDD,,teaching_assistant,1,4.5,9,3
+M0295,STEM,DDD,,teaching_assistant,4,5.5,11,1
+M0296,Social Sciences,GGG,AAA,full_time,4,4.0,8,1
+M0297,STEM,DDD,CCC,part_time,13,2.5,5,3
+M0298,STEM,DDD,CCC,part_time,19,3.5,7,2
+M0299,Social Sciences,BBB,AAA,full_time,2,3.5,7,1
+M0300,Social Sciences,BBB,,full_time,11,4.0,8,6
+M0301,STEM,FFF,,full_time,3,4.5,9,3
+M0302,STEM,FFF,DDD,full_time,6,6.5,13,2
+M0303,Social Sciences,BBB,,full_time,9,3.5,7,2
+M0304,STEM,DDD,,teaching_assistant,1,2.0,4,2
+M0305,STEM,FFF,,part_time,3,3.0,6,2
+M0306,STEM,DDD,CCC,part_time,20,2.0,4,2
+M0307,STEM,FFF,,teaching_assistant,3,3.5,7,4
+M0308,STEM,FFF,CCC,full_time,3,4.5,9,3
+M0309,STEM,DDD,FFF,full_time,13,4.5,9,7
+M0310,STEM,CCC,FFF,full_time,12,6.0,12,6
+M0311,STEM,DDD,CCC,full_time,14,5.5,11,8
+M0312,STEM,CCC,,teaching_assistant,1,4.0,8,4
+M0313,STEM,CCC,,part_time,6,2.5,5,3
+M0314,STEM,EEE,CCC,full_time,28,4.5,9,1
+M0315,STEM,CCC,,full_time,8,5.0,10,2
+M0316,Social Sciences,GGG,,teaching_assistant,5,5.0,10,5
+M0317,Social Sciences,BBB,GGG,part_time,10,2.5,5,1
+M0318,STEM,DDD,,full_time,8,5.0,10,7
+M0319,Social Sciences,BBB,AAA,full_time,13,6.0,12,2
+M0320,STEM,CCC,DDD,part_time,5,3.0,6,5
+M0321,STEM,FFF,,full_time,8,5.5,11,5
+M0322,STEM,CCC,,full_time,5,5.0,10,2

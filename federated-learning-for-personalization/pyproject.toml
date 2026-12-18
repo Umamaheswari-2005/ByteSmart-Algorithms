@@ -1,0 +1,17 @@
+[project]
+name = "federated-learning-for-personalization"
+version = "2.0.0"
+description = "Federated (FedProx) early-warning model with per-institution personalization, served with FastAPI on port 9201."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.5",
+]
+
+[tool.uv]
+package = false

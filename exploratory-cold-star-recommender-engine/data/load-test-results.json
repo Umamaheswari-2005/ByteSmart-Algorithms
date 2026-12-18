@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-17",
+  "service": "Uvicorn on 127.0.0.1:9110, one worker, API token authentication enabled",
+  "tool": "recommender-system/load-test.py",
+  "query_mix": "round-robin over data/recommendation-evaluation-queries.jsonl",
+  "profiles": [
+    {
+      "requests": 200,
+      "concurrency": 20,
+      "elapsed_seconds": 5.381,
+      "throughput_rps": 37.17,
+      "statuses": {
+        "200": 200
+      },
+      "latency_ms": {
+        "p50": 125.22,
+        "p95": 153.06,
+        "p99": 333.68,
+        "max": 466.29
+      },
+      "failures": []
+    },
+    {
+      "requests": 500,
+      "concurrency": 50,
+      "elapsed_seconds": 12.935,
+      "throughput_rps": 38.65,
+      "statuses": {
+        "200": 500
+      },
+      "latency_ms": {
+        "p50": 124.42,
+        "p95": 162.84,
+        "p99": 232.03,
+        "max": 258.13
+      },
+      "failures": []
+    }
+  ],
+  "note": "Current build with token authentication and process-local token-bucket rate limiter enabled at 6000/minute with burst 600 for this load run. Loopback development host, one worker; not a target-host or sustained soak test."
+}

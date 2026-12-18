@@ -1,0 +1,11 @@
+dc3fae4570a4766ffae81287c3944d0c6097a337762209b35e5301108af5e78d  ./pyproject.toml
+089df4c6c22d06fa403c8f624f68fa350a5929b1a8236a2f6b2932c0cec1e273  ./model/real-time-labor-market-sync-test.py
+e5a77a789ffa9d38eb0dd68c497018c189f257933258862c2671acd76ab76505  ./model/real-time-labor-market-sync-train.py
+38d83948edf81e8d6a8494d6ab6afbe37c815893815f142928cc7950214afbc6  ./model/labor-market-sync-model.pkl
+9133385735444656db87f718100382c3402bdc5032e9d84fa3277d1b4f02bf7d  ./app.py
+3cac099bbfd3776b2a78b802bb2d0b162d2cfede031dd59c4b3198a9a687c851  ./uv.lock
+80a3b902cd852b0f203aead7b2d70197073145be71088cceebcdc9ffae6104e1  ./data/oews-national-raw.csv
+69c977c2ecde6cebf06bef8afdc879966f36bb8f300b46ad9a6a83153170afb7  ./data/real-time-labor-market-sync-dataset-preprocess.py
+315bc28c05ca8a409986a649343451e414d378f2ef5f41212086eb0307530d65  ./data/jobicy-jobs-raw.csv
+812df5434040b1821ac4ca6ee13b00870ecc26614f470715238e3923b9d6216a  ./data/labor-market-sync-dataset.csv
+efe0298ff0e097b0422e3f24e4ec1b50a8c152d6f9fbb58eb9880883bd7484e7  ./data/bls-series-raw.csv

@@ -1,0 +1,8 @@
+fbbcbe6799e82a55812f9223ff34d5887b5f1e7c7b0e0d776b305b900a1c9973  ./pyproject.toml
+2f181121bce8f1027e64acd781b0a791840899f19f46d90f450cd79c6dbe1257  ./model/faculty-burnout-risk-train.py
+15cdfc19ded1fcf38c613ea3bcd728cda3d5d9c3d1d9fb1f24355e092cd02e1d  ./model/faculty-burnout-risk-model.pkl
+6f31a55736fabfdd801da0007e851ac30c90cc4abccb844b3ad3c4b41418c58e  ./model/faculty-burnout-risk-test.py
+061ba3e8daa6edb923027d8d5f8c90de7651cdf2c2adf97b6f55eee07d4aea76  ./app.py
+fe4c5910baceb010acd6d2e5c4c9f7bd2db058cd21e543091c2c02608c09c703  ./uv.lock
+675bd87db8cf7b59ff80f6bc6658a45f4a371d9ad9790921b1bd34593a79981e  ./data/faculty-burnout-risk-synthetic-dataset-generator.py
+f1383dfaf1ef67be5ac0774a7225c3c99d8008a1de5a94aaf1a14c4649f799ac  ./data/faculty-burnout-risk-dataset.csv

@@ -1,0 +1,8 @@
+de41e1194cd2bac5e376427c517023f9d35c7245b4dab9a57c62f48e9513f2e2  ./pyproject.toml
+9086071195f47d41f0173937f60e78513b334c95475c3bb53092777b5a1803ad  ./model/motivation-and-engagement-scoring-model.pkl
+d51fe6918b77aa543b90421375ed8b1d8bfcc5295fe39dc13d0faf32e654d61c  ./model/motivation-and-engagement-scoring-test.py
+9c43e36fbc5ef16d657f4399fefcd039721cff960ec55ae356201a62b910923f  ./model/motivation-and-engagement-scoring-train.py
+1da6c572e5b4ada82cfa41239354a0e4877b7900ed398b327a7cd6d036d09cb1  ./app.py
+f6bba448fa0bdf0c6ea3e4a02255819847ee96b17167cd5a1efc9a491a2368f0  ./uv.lock
+95a54e55c7e67d794077e0c556f04636407a4a6c58237d1609948ae0dcd8b562  ./data/motivation-and-engagement-scoring-dataset.csv
+1b4c943b6ab1f15747ea0027ce2e6cfd53b629db9bc2b89205f1663fc49b8b5b  ./data/motivation-and-engagement-scoring-dataset-preprocessing.py

@@ -9,11 +9,23 @@ UNCHANGED from the original notebook - only the Colab-specific bits
 (files.upload()/files.download(), /content/ paths, display()) were replaced
 with plain local file paths and print().
 
-Usage:
-    python scripts/generate_dataset.py
+Usage (from the project root):
+    python scripts/strategic-financial-aid-yield-optimizer-synthetic-dataset-generator.py
+        writes data/*.csv and data/feature_spec.json (feature-specification fingerprint)
+    python scripts/strategic-financial-aid-yield-optimizer-synthetic-dataset-generator.py --check-real-data FILE.csv
+        runs the real-data pre-flight checks on FILE.csv (never modifies it)
+
+Self-contained: the shared feature specification (also present, identically, in
+the training script and app.py) is included below.
+
+All records are SYNTHETIC. The enrollment label is produced by a hand-written
+formula over the generated inputs (see generate_dataset), so it is not ground
+truth and cannot support any claim about real applicants.
 """
 
+import argparse
 import os
+import sys
 
 # NumPy is used for random-number generation and numerical calculations.
 import numpy as np
@@ -21,6 +33,157 @@ import numpy as np
 # Pandas is used to create, organize, and manipulate the applicant dataset.
 import pandas as pd
 
+# =============================================================================
+# BEGIN SHARED FEATURE SPECIFICATION (v3.1.0)
+# This block is copied IDENTICALLY into the dataset generator, the training
+# script and app.py so that each file is self-contained. Do not edit one copy
+# alone: feature_spec_fingerprint() hashes the constants AND sample outputs of
+# derive() and encode(). The generator records the fingerprint next to the data,
+# training refuses to run and the service refuses to start if their copy gives a
+# different fingerprint (remediation A-05 safeguard for the single-file layout).
+# =============================================================================
+import hashlib
+import json
+
+import numpy as np
+import pandas as pd
+
+# Ordinal tier codes used by the trained model. Prompt A (CL-10) found the
+# ordering unjustified; it is kept unchanged here because changing it requires
+# retraining and a human decision (see remediation report).
+TIER_MAPPING = {
+    "Community College": 0,
+    "Regional Comprehensive": 1,
+    "R2 Doctoral": 2,
+    "R1 Research": 3,
+    "Liberal Arts College": 4,
+}
+
+LOCALE_CATEGORIES = ["City", "Suburb", "Town", "Rural"]
+# pandas.get_dummies(drop_first=True) drops the alphabetically first category
+# and appends the remaining dummies in alphabetical order.
+LOCALE_BASELINE = "City"
+LOCALE_DUMMY_CATEGORIES = sorted(c for c in LOCALE_CATEGORIES if c != LOCALE_BASELINE)
+
+# Training-time aid rules (original generator L110-115, L506-519).
+# PROVISIONAL at serving time pending reviewer decision Q3.
+MAX_AID_SHARE_OF_COA = 0.95
+NPIR_INCOME_FLOOR = 1000
+NPIR_CLIP_MAX = 5.0
+
+# Ordered model inputs, by name. Serving aligns to the model manifest by name.
+MODEL_FEATURES = [
+    "is_in_state", "student_aid_index", "adjusted_gross_income", "first_gen", "pell_eligible",
+    "hs_gpa", "sat_act_percentile", "institutional_tier", "cost_of_attendance", "miles_from_campus",
+    "fafsa_month_sin", "fafsa_month_cos", "demonstrated_interest", "merit_scholarship_amt",
+    "need_grant_amt", "net_price", "net_price_to_income_ratio", "financial_aid_discount_rate",
+    "unmet_financial_need_gap", "engagement_velocity",
+] + [f"urban_centric_locale_{c}" for c in LOCALE_DUMMY_CATEGORIES]
+
+DERIVED_FIELDS = ["net_price", "net_price_to_income_ratio", "financial_aid_discount_rate", "unmet_financial_need_gap"]
+
+
+class FeatureAlignmentError(ValueError):
+    """Raised when produced features and expected model features differ by name."""
+
+
+def derive(cost_of_attendance, merit, need, sai, agi):
+    """Derived aid quantities, computed exactly as in training.
+
+    Works on scalars or numpy arrays. Returns a dict with total_aid_package,
+    net_price, net_price_to_income_ratio (raw, before log1p),
+    financial_aid_discount_rate and unmet_financial_need_gap.
+    """
+    coa = np.asarray(cost_of_attendance, dtype=float)
+    total = np.clip(np.asarray(merit, dtype=float) + np.asarray(need, dtype=float), 0,
+                    coa * MAX_AID_SHARE_OF_COA).round(0)
+    net_price = np.clip(coa - total, 0, None).round(0)
+    npir = (coa - total) / np.clip(np.asarray(agi, dtype=float), NPIR_INCOME_FLOOR, None)
+    npir = np.clip(npir, 0, NPIR_CLIP_MAX).round(4)
+    fadr = (total / coa).round(4)
+    ufng = np.clip(coa - (np.asarray(sai, dtype=float) + total), 0, None).round(0)
+    out = {"total_aid_package": total, "net_price": net_price, "net_price_to_income_ratio": npir,
+           "financial_aid_discount_rate": fadr, "unmet_financial_need_gap": ufng}
+    if np.ndim(coa) == 0:
+        out = {k: float(v) for k, v in out.items()}
+    return out
+
+
+def encode(df):
+    """Encode raw applicant columns into model columns (tier code, locale dummies, log1p NPIR).
+
+    Only transforms the columns present; never adds placeholder values.
+    """
+    out = df.copy()
+    if "institutional_tier" in out.columns:
+        out["institutional_tier"] = out["institutional_tier"].map(TIER_MAPPING)
+    if "urban_centric_locale" in out.columns:
+        locale = out.pop("urban_centric_locale")
+        for cat in LOCALE_DUMMY_CATEGORIES:
+            out[f"urban_centric_locale_{cat}"] = (locale == cat).astype(int)
+    if "net_price_to_income_ratio" in out.columns:
+        out["net_price_to_income_ratio"] = np.log1p(out["net_price_to_income_ratio"])
+    return out
+
+
+def check_alignment(produced_columns, expected_columns):
+    """Raise FeatureAlignmentError unless both name sets are identical."""
+    produced, expected = list(produced_columns), list(expected_columns)
+    missing = [c for c in expected if c not in produced]
+    extra = [c for c in produced if c not in expected]
+    if missing or extra:
+        raise FeatureAlignmentError(
+            f"Feature mismatch between preprocessing and model: missing={missing} unexpected={extra}")
+
+
+def align(df, expected_columns):
+    """Return df with columns in the expected order, after an exact name check."""
+    check_alignment(df.columns, expected_columns)
+    return df[list(expected_columns)]
+
+
+ARTIFACT_FORMAT = "sklearn-pipeline-pickle"
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def default_manifest_path(model_path):
+    base, _ = os.path.splitext(model_path)
+    return base + "-manifest.json"
+
+
+def feature_spec_fingerprint():
+    """SHA-256 over the feature constants and sample outputs of derive()/encode()."""
+    probe_derive = derive([63000.0, 8000.0, 19000.0], [22000.0, 0.0, 1500.0], [18000.0, 9000.0, 6000.0],
+                          [3200.0, -1500.0, 3200.0], [61000.0, 0.0, 58000.0])
+    probe_raw = pd.DataFrame({
+        "institutional_tier": list(TIER_MAPPING),
+        "urban_centric_locale": ["City", "Suburb", "Town", "Rural", "City"],
+        "net_price_to_income_ratio": [0.0, 0.377, 1.0, 5.0, 0.1],
+    })
+    encoded = encode(probe_raw)
+    spec = {
+        "TIER_MAPPING": TIER_MAPPING, "LOCALE_CATEGORIES": LOCALE_CATEGORIES, "LOCALE_BASELINE": LOCALE_BASELINE,
+        "MODEL_FEATURES": MODEL_FEATURES, "DERIVED_FIELDS": DERIVED_FIELDS,
+        "MAX_AID_SHARE_OF_COA": MAX_AID_SHARE_OF_COA, "NPIR_INCOME_FLOOR": NPIR_INCOME_FLOOR,
+        "NPIR_CLIP_MAX": NPIR_CLIP_MAX, "ARTIFACT_FORMAT": ARTIFACT_FORMAT,
+        "derive_probe": {k: [float(x) for x in v] for k, v in probe_derive.items()},
+        "encode_probe": {"columns": list(encoded.columns),
+                         "values": encoded.astype(float).round(12).to_numpy().tolist()},
+    }
+    return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
+# =============================================================================
+# END SHARED FEATURE SPECIFICATION
+# =============================================================================
+
+
+FEATURE_SPEC_FILE = "feature_spec.json"
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 # Approximate relative population weights for U.S. states.
@@ -112,13 +275,12 @@ RNG_MIN_COA = 8000
 # deliberate free-tuition program, so an unconstrained sum could otherwise
 # produce implausible FADR values right at 1.0. 0.95 leaves room for the
 # rare near-full-ride case without letting it become a systematic artifact.
-MAX_AID_SHARE_OF_COA = 0.95
+# (MAX_AID_SHARE_OF_COA = 0.95 is defined in the shared feature specification block above.)
 
-# tighten the NPIR cap. A ratio above ~3.0 (net price triple a
-# family's entire annual income) is already an extreme-outlier regime;
-# capping here keeps the raw column usable without needing a hard
-# downstream winsorization step just to make the column plottable.
-NPIR_CAP = 3.0
+# NOTE (remediation A-14): an earlier comment here described an NPIR cap of
+# 3.0 (constant NPIR_CAP), but that constant was never applied. NPIR is clipped
+# at 5.0 (NPIR_CLIP_MAX in the shared feature specification block). The value is unchanged so that the
+# generated data, and therefore the trained model, stay identical.
 
 # instead of hard-clipping implausible low test scores to a
 # placeholder "1st percentile" (which piles many dissimilar students up on
@@ -483,60 +645,16 @@ def generate_dataset(n=10000, seed=42):
     ).round(0)
 
 
-    # cap the combined package below full COA (see
-    # MAX_AID_SHARE_OF_COA) instead of allowing it to reach exactly 100%.
-    # Calculate the total financial-aid package by adding
-    # merit scholarship and need-based grant.
-    total_aid_package = np.clip(
-        merit_scholarship_amt + need_grant_amt,
-        0, cost_of_attendance * MAX_AID_SHARE_OF_COA,
-    ).round(0)
-
-    # Calculate the net price that the student is expected to pay
-    # after receiving financial aid.
-    net_price = np.clip(
-        cost_of_attendance - total_aid_package,
-        0,
-        None
-    ).round(0)
-
-    # Derived financial-aid features
-    # Calculate the Net Price to Income Ratio (NPIR).
-    # This represents the remaining education cost relative to household income.
-    npir = (
-        cost_of_attendance - total_aid_package
-    ) / np.clip(
-        adjusted_gross_income,
-        1000,
-        None
-    )
-
-    # Restrict NPIR to a reasonable range and round the result.
-    npir = np.clip(
-        npir,
-        0,
-        5
-    ).round(4)
-
-    # Calculate the Financial Aid Discount Rate (FADR).
-    # It represents the proportion of the cost of attendance
-    # covered by financial aid.
-    fadr = (
-        total_aid_package /
-        cost_of_attendance
-    ).round(4)
-
-    # Calculate the Unmet Financial Need Gap (UFNG).
-    # It represents the remaining need after considering the
-    # Student Aid Index and financial-aid package.
-    # floor the unmet-need gap at 0. A university legally cannot
-    # over-package a student past the cost of attendance, so a negative
-    # "gap" is a contradiction in terms — it should read as "fully met", 0.
-    ufng = (
-        cost_of_attendance
-        - (student_aid_index + total_aid_package)
-    )
-    ufng = np.clip(ufng, 0, None).round(0)
+    # Derived aid quantities (total aid capped at MAX_AID_SHARE_OF_COA x COA,
+    # net price, NPIR, FADR, UFNG) are computed by the shared derive() (feature specification block)
+    # so that training and serving use exactly the same definitions.
+    derived = derive(cost_of_attendance, merit_scholarship_amt, need_grant_amt,
+                     student_aid_index, adjusted_gross_income)
+    total_aid_package = derived["total_aid_package"]
+    net_price = derived["net_price"]
+    npir = derived["net_price_to_income_ratio"]
+    fadr = derived["financial_aid_discount_rate"]
+    ufng = derived["unmet_financial_need_gap"]
 
     # Generate the number of days available for the engagement period.
     days_to_decision = rng.integers(
@@ -656,24 +774,9 @@ def build_model_ready_dataset(df):
     cols_to_drop = ["total_aid_package", "state_residency", "fafsa_submitted_month"]
     model_df = model_df.drop(columns=[col for col in cols_to_drop if col in model_df.columns])
 
-    # 2. Convert high-cardinality text blocks into explicit numeric representations
-    tier_mapping = {
-        "Community College": 0,
-        "Regional Comprehensive": 1,
-        "R2 Doctoral": 2,
-        "R1 Research": 3,
-        "Liberal Arts College": 4
-    }
-    if "institutional_tier" in model_df.columns:
-        model_df["institutional_tier"] = model_df["institutional_tier"].map(tier_mapping)
-
-    # One-Hot Encode low-cardinality geographic segments safely
-    if "urban_centric_locale" in model_df.columns:
-        model_df = pd.get_dummies(model_df, columns=["urban_centric_locale"], drop_first=True, dtype=int)
-
-    # 3. Stabilize extreme financial ratios to protect linear and distance-based vectors
-    if "net_price_to_income_ratio" in model_df.columns:
-        model_df["net_price_to_income_ratio"] = np.log1p(model_df["net_price_to_income_ratio"])
+    # 2-3. Tier code, locale dummies and log1p(NPIR) via the shared encoder
+    # (the same function the API uses at serving time).
+    model_df = encode(model_df)
 
     # sat_act_percentile NaNs are left as-is deliberately; if your
     # model can't handle NaN natively, impute per institutional tier
@@ -683,7 +786,96 @@ def build_model_ready_dataset(df):
 
     return model_df
 
+# =============================================================================
+# Real-data pre-flight checks (formerly check_real_data.py)
+# =============================================================================
+# Pre-flight checks for a REAL applicant dataset before any real-data validation
+# (remediation BL-01 support; Prompt C TC-C-003).
+#
+# The script never modifies, generates or relabels data. It exits with status 1
+# and lists every failed check unless ALL of the following hold:
+#
+#   * every model input column, the label column 'enrolled', 'applicant_id',
+#     'admission_cycle' and 'data_origin' are present;
+#   * every row has data_origin == 'REAL' (synthetic rows are refused);
+#   * 'enrolled' is 0/1 with no missing values;
+#   * applicant_id is unique within each admission cycle, and at least two
+#     cycles are present (needed for a temporal hold-out);
+#   * derived aid fields agree with the shared derive() within the API
+#     tolerances.
+#
+# It also REPORTS (does not decide) a label-independence indicator: the in-sample
+# AUC of a depth-3 tree predicting the label from the inputs. A value close to
+# 1.0 suggests the label may be computed from the inputs and must be reviewed
+# by a person (the synthetic label has this problem; Prompt A LB-01).
+RAW_INPUTS = [
+    "is_in_state", "student_aid_index", "adjusted_gross_income", "first_gen", "pell_eligible", "hs_gpa",
+    "sat_act_percentile", "institutional_tier", "cost_of_attendance", "miles_from_campus", "fafsa_month_sin",
+    "fafsa_month_cos", "demonstrated_interest", "merit_scholarship_amt", "need_grant_amt", "net_price",
+    "net_price_to_income_ratio", "financial_aid_discount_rate", "unmet_financial_need_gap", "engagement_velocity",
+    "urban_centric_locale",
+]
+REQUIRED = RAW_INPUTS + ["enrolled", "applicant_id", "admission_cycle", "data_origin"]
+REAL_DATA_TOLERANCE = {"net_price": 1.0, "unmet_financial_need_gap": 1.0,
+             "net_price_to_income_ratio": 0.001, "financial_aid_discount_rate": 0.001}
+
+
+def check_real_data(path):
+    """Real-data pre-flight checks (remediation BL-01 support). Never modifies data;
+    exits with status 1 listing every failed check."""
+    df = pd.read_csv(path)
+    failures = []
+
+    missing = [c for c in REQUIRED if c not in df.columns]
+    if missing:
+        failures.append(f"missing columns: {missing}")
+    if "data_origin" not in df.columns:
+        failures.append("no data_origin column: the file cannot be shown to contain REAL records")
+    elif not (df["data_origin"] == "REAL").all():
+        failures.append(f"data_origin values other than REAL: {sorted(df['data_origin'].astype(str).unique())[:5]}")
+    if "enrolled" in df.columns and not df["enrolled"].isin([0, 1]).all():
+        failures.append("enrolled must be 0/1 with no missing values")
+    if {"applicant_id", "admission_cycle"} <= set(df.columns):
+        if df.duplicated(["admission_cycle", "applicant_id"]).any():
+            failures.append("applicant_id repeated within an admission cycle")
+        if df["admission_cycle"].nunique() < 2:
+            failures.append("fewer than two admission cycles: a temporal hold-out is impossible")
+    needed = ["cost_of_attendance", "merit_scholarship_amt", "need_grant_amt", "student_aid_index", "adjusted_gross_income"]
+    if set(needed + DERIVED_FIELDS) <= set(df.columns):
+        d = derive(df["cost_of_attendance"], df["merit_scholarship_amt"], df["need_grant_amt"],
+                   df["student_aid_index"], df["adjusted_gross_income"])
+        for f in DERIVED_FIELDS:
+            bad = int((np.abs(df[f].to_numpy() - d[f]) > REAL_DATA_TOLERANCE[f]).sum())
+            if bad:
+                failures.append(f"{f}: {bad} rows disagree with the documented derivation")
+
+    if "enrolled" in df.columns and df["enrolled"].isin([0, 1]).all() and df["enrolled"].nunique() == 2:
+        from sklearn.metrics import roc_auc_score
+        from sklearn.tree import DecisionTreeClassifier
+        X = df[[c for c in RAW_INPUTS if c in df.columns and pd.api.types.is_numeric_dtype(df[c])]].fillna(-1)
+        tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(X, df["enrolled"])
+        auc = roc_auc_score(df["enrolled"], tree.predict_proba(X)[:, 1])
+        print(f"Label-independence indicator (in-sample AUC of a depth-3 tree on the inputs): {auc:.4f} "
+              "- for human review; values near 1.0 suggest a label computed from the inputs.")
+
+    if failures:
+        print("REFUSED: the dataset does not pass the real-data pre-flight checks:")
+        for f in failures:
+            print(f"  - {f}")
+        sys.exit(1)
+    print("All pre-flight checks passed. This does not validate the model; it only allows real-data evaluation to start.")
+
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Generate the synthetic dataset, or check a real dataset.")
+    parser.add_argument("--check-real-data", metavar="CSV",
+                        help="run the real-data pre-flight checks on CSV instead of generating data")
+    args = parser.parse_args()
+    if args.check_real_data:
+        check_real_data(args.check_real_data)
+        return
+
     # Define the number of synthetic student records to generate.
     N = 6000
 
@@ -700,6 +892,10 @@ def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     df.to_csv(RAW_OUTPUT_PATH, index=False)
     model_df.to_csv(MODEL_OUTPUT_PATH, index=False)
+    # Record which feature specification produced this data; training checks it.
+    with open(os.path.join(DATA_DIR, FEATURE_SPEC_FILE), "w") as f:
+        json.dump({"feature_spec_sha256": feature_spec_fingerprint()}, f, indent=2)
+        f.write("\n")
 
     # Display a confirmation message after successfully generating the dataset.
     print("Dataset generated successfully!")

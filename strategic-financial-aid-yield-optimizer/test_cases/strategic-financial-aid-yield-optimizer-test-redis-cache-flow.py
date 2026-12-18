@@ -12,23 +12,22 @@ Demonstrates the exact flow requested for manual/Postman testing:
        up a "prediction_made" event for each of the three /predict calls
        that went through the model.
 
-Run this AFTER `docker compose up` (or after `python app/app.py` if you're
-running Redis/RabbitMQ separately):
+Run this AFTER `python scripts/app.py`, with Redis and
+RabbitMQ running:
 
-    python test_cases/test_redis_cache_flow.py [base_url]
+    python test_cases/strategic-financial-aid-yield-optimizer-test-redis-cache-flow.py [base_url]
 
-    base_url defaults to http://localhost:3000 (or the API_BASE_URL env var).
+    base_url defaults to http://localhost:9101 (or the API_BASE_URL env var).
 """
 import json
 import os
-import re
 import sys
 import time
 
 import redis
 import requests
 
-BASE_URL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("API_BASE_URL", "http://localhost:3000")
+BASE_URL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("API_BASE_URL", "http://localhost:9101")
 
 REDIS_HOST = os.environ.get("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.environ.get("REDIS_PORT", 6379))
@@ -40,87 +39,94 @@ APPLICANTS = [
     {
         "name": "Applicant 1 - first-gen, Pell-eligible, R1-ish aid package",
         "payload": {
-            "urban_centric_locale": "City", "institutional_tier": "Liberal Arts College",
-            "is_in_state": 0, "student_aid_index": 3200.0, "adjusted_gross_income": 61000.0,
-            "first_gen": 1, "pell_eligible": 1, "hs_gpa": 3.85, "sat_act_percentile": 88.0,
-            "cost_of_attendance": 63000.0, "miles_from_campus": 320.0,
-            "fafsa_month_sin": 0.966, "fafsa_month_cos": 0.259, "demonstrated_interest": 68.0,
-            "merit_scholarship_amt": 22000.0, "need_grant_amt": 18000.0, "net_price": 23000.0,
-            "net_price_to_income_ratio": 0.377, "financial_aid_discount_rate": 0.635,
-            "unmet_financial_need_gap": 0.0, "engagement_velocity": 0.18,
-        },
+            "urban_centric_locale": "City",
+            "institutional_tier": "Liberal Arts College",
+            "is_in_state": 0,
+            "student_aid_index": 3200.0,
+            "adjusted_gross_income": 61000.0,
+            "first_gen": 1,
+            "pell_eligible": 1,
+            "hs_gpa": 3.85,
+            "sat_act_percentile": 88.0,
+            "cost_of_attendance": 63000.0,
+            "miles_from_campus": 320.0,
+            "fafsa_month_sin": 0.866,
+            "fafsa_month_cos": 0.5,
+            "demonstrated_interest": 68.0,
+            "merit_scholarship_amt": 22000.0,
+            "need_grant_amt": 18000.0,
+            "net_price": 23000.0,
+            "net_price_to_income_ratio": 0.377,
+            "financial_aid_discount_rate": 0.6349,
+            "unmet_financial_need_gap": 19800.0,
+            "engagement_velocity": 0.18
+        }
     },
     {
         "name": "Applicant 2 - low-income, in-state, community college (distinct from the run_tests.py payloads)",
         "payload": {
-            "urban_centric_locale": "Town", "institutional_tier": "Community College",
-            "is_in_state": 1, "student_aid_index": -400.0, "adjusted_gross_income": 33000.0,
-            "first_gen": 1, "pell_eligible": 1, "hs_gpa": 3.0, "sat_act_percentile": 40.0,
-            "cost_of_attendance": 19000.0, "miles_from_campus": 15.0,
-            "fafsa_month_sin": 0.866, "fafsa_month_cos": -0.5, "demonstrated_interest": 62.0,
-            "merit_scholarship_amt": 1200.0, "need_grant_amt": 8600.0, "net_price": 9200.0,
-            "net_price_to_income_ratio": 0.28, "financial_aid_discount_rate": 0.52,
-            "unmet_financial_need_gap": 400.0, "engagement_velocity": 0.16,
-        },
+            "urban_centric_locale": "Town",
+            "institutional_tier": "Community College",
+            "is_in_state": 1,
+            "student_aid_index": -400.0,
+            "adjusted_gross_income": 33000.0,
+            "first_gen": 1,
+            "pell_eligible": 1,
+            "hs_gpa": 3.0,
+            "sat_act_percentile": 40.0,
+            "cost_of_attendance": 19000.0,
+            "miles_from_campus": 15.0,
+            "fafsa_month_sin": 0.866,
+            "fafsa_month_cos": -0.5,
+            "demonstrated_interest": 62.0,
+            "merit_scholarship_amt": 1200.0,
+            "need_grant_amt": 8600.0,
+            "net_price": 9200.0,
+            "net_price_to_income_ratio": 0.2788,
+            "financial_aid_discount_rate": 0.5158,
+            "unmet_financial_need_gap": 9600.0,
+            "engagement_velocity": 0.16
+        }
     },
     {
         "name": "Applicant 3 - mid-range R2 Doctoral applicant (distinct from the run_tests.py payloads)",
         "payload": {
-            "urban_centric_locale": "City", "institutional_tier": "R2 Doctoral",
-            "is_in_state": 0, "student_aid_index": 17000.0, "adjusted_gross_income": 102000.0,
-            "first_gen": 0, "pell_eligible": 0, "hs_gpa": 3.45, "sat_act_percentile": 58.0,
-            "cost_of_attendance": 42000.0, "miles_from_campus": 260.0,
-            "fafsa_month_sin": -0.259, "fafsa_month_cos": 0.966, "demonstrated_interest": 47.0,
-            "merit_scholarship_amt": 7000.0, "need_grant_amt": 2500.0, "net_price": 32500.0,
-            "net_price_to_income_ratio": 0.32, "financial_aid_discount_rate": 0.23,
-            "unmet_financial_need_gap": 0.0, "engagement_velocity": 0.08,
-        },
-    },
+            "urban_centric_locale": "City",
+            "institutional_tier": "R2 Doctoral",
+            "is_in_state": 0,
+            "student_aid_index": 17000.0,
+            "adjusted_gross_income": 102000.0,
+            "first_gen": 0,
+            "pell_eligible": 0,
+            "hs_gpa": 3.45,
+            "sat_act_percentile": 58.0,
+            "cost_of_attendance": 42000.0,
+            "miles_from_campus": 260.0,
+            "fafsa_month_sin": -0.5,
+            "fafsa_month_cos": 0.866,
+            "demonstrated_interest": 47.0,
+            "merit_scholarship_amt": 7000.0,
+            "need_grant_amt": 2500.0,
+            "net_price": 32500.0,
+            "net_price_to_income_ratio": 0.3186,
+            "financial_aid_discount_rate": 0.2262,
+            "unmet_financial_need_gap": 15500.0,
+            "engagement_velocity": 0.08
+        }
+    }
 ]
-
-# Mirrors app.py's REQUIRED_FIELDS / make_cache_key exactly, so this script
-# can compute the same cache_key client-side and pre-delete it - making the
-# test idempotent no matter what other test runs (e.g. run_tests.py) already
-# put in this same Redis instance.
-REQUIRED_FIELDS = [
-    "is_in_state", "student_aid_index", "adjusted_gross_income", "first_gen",
-    "pell_eligible", "hs_gpa", "sat_act_percentile", "cost_of_attendance",
-    "miles_from_campus", "fafsa_month_sin", "fafsa_month_cos",
-    "demonstrated_interest", "merit_scholarship_amt", "need_grant_amt",
-    "net_price", "net_price_to_income_ratio", "financial_aid_discount_rate",
-    "unmet_financial_need_gap", "engagement_velocity",
-    "institutional_tier", "urban_centric_locale",
-]
-
-
-def make_cache_key(payload):
-    parts = ["prediction"]
-    for field in REQUIRED_FIELDS:
-        value = payload[field]
-        value = "none" if value is None else str(value)
-        safe_value = re.sub(r"[^A-Za-z0-9_.-]+", "-", value).strip("-").lower()
-        parts.append(f"{field}={safe_value}")
-    return ":".join(parts)
-
 
 def reset_cache_for_this_run():
-    """Deletes this script's own 3 cache keys before predicting, so results
-    don't depend on residual state from a previous test run against the
-    same Redis instance. Best-effort: if Redis isn't reachable directly
-    (e.g. you only exposed it inside a docker network), this just warns and
-    the test proceeds - a stale HIT would then show up as a [FAIL] below,
-    which is still useful signal, just less clean."""
+    """Deletes cached predictions so repeat runs start fresh. Test/dev Redis only."""
     try:
-        r = redis.Redis(
-            host=REDIS_HOST, port=REDIS_PORT, username=REDIS_USERNAME,
-            password=REDIS_PASSWORD or None, db=REDIS_DB,
-            socket_connect_timeout=3, socket_timeout=3,
-        )
-        for applicant in APPLICANTS:
-            r.delete(make_cache_key(applicant["payload"]))
-        print("[setup] pre-deleted this run's 3 cache keys directly from Redis")
+        r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, username=REDIS_USERNAME,
+                        password=REDIS_PASSWORD or None, db=REDIS_DB,
+                        socket_connect_timeout=3, socket_timeout=3)
+        for key in r.scan_iter("prediction:v2:*"):
+            r.delete(key)
+        print("[setup] cleared cached predictions")
     except Exception as e:
-        print(f"[setup] could not reach Redis directly to pre-clean ({e}); continuing anyway")
+        print(f"[setup] could not reach Redis directly ({e}); continuing anyway")
 
 
 def main():
@@ -133,7 +139,11 @@ def main():
     ok = True
 
     # ---- health check ----
-    r = requests.get(f"{BASE_URL}/health", timeout=5)
+    try:
+        r = requests.get(f"{BASE_URL}/health", timeout=5)
+    except requests.RequestException:
+        print(f"[FAIL] No API is answering at {BASE_URL}. Start scripts/app.py first.")
+        return 2
     print(f"[health] {r.status_code} {r.json()}")
     if r.status_code != 200 or not r.json().get("redis_connected"):
         print("[FAIL] API isn't healthy or Redis isn't connected - stopping.")

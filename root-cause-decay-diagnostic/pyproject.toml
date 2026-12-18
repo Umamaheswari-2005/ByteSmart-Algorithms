@@ -1,0 +1,20 @@
+[project]
+name = "root-cause-identifier"
+version = "2.0.0"
+description = "Explains why a learner answered incorrectly (fatigue, prerequisite gap, language, normal variation) - XGBoost + FastAPI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "joblib>=1.4",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "xgboost>=3.4.1,<4",
+    "httpx>=0.27",
+]
+
+[tool.uv]
+package = false

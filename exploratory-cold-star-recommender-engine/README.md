@@ -1,236 +1,43 @@
 # Exploratory Cold-Start Recommender Engine
 
-## 1. Overview
+A content-based course recommender for new course descriptions. The service builds an in-memory TF-IDF index from the local catalog at startup. It does not load pickle files. Scores measure text similarity and are not probabilities or evidence of academic equivalence.
 
-The Exploratory Cold-Start Recommender Engine is a content-based recommendation system designed to recommend existing courses that are similar to a newly introduced course.
+## Data and known limits
 
-Traditional recommendation systems may depend on user ratings, reviews, or historical interactions. However, a new course may not have this information. This system addresses that challenge by analyzing course titles, subjects, and descriptions to identify similar courses from an existing course catalog.
+`data/course-catalog.csv` is the supplied catalog from [UIUC Data Science Discovery](https://dsdiscovery.web.illinois.edu/dataset/course-catalog/). The provided file currently contains 13,437 section rows, all from Fall 2026. This is one institution and one term. It does not support claims about cross-term or cross-institution quality. The source currently omits `Number`, `YearTerm`, and prerequisite data despite those fields being described by the dataset documentation. The system generates deterministic internal `course_id` values from available catalog fields; these are not registrar IDs. It does not infer course level, prerequisites, or difficulty when those fields are absent.
 
-The system uses **TF-IDF (Term Frequency–Inverse Document Frequency)** to convert textual information into numerical vectors and **Cosine Similarity** to measure the similarity between courses.
+The dataset page describes the catalog and links the CSV but does not state a reuse license or permissions terms. Confirm the applicable reuse permission with the data owner before external/commercial deployment. This repository does not assert a license for the source data.
 
-## 2. Objectives
-
-- Develop a content-based course recommendation system.
-- Handle the cold-start problem for newly introduced courses.
-- Identify similar courses using course titles, subjects, and descriptions.
-- Rank existing courses according to their textual similarity to a new course.
-- Provide recommendations without requiring user ratings or interaction history.
-
-## 3. Algorithm and Techniques Used
-
-### 3.1 TF-IDF
-
-TF-IDF is a text vectorization technique that converts textual information into numerical representations.
-
-In this system, it processes course titles, subjects, and descriptions. Course titles are repeated three times and subjects twice during text preparation to give them greater influence on the resulting representations.
-
-The TF-IDF configuration includes:
-- Lowercase text processing.
-- English stop-word removal.
-- Unigrams and bigrams.
-- A maximum vocabulary size of 50,000 features.
-- Sublinear term-frequency scaling.
-
-### 3.2 Cosine Similarity
-
-Cosine Similarity measures the similarity between two numerical vectors by calculating the cosine of the angle between them.
-
-The formula is:
-
-Cosine Similarity(A, B) = (A · B) / (||A|| × ||B||)
-
-Where:
-- A represents the TF-IDF vector of the new course.
-- B represents the TF-IDF vector of an existing course.
-- A · B represents the dot product.
-- ||A|| and ||B|| represent the magnitudes of the vectors.
-
-The system uses these similarity scores to rank existing courses and return the most similar results. Similarity scores represent textual similarity, not probabilities.
-
-## 4. Dataset Information
-
-The system uses a course catalog dataset from the University of Illinois course catalog resource.
-
-**Dataset documentation:** https://dsdiscovery.web.illinois.edu/dataset/course-catalog/
-
-**Dataset CSV:** https://waf.cs.illinois.edu/discovery/course-catalog.csv
-
-The documented dataset contains course-related information such as:
-
-- `Year` — year the course section was offered.
-- `Term` — academic term.
-- `YearTerm` — combined year and term.
-- `Subject` — course subject code.
-- `Number` — course number.
-- `Description` — course catalog description.
-- `Credit Hours` — course credit hours.
-- `Section Info` — section-specific information, when available.
-- `Degree Attributes` — degree or general education attributes, when available.
-
-The recommendation implementation expects a course title, subject, and description. The source dataset's exact title-column name and available fields should be checked before running the system. The implementation supports several common title-column names.
-
-## 5. System Workflow
-
-1. Load the course catalog CSV file.
-2. Read and prepare the available course information.
-3. Combine course titles, subjects, and descriptions into text representations.
-4. Transform the prepared text using TF-IDF.
-5. Convert the new course information using the fitted vectorizer.
-6. Calculate Cosine Similarity between the new course and existing courses.
-7. Rank courses by similarity score.
-8. Exclude an exact title match and return up to the requested number of recommendations with positive similarity scores.
-
-## 6. Technologies Used
-
-- Python
-- Pandas
-- Scikit-learn
-- TF-IDF Vectorizer
-- Cosine Similarity
-- FastAPI
-- Uvicorn
-- Pickle for model serialization
-
-## 7. Project Structure
-
-```text
-Exploratory_Cold-Star_Recommender_Engine/
-│
-├── app.py
-├── pyproject.toml
-├── README.md
-│
-├── data/
-│   └── exploratory-cold-star-recommender-engine-dataset.csv
-│
-└── recommender-system/
-    ├── exploratory-cold-star-recommender_Engine-recommender-system.py
-    ├── Exploratory_Cold-Star_Recommender_Engine-test.py
-    └── Exploratory_Cold-Star_Recommender_Engine-recommender-system-model.pkl
-```
-
-The CSV dataset must be placed at the path expected by the implementation. The model pickle is generated when the model is trained or initialized, depending on the implementation's execution flow.
-
-## 8. Installation and Setup
-
-### Step 1: Navigate to the project directory
+Preprocessing decodes HTML entities, normalizes subject codes, drops section-only fields and combines delivery variants into course-level rows:
 
 ```bash
-cd ~/algorithms/Exploratory_Cold-Star_Recommender_Engine
+uv run python data/exploratory-cold-star-recommender-engine-dataset-preprocess.py
 ```
 
-### Step 2: Install dependencies
-
-If the project is configured with `pyproject.toml` and `uv` is installed:
+## Install and run
 
 ```bash
 uv sync --active
+uv run python app.py
 ```
 
-Alternatively, install the required packages in the active Python environment:
+The default port is `9110`; configure `PORT`, `HOST`, and `WEB_CONCURRENCY` for deployment. Use one worker unless memory budgeting permits one full index per worker. Startup builds the catalog index; `/live` reports process liveness, `/health` reports model readiness and the source checksum, and `/metrics` exposes in-memory request/error counts and observed p95 latency (last 1,000 requests).
+
+`POST /recommend` accepts `course_title` (1–200 chars), optional `subject` (up to 100 chars), optional `description` (up to 5,000 chars), and `top_n` (1–20). Requests over `MAX_REQUEST_BYTES` (default 12,000) are rejected. Set `RECOMMENDER_API_TOKEN` to require `Authorization: Bearer <token>`. Set `APP_ENV=production` to fail readiness closed if that token is missing. Set `RECOMMENDER_ADMIN_TOKEN` to enable authenticated `POST /admin/refresh` after replacing the catalog file. Refresh swaps the index only after successful rebuild; failures retain the previous index. Logs go to stderr and include readiness, refresh and failure events.
+
+Responses include deterministic internal course IDs, scores, a text-overlap explanation, a weak/moderate/strong label, available delivery types and available catalog metadata. Optional `delivery_type` filters against values actually present in the catalog. Course level is derived only when a numeric course number exists; academic difficulty is not inferred. The provisional similarity floor defaults to 0.04 and can be set with `RECOMMENDER_MIN_SIMILARITY`; strength cutoffs can be set with `RECOMMENDER_MODERATE_THRESHOLD` and `RECOMMENDER_STRONG_THRESHOLD`. These defaults are configurable but not empirically calibrated because human relevance labels are unavailable. Results are deduplicated by internal ID and capped per department to reduce single-department exposure. This is a basic exposure constraint, not a fairness audit.
+
+## Evaluation and tests
+
+Install the development test tools and run:
 
 ```bash
-python3 -m pip install pandas scikit-learn fastapi uvicorn
+uv sync --active --group dev
+uv run pytest -q recommender-system/exploratory-cold-star-recommender-engine-test.py
 ```
 
-### Step 3: Verify the dataset
+The test suite covers catalog identity/cleanup, aliases and ranking, duplicate exclusion, threshold and explanation fields, human-label `Precision@K`, BM25 baseline generation, request validation, live HTTP behavior, authentication, and failed-refresh rollback. `evaluate_labels()` accepts JSONL rows of `{"query":"...", "ranked_ids":[...], "relevant_ids":[...], "bm25_ranked_ids":[...]}` and reports Precision@K, Recall@K and NDCG@K for TF-IDF and BM25 against human judgments. `data/recommendation-evaluation-queries.jsonl` and `recommender-system/evaluate-recommendations.py` provide a reproducible five-query descriptive comparison with coverage, department impressions, BM25 overlap and a clearly labeled keyword proxy. No relevance annotation file is supplied, so no human Precision@K or BM25 quality comparison is claimed. A human review protocol and relevance labels are required before selecting a production ranking model.
 
-Ensure that the course catalog CSV exists at the location configured in the recommender implementation and contains the required course information.
+## Operational readiness limits
 
-### Step 4: Start the API
-
-```bash
-python3 app.py
-```
-
-The application is configured to use port `9110` when the Uvicorn entry point is configured as described in the project setup.
-
-## 9. API Endpoints
-
-### GET `/`
-
-Returns basic information about the API.
-
-### GET `/health`
-
-Reports the API and model loading status.
-
-### POST `/recommend`
-
-Accepts new course information and returns similar courses from the catalog.
-
-Example request:
-
-```json
-{
-  "course_title": "Introduction to Machine Learning",
-  "subject": "Computer Science",
-  "description": "Introduction to machine learning algorithms, data analysis, and predictive modeling.",
-  "top_n": 5
-}
-```
-
-Example cURL command:
-
-```bash
-curl -X POST "http://127.0.0.1:9110/recommend" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "course_title": "Introduction to Machine Learning",
-    "subject": "Computer Science",
-    "description": "Introduction to machine learning algorithms, data analysis, and predictive modeling.",
-    "top_n": 5
-  }' | python3 -m json.tool
-```
-
-The API returns a list of recommended courses with their similarity scores. The exact response fields depend on the current implementation.
-
-API documentation is available at:
-
-`http://127.0.0.1:9110/docs`
-
-## 10. Testing
-
-Run the test script from the project root:
-
-```bash
-python3 recommender-system/Exploratory_Cold-Star_Recommender_Engine-test.py
-```
-
-The existing test script checks model loading and recommendation behavior across several example topics, including Generative AI, Climate Change, Cybersecurity, Data Science, and Machine Learning.
-
-The reported functional test pass rate indicates whether the tested scenarios executed successfully. It does not represent model accuracy.
-
-Ranking metrics such as Precision@5, Recall@5, and NDCG@5 require human-labelled relevance judgments. Classification metrics such as accuracy, precision, recall, and F1-score are not applicable to the current ranking-only implementation unless a separate classification task is defined.
-
-## 11. Advantages
-
-- Supports recommendations for newly introduced courses without interaction history.
-- Uses course content rather than user ratings.
-- Provides ranked recommendations based on textual similarity.
-- Uses established text-processing and similarity techniques.
-- Can be exposed through a FastAPI endpoint for integration with other applications.
-
-## 12. Limitations
-
-- Recommendations depend on the quality and completeness of course titles and descriptions.
-- The system does not personalize recommendations for individual students.
-- Courses with similar wording may receive high similarity scores even when their actual learning objectives differ.
-- Similarity scores do not guarantee that a course is relevant or suitable.
-- Ranking quality has not been established without human-labelled relevance data.
-- The system is limited to the information available in the existing course catalog.
-
-## 13. Future Enhancements
-
-- Evaluate recommendation quality using human-labelled relevance data.
-- Calculate Precision@5, Recall@5, and NDCG@5 after obtaining relevance judgments.
-- Improve text preprocessing and course metadata handling.
-- Investigate semantic embedding techniques to capture meaning beyond word overlap.
-- Add optional filters for subject, credit hours, and other available course attributes.
-- Introduce personalization as a separate enhancement if student preference data becomes available.
-
-## 14. Conclusion
-
-The Exploratory Cold-Start Recommender Engine uses TF-IDF and Cosine Similarity to recommend courses based on their textual content. By comparing a new course with an existing course catalog, it provides ranked recommendations without requiring historical user interactions.
-
-The system offers a straightforward baseline for content-based course recommendation. Further evaluation using human-labelled relevance data is necessary to establish its recommendation quality.
+The implementation includes input size/schema validation, production fail-closed shared-secret authentication, request latency/error logs, readiness/liveness checks, in-memory request counters, catalog-derived model version IDs and deterministic catalog checksums, safe model construction without deserialization, refresh rollback, and a one-worker default. Run `uv run python recommender-system/load-test.py --requests 200 --concurrency 20` against a running service to exercise a mixed-topic load. Local concurrent tests passed, but their host-specific numbers are not a deployment SLO. No external metrics backend/alerts, shared rate-limit storage, durable model registry/rollback, academic compatibility filters, or multi-institution/term quality validation is implemented. Treat the application as a hardened prototype until human labels, authorized datasets, target-host load results, and deployment controls are approved.

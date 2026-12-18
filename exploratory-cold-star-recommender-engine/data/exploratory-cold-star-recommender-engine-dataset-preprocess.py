@@ -1,84 +1,50 @@
-import pandas as pd
+"""Normalize the official section catalog into course-level records."""
+from html import unescape
+import hashlib
+import json
 from pathlib import Path
+import re
+import pandas as pd
 
-# Get the folder where this script is located
-folder_path = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "course-catalog.csv"
+OUTPUT = HERE / "exploratory-cold-star-recommender-engine-dataset.csv"
 
-# Input and output file paths
-input_file = folder_path / "course-catalog.csv"
-output_file = folder_path / "exploratory-cold-star-recommender-engine-dataset.csv"
+def clean(value):
+    if pd.isna(value): return ""
+    return re.sub(r"\s+", " ", unescape(str(value)).replace("\xa0", " ")).strip()
 
-# Load dataset
-df = pd.read_csv(input_file)
+def preprocess(source=SOURCE, output=OUTPUT):
+    df = pd.read_csv(source, dtype=str, keep_default_na=False)
+    df.columns = [c.strip() for c in df.columns]
+    for col in df.select_dtypes(include=["object", "str"]):
+        df[col] = df[col].map(clean)
+    if "Subject" in df:
+        df["Subject"] = df["Subject"].str.upper().str.replace(r"\s+", "", regex=True)
+    df = df.drop(columns=[c for c in ("Section Info", "Instructors") if c in df], errors="ignore")
+    required = [c for c in ("Name", "Subject") if c in df]
+    df = df[df[required].ne("").all(axis=1)] if required else df
+    # Group section rows by the same identity fields used by the model. Credits
+    # and delivery are descriptive attributes, not separate course identities.
+    df["_name_key"] = df["Name"].map(lambda value: re.sub(r"\s+", " ", value.casefold()).strip())
+    if "Description" in df:
+        df["_description_key"] = df["Description"].map(lambda value: re.sub(r"\s+", " ", value.casefold()).strip())
+    identity = [c for c in ("Year", "Term", "Subject", "Number", "_name_key", "_description_key") if c in df]
+    aggregations = {}
+    for column in df.columns:
+        if column in identity:
+            continue
+        if column in {"Name", "Description"}:
+            aggregations[column] = "first"
+        else:
+            aggregations[column] = lambda values: "; ".join(sorted(set(filter(None, values))))
+    df = df.groupby(identity, dropna=False, as_index=False).agg(aggregations)
+    df = df.drop(columns=["_name_key", "_description_key"], errors="ignore")
+    df.to_csv(output, index=False, encoding="utf-8")
+    manifest = {"source_file": Path(source).name, "source_sha256": hashlib.sha256(Path(source).read_bytes()).hexdigest(), "catalog_file": Path(output).name, "catalog_sha256": hashlib.sha256(Path(output).read_bytes()).hexdigest(), "rows": len(df)}
+    Path(output).with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return df
 
-print("Original dataset shape:", df.shape)
-
-# Remove unnecessary columns
-columns_to_remove = ["Section Info", "Instructors"]
-df.drop(
-    columns=columns_to_remove,
-    errors="ignore",
-    inplace=True
-)
-
-# Clean column names
-df.columns = df.columns.str.strip()
-
-# Clean text fields
-text_columns = df.select_dtypes(include=["object"]).columns
-
-for column in text_columns:
-    df[column] = df[column].map(
-        lambda value: value.strip() if isinstance(value, str) else value
-    )
-
-# Replace empty strings with missing values
-df.replace(r"^\s*$", pd.NA, regex=True, inplace=True)
-
-# Remove exact duplicate rows
-before_duplicates = len(df)
-df.drop_duplicates(inplace=True)
-duplicates_removed = before_duplicates - len(df)
-
-# Handle missing descriptions using course title and subject
-if "Description" in df.columns:
-    missing_description = df["Description"].isna()
-
-    if "Name" in df.columns and "Subject" in df.columns:
-        df.loc[missing_description, "Description"] = (
-            "Course about "
-            + df.loc[missing_description, "Name"].fillna("Unknown course").astype(str)
-            + " in "
-            + df.loc[missing_description, "Subject"].fillna("Unknown subject").astype(str)
-        )
-    else:
-        df.loc[missing_description, "Description"] = (
-            df.loc[missing_description, "Name"].fillna("Unknown course")
-            if "Name" in df.columns
-            else "Unknown course"
-        )
-
-# Remove rows without essential course information
-required_columns = [
-    column for column in ["Name", "Subject"]
-    if column in df.columns
-]
-
-if required_columns:
-    df.dropna(subset=required_columns, inplace=True)
-
-# Reset row numbering
-df.reset_index(drop=True, inplace=True)
-
-# Save the preprocessed dataset
-df.to_csv(output_file, index=False, encoding="utf-8")
-
-# Display preprocessing summary
-print("\nPreprocessing completed successfully!")
-print("Output file:", output_file)
-print("Final dataset shape:", df.shape)
-print("Exact duplicate rows removed:", duplicates_removed)
-print("Removed columns:", columns_to_remove)
-print("Remaining missing values:")
-print(df.isnull().sum().to_string())
-
+if __name__ == "__main__":
+    frame = preprocess()
+    print(f"Wrote {len(frame)} course records to {OUTPUT}")

@@ -1,453 +1,184 @@
-
-"""
-Exploratory Cold-Start Recommender Engine
-Model testing and evaluation
-
-Run from the recommender-system directory:
-python3 Exploratory_Cold-Star_Recommender_Engine-test.py
-
-Note:
-Keyword relevance is a lightweight proxy, not a human-validated
-recommendation accuracy metric.
-"""
-
-import pickle
-import sys
+"""Regression, ranking, data and HTTP tests. Run with python3 -m pytest -q."""
+import importlib.util
 from pathlib import Path
+import sys
+import time
 
-import numpy as np
 import pandas as pd
-from sklearn.metrics.pairwise import cosine_similarity
-
-
-BASE_DIR = Path(__file__).resolve().parent
-
-MODEL_FILE = (
-    BASE_DIR
-    / "exploratory-cold-star-recommender-engine-recommender-system-model.pkl"
-)
-
-TOP_N = 5
-
-
-# Test cases include new courses that do not need ratings or history.
-TEST_CASES = [
-    {
-        "name": "Generative AI",
-        "title": "Introduction to Generative AI",
-        "subject": "CS",
-        "description": (
-            "Learn artificial intelligence, generative models, "
-            "large language models, and AI applications."
-        ),
-        "keywords": [
-            "artificial intelligence", "generative ai",
-            "machine learning", "language model",
-        ],
-    },
-    {
-        "name": "Climate Change",
-        "title": "Climate Change and Sustainability",
-        "subject": "ENVS",
-        "description": (
-            "Study climate systems, environmental impacts, "
-            "sustainability, conservation, and global warming."
-        ),
-        "keywords": [
-            "climate change", "sustainability",
-            "global warming", "environmental",
-        ],
-    },
-    {
-        "name": "Cybersecurity",
-        "title": "Introduction to Cybersecurity",
-        "subject": "CS",
-        "description": (
-            "Learn network security, cryptography, information "
-            "security, cyber threats, and secure computing."
-        ),
-        "keywords": [
-            "security", "cryptography", "cyber",
-            "information assurance", "network security",
-        ],
-    },
-    {
-        "name": "Data Science",
-        "title": "Applied Data Science",
-        "subject": "STAT",
-        "description": (
-            "Explore statistical analysis, data visualization, "
-            "data mining, and extracting insights from datasets."
-        ),
-        "keywords": [
-            "data science", "data analysis", "statistics",
-            "data visualization", "data mining",
-        ],
-    },
-    {
-        "name": "Machine Learning",
-        "title": "Machine Learning Fundamentals",
-        "subject": "CS",
-        "description": (
-            "Study supervised learning, unsupervised learning, "
-            "predictive models, classification, and regression."
-        ),
-        "keywords": [
-            "machine learning", "supervised learning",
-            "unsupervised learning", "classification", "regression",
-        ],
-    },
-]
-
-
-def stop(message):
-    print(f"\nERROR: {message}")
-    sys.exit(1)
-
-
-def flatten_objects(obj):
-    """Collect objects from a model bundle, including nested dictionaries."""
-    objects = []
-    seen = set()
-
-    def visit(value):
-        if id(value) in seen:
-            return
-        seen.add(id(value))
-        objects.append(value)
-
-        if isinstance(value, dict):
-            for child in value.values():
-                visit(child)
-        elif isinstance(value, (list, tuple)):
-            for child in value:
-                visit(child)
-
-    visit(obj)
-    return objects
-
-
-def load_model_components():
-    if not MODEL_FILE.exists():
-        stop(f"Model file not found: {MODEL_FILE}")
-
-    print("=" * 68)
-    print("EXPLORATORY COLD-START RECOMMENDER ENGINE - MODEL EVALUATION")
-    print("=" * 68)
-    print(f"Loading model: {MODEL_FILE.name}")
-
-    try:
-        with open(MODEL_FILE, "rb") as file:
-            bundle = pickle.load(file)
-    except Exception as exc:
-        stop(f"Could not load the saved model: {exc}")
-
-    objects = flatten_objects(bundle)
-
-    vectorizers = [
-        obj for obj in objects
-        if callable(getattr(obj, "transform", None))
-        and hasattr(obj, "vocabulary_")
-    ]
-
-    dataframes = [
-        obj for obj in objects
-        if isinstance(obj, pd.DataFrame)
-        and len(obj) > 0
-    ]
-
-    if not vectorizers:
-        stop("Could not find a fitted text vectorizer in the saved model.")
-
-    if not dataframes:
-        stop("Could not find the indexed course DataFrame in the saved model.")
-
-    vectorizer = vectorizers[0]
-
-    # Locate the course DataFrame using its title column.
-    course_df = None
-    title_col = None
-
-    title_candidates = [
-        "course_title", "Name", "Title", "Course Title", "course_title"
-    ]
-
-    for df in dataframes:
-        for col in title_candidates:
-            if col in df.columns:
-                course_df = df
-                title_col = col
-                break
-        if course_df is not None:
-            break
-
-    if course_df is None:
-        stop("Could not identify the course title column in the model.")
-
-    # Locate the stored document matrix using its row count and feature count.
-    expected_features = len(vectorizer.vocabulary_)
-    matrix = None
-
-    for obj in objects:
-        shape = getattr(obj, "shape", None)
-
-        if shape is None or len(shape) != 2:
-            continue
-
-        if shape[0] == len(course_df) and shape[1] == expected_features:
-            matrix = obj
-            break
-
-    if matrix is None:
-        stop(
-            "Could not identify the saved course TF-IDF matrix. "
-            "Check the objects stored in the model pickle."
-        )
-
-    print("Model loaded successfully.")
-    print(f"Indexed courses: {len(course_df)}")
-    print(f"TF-IDF features: {expected_features}")
-    print(f"Course matrix shape: {matrix.shape}")
-    print("Model loading test: PASS")
-
-    return vectorizer, course_df.reset_index(drop=True), matrix, title_col
-
-
-def get_column(df, candidates):
-    for candidate in candidates:
-        if candidate in df.columns:
-            return candidate
-    return None
-
-
-def prepare_course_text(title, subject, description):
-    # Keep the same text-weighting approach used by the recommender:
-    # title repeated three times and subject repeated twice.
-    return " ".join(
-        [title] * 3
-        + [subject] * 2
-        + [description]
-    )
-
-
-def evaluate_case(test, vectorizer, course_df, matrix, title_col):
-    title = test["title"]
-    subject = test["subject"]
-    description = test["description"]
-
-    query_text = prepare_course_text(title, subject, description)
-    query_vector = vectorizer.transform([query_text])
-
-    scores = cosine_similarity(query_vector, matrix).ravel()
-
-    results = course_df.copy()
-    results["similarity_score"] = scores
-
-    # Do not recommend the exact same course title.
-    results = results[
-        results[title_col].astype(str).str.strip().str.casefold()
-        != title.strip().casefold()
-    ]
-
-    # Only return courses with positive content similarity.
-    results = results[results["similarity_score"] > 0]
-    results = results.sort_values(
-        "similarity_score", ascending=False
-    ).head(TOP_N)
-
-    if results.empty:
-        return {
-            "name": test["name"],
-            "passed": False,
-            "reason": "No related courses returned.",
-            "results": results,
-            "precision_proxy": 0.0,
-        }
-
-    # Build searchable text from the returned course information.
-    text_columns = [
-        col for col in [
-            title_col,
-            get_column(course_df, ["subject", "Subject"]),
-            get_column(course_df, ["description", "Description"]),
-        ]
-        if col is not None
-    ]
-
-    searchable = results[text_columns].fillna("").astype(str).agg(
-        " ".join, axis=1
-    ).str.casefold()
-
-    # Lightweight proxy: whether each result contains one or more
-    # topic-related keywords. This is not ground-truth relevance.
-    relevant_flags = searchable.apply(
-        lambda text: any(
-            keyword.casefold() in text
-            for keyword in test["keywords"]
-        )
-    )
-
-    relevance_proxy = float(relevant_flags.mean())
-    scores_valid = bool(
-        np.isfinite(results["similarity_score"]).all()
-        and (results["similarity_score"] >= 0).all()
-        and (results["similarity_score"] <= 1.000001).all()
-    )
-
-    count_valid = len(results) == TOP_N
-    title_valid = not (
-        results[title_col].astype(str).str.strip().str.casefold()
-        == title.strip().casefold()
-    ).any()
-
-    passed = scores_valid and title_valid and len(results) > 0
-
-    return {
-        "name": test["name"],
-        "passed": passed,
-        "count_valid": count_valid,
-        "scores_valid": scores_valid,
-        "title_valid": title_valid,
-        "results": results,
-        "relevance_proxy": relevance_proxy,
-        "relevant_flags": relevant_flags.tolist(),
-    }
-
-
-def main():
-    vectorizer, course_df, matrix, title_col = load_model_components()
-
-    total_passed = 0
-    relevance_values = []
-
-    print("\n" + "=" * 68)
-    print("TEST RESULTS")
-    print("=" * 68)
-
-    for test in TEST_CASES:
-        result = evaluate_case(
-            test, vectorizer, course_df, matrix, title_col
-        )
-
-        print(f"\nTest: {result['name']}")
-        print("-" * 50)
-
-        if not result["passed"]:
-            print(f"Status: FAIL - {result['reason']}")
-            continue
-
-        total_passed += 1
-        print("Status: PASS")
-        print(f"Requested recommendations: {TOP_N}")
-        print(f"Recommendations returned: {len(result['results'])}")
-        print(f"Scores valid (0 to 1): {result['scores_valid']}")
-        print(f"Exact input title excluded: {result['title_valid']}")
-
-        relevance = result["relevance_proxy"]
-        relevance_values.append(relevance)
-        print(
-            "Keyword-based relevance proxy: "
-            f"{relevance:.2%}"
-        )
-
-        for rank, (_, row) in enumerate(
-            result["results"].iterrows(), start=1
-        ):
-            course_title = str(row[title_col])
-            score = float(row["similarity_score"])
-
-            print(f"  {rank}. {course_title}")
-            print(f"     Similarity score: {score:.4f}")
-
-    print("\n" + "=" * 68)
-    print("OVERALL SUMMARY")
-    print("=" * 68)
-    print(f"Test scenarios: {len(TEST_CASES)}")
-    print(f"Functional tests passed: {total_passed}/{len(TEST_CASES)}")
-    print(
-        "Functional pass rate: "
-        f"{total_passed / len(TEST_CASES):.2%}"
-    )
-
-    if relevance_values:
-        print(
-            "Average keyword-based relevance proxy: "
-            f"{np.mean(relevance_values):.2%}"
-        )
-
-    print("\nEvaluation notes:")
-    print("- Similarity scores are not accuracy percentages.")
-    print("- The keyword-based relevance proxy is a rough heuristic.")
-    print("- Human-labelled relevance data is needed for stronger")
-    print("  Precision@K, Recall@K, or NDCG evaluation.")
-    print("- No student ratings or interaction history are required.")
-
-
-if __name__ == "__main__":
-    main()
-
-
-
-# ============================================================
-# EVALUATION METRICS STATUS
-# ============================================================
-
-def report_evaluation_metrics_status():
-    print("\n" + "=" * 70)
-    print("EVALUATION METRICS STATUS")
-    print("=" * 70)
-
-    print("\n1. RANKING EVALUATION METRICS")
-    print("-" * 70)
-
-    ranking_metrics = {
-        "Precision@5": (
-            "NOT EVALUATED",
-            "Human-labelled relevance data is not yet available."
-        ),
-        "Recall@5": (
-            "NOT EVALUATED",
-            "Human-labelled relevance data is not yet available."
-        ),
-        "NDCG@5": (
-            "NOT EVALUATED",
-            "Human-labelled relevance data is not yet available."
-        ),
-    }
-
-    for metric, (status, reason) in ranking_metrics.items():
-        print(f"{metric:<18}: {status}")
-        print(f"{'':18}  Reason: {reason}")
-
-    print("\n2. CLASSIFICATION METRICS")
-    print("-" * 70)
-
-    classification_metrics = [
-        "Accuracy",
-        "Precision",
-        "Recall",
-        "F1-score",
-    ]
-
-    for metric in classification_metrics:
-        print(f"{metric:<18}: NOT APPLICABLE")
-
-    print(
-        "\nReason: The current system is a ranking-only recommender "
-        "using TF-IDF and cosine similarity. It does not perform a "
-        "defined classification task."
-    )
-
-    print("\n3. INTERPRETATION")
-    print("-" * 70)
-    print("- Functional tests check whether recommendations are returned correctly.")
-    print("- Cosine similarity scores measure text similarity, not probabilities.")
-    print("- Ranking metrics require human-labelled relevant and irrelevant courses.")
-    print("- Classification metrics require a defined classification target and labels.")
-
-    print("\nEvaluation status reported successfully.")
-    print("=" * 70)
-
-
-# Display evaluation status after the existing test results.
-report_evaluation_metrics_status()
+import pytest
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("recommender", Path(__file__).with_name("exploratory-cold-star-recommender-engine-recommender-system.py"))
+r = importlib.util.module_from_spec(spec); sys.modules[spec.name] = r; spec.loader.exec_module(r)
+sys.path.insert(0, str(ROOT))
+import app
+
+@pytest.fixture(scope="module")
+def bundle():
+    return r.load_recommender()
+
+def clear_rate_limiter():
+    with app.rate_limit_lock:
+        app.rate_limit_buckets.clear()
+
+def test_catalog_identity_duplicates_entities_and_subject_normalization(bundle):
+    courses = bundle["courses"]
+    assert courses.course_id.is_unique
+    assert courses.subject.str.fullmatch(r"[A-Z0-9]+", na=True).all()
+    assert not courses.course_title.str.contains("&amp;", case=False).any()
+    assert courses.course_id.notna().all()
+    assert bundle["model_version"].startswith("tfidf-cosine-v2:")
+
+def test_catalog_integrity_manifest_rejects_changes(tmp_path):
+    import hashlib, json
+    catalog = tmp_path / "catalog.csv"
+    catalog.write_text("Name,Subject,Description\nBiology,BIOL,Cells and genetics\n")
+    catalog.with_suffix(".manifest.json").write_text(json.dumps({"catalog_sha256": hashlib.sha256(catalog.read_bytes()).hexdigest()}))
+    assert r.load_recommender(csv_path=catalog)["courses"].iloc[0].course_title == "Biology"
+    catalog.write_text(catalog.read_text() + "Physics,PHYS,Motion\n")
+    with pytest.raises(ValueError, match="integrity"):
+        r.load_recommender(csv_path=catalog)
+
+def test_same_title_distinct_catalog_records_remain_distinct(tmp_path):
+    catalog = tmp_path / "catalog.csv"
+    catalog.write_text("Name,Subject,Year,Term,Description\nSeminar,CS,2026,Fall,Algorithms and complexity\nSEMINAR,CS,2026,Fall, algorithms AND complexity \nSeminar,CS,2026,Fall,Ethics and computing\n")
+    courses = r.prepare_courses(catalog)
+    assert len(courses) == 2
+    assert courses.course_id.nunique() == 2
+
+def test_aliases_plural_and_concept_query_rankings(bundle):
+    assert r.normalize_text("studies policies") == "study policy"
+    result = r.recommend_courses("Intro to ML", "CS", "models and predictions", 5, bundle)
+    titles = [x["course_title"].casefold() for x in result["related_courses"]]
+    assert titles and all("intro to ml" not in t for t in titles)
+    ranked = r.recommend_courses("Introduction to machine learning", "CS", "models, prediction and data", 5, bundle)
+    assert ranked["related_courses"][0]["course_title"] == "Machine Learning"
+    climate = r.recommend_courses("Climate Change and Sustainability", "ENVS", "climate systems conservation global warming", 5, bundle)
+    assert "climate" in climate["related_courses"][0]["course_title"].casefold()
+    assert len({x["course_id"] for x in result["related_courses"]}) == len(titles)
+    assert {x["course_id"] for x in result["related_courses"]}.issubset(set(bundle["courses"].course_id))
+    assert all(x["similarity_score"] >= result["similarity_threshold"] for x in result["related_courses"])
+
+def test_same_title_distinct_course_is_filtered_and_delivery_metadata(bundle):
+    title = bundle["courses"].iloc[0].course_title
+    out = r.recommend_courses(title, "", "", 20, bundle)
+    assert all(x["course_title"].casefold() != title.casefold() for x in out["related_courses"])
+    assert all(isinstance(x["delivery_types"], list) for x in out["related_courses"])
+    with pytest.raises(ValueError, match="not present"):
+        r.recommend_courses("Climate", "", "climate", 5, bundle, delivery_type="Not a real mode")
+
+def test_explanations_strength_and_threshold(bundle):
+    out = r.recommend_courses("Climate Change", "ENVS", "climate systems global warming", 10, bundle)
+    assert all(x["strength"] in {"weak", "moderate", "strong"} and x["explanation"] for x in out["related_courses"])
+    assert not r.recommend_courses("zzzxqv", "", "", 5, bundle)["related_courses"]
+
+def test_human_precision_metric():
+    assert r.precision_at_k(["a", "b", "c"], {"b", "c"}, 2) == 0.5
+    assert r.recall_at_k(["a", "b", "c"], {"b", "c"}, 2) == 0.5
+    assert r.ndcg_at_k(["b", "a", "c"], {"b", "c"}, 2) > 0.6
+
+def test_human_label_evaluation_and_bm25_comparison(tmp_path):
+    labels = tmp_path / "labels.jsonl"
+    labels.write_text('{"query":"q","ranked_ids":["a","b","c"],"relevant_ids":["a","c"],"bm25_ranked_ids":["c","b","a"]}\n')
+    metrics = r.evaluate_labels(labels, k=2)
+    assert metrics["precision_at_k"] == 0.5 and metrics["recall_at_k"] == 0.5
+    assert "bm25_ndcg_at_k" in metrics and metrics["labelled_queries"] == 1
+
+def test_bm25_comparison_baseline(bundle):
+    tfidf = r.recommend_courses("machine learning", "CS", "predictive models", 5, bundle)
+    bm25 = r.compare_bm25("machine learning predictive models", bundle, 5)
+    assert bm25["baseline"] == "BM25" and len(bm25["ranked_course_ids"]) == 5
+    assert len({x["course_id"] for x in tfidf["related_courses"]}) == tfidf["recommendations_found"]
+
+def test_input_validation(bundle):
+    for params in [("", "", "", 5), ("x" * 201, "", "", 5), ("valid", "", "", 21)]:
+        with pytest.raises(ValueError): r.recommend_courses(*params, model_bundle=bundle)
+
+def test_recommendation_deadline_interrupts_scoring(bundle, monkeypatch):
+    def delayed_similarity(*args, **kwargs):
+        time.sleep(.02)
+        from sklearn.metrics.pairwise import cosine_similarity
+        return cosine_similarity(*args, **kwargs)
+    monkeypatch.setattr(r, "cosine_similarity", delayed_similarity)
+    with pytest.raises(TimeoutError, match="time limit"):
+        r.recommend_courses("Climate Change", "ENVS", "climate systems", 5, bundle, timeout_seconds=.005)
+
+def test_rate_limiter_enforces_burst_and_refill(monkeypatch):
+    monkeypatch.setattr(app, "RATE_LIMIT_PER_MINUTE", 60)
+    monkeypatch.setattr(app, "RATE_LIMIT_BURST", 2)
+    app.rate_limit_buckets.clear()
+    assert app.consume_recommendation_token("unit-client", now=100) == (True, 0)
+    assert app.consume_recommendation_token("unit-client", now=100) == (True, 0)
+    allowed, retry_after = app.consume_recommendation_token("unit-client", now=100)
+    assert not allowed and retry_after == 1
+    assert app.consume_recommendation_token("unit-client", now=101) == (True, 0)
+
+def test_api_returns_429_when_per_client_bucket_is_empty(monkeypatch):
+    monkeypatch.setattr(app, "RATE_LIMIT_PER_MINUTE", 1)
+    monkeypatch.setattr(app, "RATE_LIMIT_BURST", 1)
+    app.rate_limit_buckets.clear()
+    with TestClient(app.app) as client:
+        assert client.post("/recommend", json={"course_title": "Climate Change"}).status_code == 200
+        limited = client.post("/recommend", json={"course_title": "Climate Change"})
+        assert limited.status_code == 429
+        assert int(limited.headers["Retry-After"]) >= 1
+
+def test_api_returns_504_for_recommendation_timeout(monkeypatch):
+    monkeypatch.setattr(app, "recommend_courses", lambda *args, **kwargs: (_ for _ in ()).throw(TimeoutError("deadline")))
+    clear_rate_limiter()
+    with TestClient(app.app) as client:
+        assert client.post("/recommend", json={"course_title": "Climate Change"}).status_code == 504
+
+def test_service_health_validation_and_actual_failure():
+    clear_rate_limiter()
+    with TestClient(app.app) as client:
+        assert client.get("/live").status_code == 200
+        health = client.get("/health").json()
+        assert health["model_loaded"] and health["courses_indexed"] > 0
+        assert health["model_version"].startswith("tfidf-cosine-v2:")
+        metrics_before = client.get("/metrics").json()
+        assert metrics_before["requests_total"] > 0
+        assert client.post("/recommend", json={"course_title": "AI", "top_n": 0}).status_code == 422
+        assert client.post("/recommend", json={"course_title": "AI", "unexpected": True}).status_code == 422
+        assert client.post("/recommend", json={"course_title": "AI", "description": "x" * 5001}).status_code == 422
+        assert client.post("/recommend", json={"course_title": "AI"}, headers={"Content-Length": "12001"}).status_code == 413
+        observed = client.get("/metrics").json()
+        assert observed["client_rejections_total"] >= metrics_before["client_rejections_total"] + 1
+        assert observed["server_errors_total"] == metrics_before["server_errors_total"]
+        assert client.post("/recommend", json={"course_title": "Climate change", "subject": "ENVS"}).status_code == 200
+
+def test_service_surfaces_recommendation_failure_as_500(monkeypatch):
+    monkeypatch.setattr(app, "recommend_courses", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("injected failure")))
+    clear_rate_limiter()
+    with TestClient(app.app) as client:
+        assert client.post("/recommend", json={"course_title": "Climate change"}).status_code == 500
+
+def test_failed_catalogue_refresh_retains_previous_model(monkeypatch):
+    previous = {"courses": pd.DataFrame([{"course_id": "old"}]), "catalog_sha256": "old"}
+    app.model_bundle = previous
+    monkeypatch.setenv("RECOMMENDER_ADMIN_TOKEN", "test-token")
+    monkeypatch.setattr(app, "load_recommender", lambda: (_ for _ in ()).throw(ValueError("bad catalog")))
+    with TestClient(app.app) as client:
+        # Lifespan reloads app bundle; test the refresh's atomic replacement behavior separately.
+        app.model_bundle = previous
+        response = client.post("/admin/refresh", headers={"X-Admin-Token": "test-token"})
+        assert response.status_code == 503
+        assert app.model_bundle is previous
+
+def test_configured_api_authentication(monkeypatch):
+    monkeypatch.setenv("RECOMMENDER_API_TOKEN", "secret")
+    clear_rate_limiter()
+    with TestClient(app.app) as client:
+        payload = {"course_title": "Climate Change", "subject": "ENVS"}
+        assert client.post("/recommend", json=payload).status_code == 401
+        assert client.post("/recommend", json=payload, headers={"Authorization": "Bearer secret"}).status_code == 200
+
+def test_production_mode_fails_closed_without_api_token(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("RECOMMENDER_API_TOKEN", raising=False)
+    with TestClient(app.app) as client:
+        health = client.get("/health").json()
+        assert not health["model_loaded"]
+        assert "requires RECOMMENDER_API_TOKEN" in health["detail"]
+        assert client.post("/recommend", json={"course_title": "AI"}).status_code == 503

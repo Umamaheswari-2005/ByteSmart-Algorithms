@@ -1,0 +1,7 @@
+{
+  "source_file": "course-catalog.csv",
+  "source_sha256": "36d2d875deb2fc3769f21b83b13337cf6798859fbbf217a0c22f18861c3f91eb",
+  "catalog_file": "exploratory-cold-star-recommender-engine-dataset.csv",
+  "catalog_sha256": "be69155d530261f98916a106fca3a3abfa7124c6339097df36ca28c330f9b698",
+  "rows": 4458
+}

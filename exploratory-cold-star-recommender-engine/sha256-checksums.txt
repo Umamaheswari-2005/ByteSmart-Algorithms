@@ -1,0 +1,16 @@
+61414b4c78a680b7fcfbb6b68559d4df386112cfec91e948bf4ce4dd88aa4470  ./recommender-system/exploratory-cold-star-recommender-engine-recommender-system.py
+df0f3a141484d6d872402c930f6e1461bb66fe63bf86399f1972be4fba75086c  ./recommender-system/exploratory-cold-star-recommender-engine-test.py
+871c6c51349f502fd58947a79815baea524cbf6242b24e1f3a56d9d13461a8ab  ./recommender-system/load-test.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./recommender-system/.Exploratory_Cold-Star_Recommender_Engine-test.py.swp
+e99ff6d82577ff92f0f70b67b7c60290986732fa4202915cbd5e2d903db38e4f  ./recommender-system/evaluate-recommendations.py
+0bf3bf4aefbadf25664ef71cc2d2889fe4cc23dd2ef9af467dd475341aa432f2  ./pyproject.toml
+ce101c3267b27b6253848acc41d71603d8ac3c78e3254985225b7708abcfdd45  ./app.py
+bef721971d8490ba17af76ae8e8b1c82e5eb7494356c84a2ddccc7b7b805b04e  ./README.md
+de57b4c39847c9977537f6d3099dcc60d230855ba7f5951c856375634f29ee72  ./uv.lock
+be69155d530261f98916a106fca3a3abfa7124c6339097df36ca28c330f9b698  ./data/exploratory-cold-star-recommender-engine-dataset.csv
+42f816461fae8d85ff1e0ace676589e5246f53b0a345f7f4bc7e3664d4a38d13  ./data/exploratory-cold-star-recommender-engine-dataset-preprocess.py
+36d2d875deb2fc3769f21b83b13337cf6798859fbbf217a0c22f18861c3f91eb  ./data/course-catalog.csv
+027d1094fd3bf8c0424373e24490853422d9fe3f359b42fb1fef9f87da7d7931  ./data/exploratory-cold-star-recommender-engine-dataset.manifest.json
+f2621083ae06944e6858a134117ee6671d71e9692c60fa8cf5668368ca4edbd8  ./data/load-test-results.json
+9d8e99f5ebedf50f30e2fe3bb03ec97e67b803027090215fba9483987126de8f  ./data/recommendation-evaluation-results.json
+4e0a6004ae570e0287fcc851e19769b7dda01cf0666879d188a0ed4d63949a22  ./data/recommendation-evaluation-queries.jsonl

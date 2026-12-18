@@ -1,0 +1,19 @@
+[project]
+name = "labor-market-sync"
+version = "0.2.0"
+description = "Student job and skill recommender built on real labor-market data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.110",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "requests>=2.31",
+    "scikit-learn>=1.5",
+    "uvicorn>=0.29",
+]
+
+[tool.uv]
+# Scripts only, not an installable package
+package = false

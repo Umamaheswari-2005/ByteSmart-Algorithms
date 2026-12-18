@@ -1,0 +1,8 @@
+5b2b1978f8d0bf236dcad97ef29c4bef7f4acb0eca1ee560a692d0a817b4374e  ./pyproject.toml
+ad98f325feb4e7cc7b162a609928068630e02f454e81c2a147c57816e71fddef  ./model/federated-learning-for-personalization-model.pkl
+ce0531423973313f4f63c2b7fd4ec6f5aac8b2404d83d473663405584127bceb  ./model/federated-learning-for-personalization-train.py
+c265883499d61ef72006f78a65533c23cc1469c55949bea67003565fd8704a51  ./model/federated-learning-for-personalization-test.py
+fda568bd7eb4642bf187e55f03ec2672d9bcd574f7ea58bb27e10099d1868127  ./app.py
+03f0b57ef8345902644ef3f64e9f10590a1b729c8aeeba118d41a9fdcbe13146  ./uv.lock
+0697360ae4524241e9920859d44abf58293e4962967ee0ff0e7f58971c6f044c  ./data/federated-learning-for-personalization-dataset.csv
+57fa61f5f7dae240f9bbc06048b3f2a6f74e31894b064c832475137b1306417b  ./data/federated-learning-for-personalization-synthetic-dataset-generator.py

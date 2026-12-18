@@ -1,0 +1,16 @@
+[project]
+name = "unified-persistence-correlator"
+version = "0.2.0"
+description = "Early-warning estimate of next-term student persistence from engagement, academic, financial and affect signals"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.0.0",
+    "scikit-learn>=1.5.0",
+    "uvicorn[standard]>=0.30.0",
+]
+

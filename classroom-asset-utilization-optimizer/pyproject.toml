@@ -1,0 +1,22 @@
+[project]
+name = "classroom-asset-utilization-optimizer"
+version = "0.3.0"
+description = "Classroom utilization forecasting and room recommendation API (CatBoost + FastAPI)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "catboost>=1.2.7",
+    "fastapi>=0.115.0",
+    "joblib>=1.4.0",
+    "numpy>=1.26.4",
+    "pandas>=2.2.3",
+    "pydantic>=2.10.0",
+    "scikit-learn>=1.5.2",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.27.0"]   # needed only by model/classroom-asset-utilization-optimizer-test.py (FastAPI TestClient)
+
+[tool.uv]
+package = false
