@@ -15,6 +15,8 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from prediction_output import save_prediction_json
+
 PROJECT_ROOT = Path(__file__).resolve().parent
 RECOMMENDER_PATH = PROJECT_ROOT / "recommender-system" / "exploratory-cold-star-recommender-engine-recommender-system.py"
 spec = importlib.util.spec_from_file_location("cold_start_recommender", RECOMMENDER_PATH)
@@ -126,6 +128,9 @@ class RecommendRequest(BaseModel):
     description: str = Field(default="", max_length=5000)
     top_n: int = Field(default=5, ge=1, le=20)
     delivery_type: str | None = Field(default=None, max_length=64)
+    requester_type: str | None = Field(default=None, max_length=64)
+    requester_id: str | None = Field(default=None, max_length=120)
+    requester_name: str | None = Field(default=None, max_length=200)
 
 @app.get("/")
 def home():
@@ -177,7 +182,16 @@ def recommend(request: RecommendRequest, authorization: str | None = Header(defa
     if expected and not hmac.compare_digest(authorization or "", f"Bearer {expected}"):
         raise HTTPException(status_code=401, detail="Authentication required")
     try:
-        return recommend_courses(request.course_title, request.subject, request.description, request.top_n, model_bundle, delivery_type=request.delivery_type, timeout_seconds=RECOMMENDATION_TIMEOUT_SECONDS)
+        result = recommend_courses(request.course_title, request.subject, request.description, request.top_n, model_bundle, delivery_type=request.delivery_type, timeout_seconds=RECOMMENDATION_TIMEOUT_SECONDS)
+        output_path = save_prediction_json(
+            result=result,
+            model_version=model_bundle.get("model_version", "unknown"),
+            requester_type=request.requester_type,
+            requester_id=request.requester_id,
+            requester_name=request.requester_name,
+        )
+        result["prediction_file"] = str(output_path)
+        return result
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except TimeoutError as exc:

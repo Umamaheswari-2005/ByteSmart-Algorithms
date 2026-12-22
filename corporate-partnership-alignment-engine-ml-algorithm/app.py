@@ -28,6 +28,7 @@ logger = logging.getLogger("corporate_alignment")
 
 from model.inference import MatchingModel
 from model.scoring import OBJECTIVE_DESCRIPTIONS, objective_weights
+from model.prediction_output import save_prediction_json
 
 
 def normalize_text(value):
@@ -143,6 +144,8 @@ class UniversityProfileRequest(BaseModel):
     herd_research_fields: list[str] = Field(default_factory=list, max_length=100)
     graduation_outcomes: list[str] = Field(default_factory=list, max_length=100)
     graduation_related_information: list[str] = Field(default_factory=list, max_length=100)
+    university_id: str = Field(default="", max_length=100)
+    university_name: str = Field(default="", max_length=300)
     research_capability_summary: str = Field(default="", max_length=10000)
     partnership_objective: Literal["balanced", "research_sponsorship", "corporate_training", "hiring_pipeline"] = "balanced"
     k: int = Field(default=5, ge=1, le=120)
@@ -150,6 +153,7 @@ class UniversityProfileRequest(BaseModel):
 
 class CustomCompanyRequest(BaseModel):
     model_config = {"extra": "forbid"}
+    company_name: str = Field(default="", max_length=300)
     description: str = Field(default="", max_length=10000)
     industry: str = Field(default="", max_length=500)
     research_areas: list[str] = Field(default_factory=list, max_length=100)
@@ -173,6 +177,14 @@ def require_model():
         )
 
     return model
+
+
+def persist_prediction(**kwargs):
+    try:
+        return str(save_prediction_json(**kwargs))
+    except OSError as exc:
+        logger.exception("prediction_json_persistence_failed")
+        raise HTTPException(status_code=500, detail="Recommendation was generated but its JSON prediction file could not be saved") from exc
 
 
 def company_skill_sets(current):
@@ -251,7 +263,7 @@ def university_to_company_matches(current, payload):
     status = "candidate_matches" if top and top[0]["score"] > 0 else "no_feature_overlap_detected"
     if query.strip() and not np.any(text_scores) and not university_skills:
         status = "insufficient_information"
-    return {
+    result = {
         "input_type": "university_profile",
         "count": len(top),
         "skill_mapping": mapping,
@@ -266,6 +278,15 @@ def university_to_company_matches(current, payload):
         "data_provenance": {"company_profiles": current.meta.get("dataset_lineage", {}).get("companies", {}).get("status", "unknown"), "university_profile": "user_supplied_unverified", "HERD_field_values": "unverified_user_input_unless_source_metadata_attached", "partnership_outcomes_used_for_scoring": False},
         "scoring_note": "Alignment rankings are not partnership-success probabilities. Zero feature overlap does not establish that no suitable partner exists.",
     }
+    result["prediction_file"] = persist_prediction(
+        model_version=current.meta.get("model_version", "unknown"),
+        direction="university_to_company", objective=objective, recommendations=top,
+        university_id=payload.university_id, university_name=payload.university_name,
+        data_provenance=result["data_provenance"],
+    )
+    result["university_name"] = payload.university_name or None
+    result["university_id"] = payload.university_id or None
+    return result
 
 
 @app.get("/")
@@ -356,8 +377,9 @@ def recommend_existing(company_id: str, k: int = 5, partnership_objective: Liter
         ) from exc
 
     company_index = current._cindex[company_id]
-    return {
+    response = {
         "company_id": company_id,
+        "company_name": current.cnames[company_index],
         "partnership_objective": partnership_objective,
         "count": len(result),
         "recommendations": result,
@@ -368,6 +390,14 @@ def recommend_existing(company_id: str, k: int = 5, partnership_objective: Liter
         "company_profile_provenance": current.meta.get("company_data_provenance", [])[company_index]
         if company_index < len(current.meta.get("company_data_provenance", [])) else {"verification_status": "unknown"},
     }
+    response["prediction_file"] = persist_prediction(
+        model_version=current.meta.get("model_version", "unknown"),
+        direction="company_to_university", objective=partnership_objective,
+        recommendations=result, company_id=company_id,
+        company_name=current.cnames[company_index],
+        data_provenance=response["data_provenance"],
+    )
+    return response
 
 
 @app.post("/recommend")
@@ -427,9 +457,16 @@ def recommend_custom_company(payload: CustomCompanyRequest):
             result["match_status"] = "no_feature_overlap_detected"
         result["confidence_assessment"] = "not_calibrated; independent expert relevance judgments are unavailable"
         result["partnership_objective"] = payload.partnership_objective
+        result["company_name"] = payload.company_name or None
         result["objective_policy_status"] = current.meta.get("objective_policy", {}).get("version", "unavailable")
         result["data_provenance"] = {"company_profile": "user_supplied_unverified", "university_profiles": "synthetic_development_data"}
         result["score_interpretation"] = "Ranking alignment score; not a partnership-success probability."
+        result["prediction_file"] = persist_prediction(
+            model_version=current.meta.get("model_version", "unknown"),
+            direction="company_to_university", objective=payload.partnership_objective,
+            recommendations=recs, company_name=payload.company_name,
+            data_provenance=result["data_provenance"],
+        )
         return result
     except ValueError as exc:
         raise HTTPException(

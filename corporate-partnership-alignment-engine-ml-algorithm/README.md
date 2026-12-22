@@ -119,6 +119,8 @@ curl -X POST http://127.0.0.1:9111/recommend \
 
 `/match` accepts a university `description` and optional lists for `research_interests`, `faculty_expertise`, `graduate_skills`, `academic_programs`, `graduation_outcomes`, `graduation_related_information`, and `herd_research_fields`, plus `partnership_objective` and `k` (default 5, maximum 120). It returns company recommendations and skill-mapping diagnostics. `/ready` returns 200 only when required artifacts and datasets loaded. Startup fails when required data or checksum verification fails.
 
+Every successful recommendation response also writes a timestamped JSON file under `prediction_outputs/` with the top-level keys `algorithm`, `generated_at`, `fields`, and `records`. Records contain both organization names and IDs when available, objective, rank, alignment score, component scores, explanation, shared skills, and provenance. The directory is ignored by Git. Set `CORPORATE_ALIGNMENT_PREDICTION_DIR` to change the output directory. Custom request names can be provided using `company_name` on `/recommend` and `university_name`/`university_id` on `/match`.
+
 ## Limitations and responsible use
 
 - Synthetic records and rule-generated labels do not establish real-world recommendation quality.

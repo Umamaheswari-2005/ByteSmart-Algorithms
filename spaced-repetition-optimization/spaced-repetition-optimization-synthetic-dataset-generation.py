@@ -23,8 +23,9 @@ Usage:
 import argparse
 import math
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -348,10 +349,11 @@ def build_catalog(rng, cfg, institutions, terms_by_inst):
                         topics.append(dict(
                             topic_id=topic_id, course_id=course_id, topic_name=tname, unit_number=unit,
                             standard_code=std, cognitive_level=cog, instruction_date=idate,
-                            instruction_minutes=mins, empirical_difficulty=emp, estimated_learning_minutes=est))
+                            instruction_minutes=mins, empirical_difficulty=emp,
+                            difficulty_response_count=n_hist, estimated_learning_minutes=est))
                         internal.append(dict(topic_id=topic_id, course_id=course_id, term_id=term["term_id"],
                                              institution_id=inst["institution_id"], instruction_date=idate,
-                                             instruction_minutes=mins, true_d=true_d))
+                                             instruction_minutes=mins, true_d=true_d, timezone=inst["timezone"]))
                     course_topics[course_id] = internal
     return courses, topics, offerings, course_topics, course_exams
 
@@ -409,11 +411,13 @@ def simulate_student_topic(rng, cfg, stu, tp, exam_dates, term):
     # ---- memory simulation: R = exp(-t / S) ----
     S = (BASE_STABILITY_DAYS * math.exp(0.30 * a) * (1.55 - d) * ((tp["instruction_minutes"] / 60) ** 0.25)
          * math.exp(2.0 * (k0 - 0.6)) * rng.lognormal(0, 0.25))
-    last_mem_ts = datetime.combine(instr, time(11, 0))
+    learning_start_utc = datetime.combine(instr, time.min, ZoneInfo(tp["timezone"])).astimezone(timezone.utc)
+    last_mem_ts = datetime.combine(instr, time(11, 0), ZoneInfo(tp["timezone"])).astimezone(timezone.utc)
     prev_ts, rows = None, []
     for dd in dates:
         hour = int(np.clip(rng.normal(stu["hour_mean"], 2.0), 6, 23))
-        ts = datetime.combine(dd, time(hour, int(rng.integers(0, 60)), int(rng.integers(0, 60))))
+        local_ts = datetime.combine(dd, time(hour, int(rng.integers(0, 60)), int(rng.integers(0, 60))), ZoneInfo(tp["timezone"]))
+        ts = local_ts.astimezone(timezone.utc)
         act = str(rng.choice(ACTIVITIES, p=ACTIVITY_P))
         lo, hi = ACTIVITY_ITEMS[act]
         n = int(rng.integers(lo, hi))
@@ -426,9 +430,8 @@ def simulate_student_topic(rng, cfg, stu, tp, exam_dates, term):
             p_item = 1 / (1 + math.exp(-(math.log(p / (1 - p)) + rng.normal(0, 0.35))))
             correct0 = int(rng.binomial(n, p_item))          # unassisted correct answers
             hints = min(n, int(rng.poisson(0.10 + 1.6 * (1 - R) * (0.4 + d))))
-            assisted = int(rng.binomial(min(hints, n - correct0), 0.7))   # hints turn some misses into "correct"
-            correct, n_att = correct0 + assisted, n
-            success = int(correct / n >= cfg.recall_threshold and hints <= cfg.max_hints_for_success)
+            correct, n_att = correct0, n
+            success = None if n < 5 else int(hints == 0 and correct >= math.ceil(cfg.recall_threshold * n))
             rt = None if rng.random() < 0.015 else round(float(rng.lognormal(math.log(5 + 18 * (1 - R) * (0.5 + d)), 0.3)), 1)
 
             q = correct0 / n                                  # stability update (spacing + testing effect)
@@ -445,8 +448,10 @@ def simulate_student_topic(rng, cfg, stu, tp, exam_dates, term):
             student_id=stu["student_id"], institution_id=tp["institution_id"], course_id=tp["course_id"],
             topic_id=tp["topic_id"], term_id=tp["term_id"], learning_date=instr.isoformat(),
             review_timestamp=ts, previous_review_timestamp=prev_ts,
-            days_since_last_review=None if prev_ts is None else int((ts - prev_ts).total_seconds() // 86400),
-            activity_type=act, previous_assessment_score_pct=assess, items_attempted=n_att,
+            days_since_last_review=max(0, int((ts - (prev_ts or learning_start_utc)).total_seconds() // 86400)),
+            activity_type=act, previous_assessment_score_pct=assess,
+            previous_assessment_timestamp=instr.isoformat()+"T00:00:00Z" if assess is not None else None,
+            items_attempted=n_att,
             items_correct=correct, hints_used=hints, response_time_seconds=rt, recall_success=success))
         prev_ts = ts
     return rows
@@ -511,14 +516,18 @@ def validate(cfg, inst, term, course, topic, ret):
     check((ret.items_correct <= ret.items_attempted).all(), "items_correct > items_attempted")
     check((ret.hints_used <= ret.items_attempted).all(), "hints_used > items_attempted")
     check(ret.previous_assessment_score_pct.dropna().between(0, 100).all(), "assessment score outside 0-100")
-    check(ret.recall_success.isna().eq(ret.items_attempted == 0).all(), "recall_success null iff items_attempted == 0")
-    lab = ((ret.items_correct / ret.items_attempted.replace(0, np.nan) >= cfg.recall_threshold) &
-           (ret.hints_used <= cfg.max_hints_for_success)).astype(float).where(ret.items_attempted > 0)
+    assessment_dates = pd.to_datetime(ret.previous_assessment_timestamp, utc=True, errors="coerce")
+    event_dates = pd.to_datetime(ret.review_timestamp, utc=True, errors="coerce")
+    dated = ret.previous_assessment_score_pct.notna()
+    check(assessment_dates[dated].notna().all() and (assessment_dates[dated] < event_dates[dated]).all(), "prior assessment must be named, dated and earlier than the review")
+    check(ret.recall_success.isna().eq((ret.items_attempted == 0) | ((ret.items_attempted > 0) & (ret.items_attempted < 5))).all(), "recall_success null iff abandoned or too few items")
+    lab = ((ret.items_correct >= np.ceil(cfg.recall_threshold * ret.items_attempted)) &
+           (ret.hints_used == 0)).astype(float).where(ret.items_attempted >= 5)
     check(lab.fillna(-1).eq(ret.recall_success.astype(float).fillna(-1)).all(), "recall_success does not follow the documented rule")
     check(topic.empirical_difficulty.between(0, 1).all(), "empirical_difficulty outside 0-1")
 
     chk = ret.merge(term[["term_id", "instruction_start_date", "finals_end_date"]], on="term_id")
-    d = pd.to_datetime(chk.review_timestamp).dt.normalize()
+    d = pd.to_datetime(chk.review_timestamp, utc=True).dt.tz_localize(None).dt.normalize()
     check((d >= pd.to_datetime(chk.instruction_start_date)).all() and (d <= pd.to_datetime(chk.finals_end_date)).all(),
           "review outside its term")
     check((d >= pd.to_datetime(chk.learning_date)).all(), "review before the topic was taught")
@@ -576,13 +585,14 @@ def main():
                        "term_start_date", "term_end_date", "instruction_start_date", "instruction_end_date"]]
     topic_df = iso(topic_df, ["instruction_date"])
     for c in ["review_timestamp", "previous_review_timestamp"]:
-        ret[c] = pd.to_datetime(ret[c]).dt.strftime("%Y-%m-%d %H:%M:%S")      # local institutional time
+        ret[c] = pd.to_datetime(ret[c], utc=True).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     ret["recall_success"] = ret["recall_success"].astype("Int64")
     ret["days_since_last_review"] = ret["days_since_last_review"].astype("Int64")
-    # Dataset 1: exactly the user-approved columns. review_id and hints_used are not exported.
+    # Keep event counts, hint use, and labels so training can audit every completed review.
     ret = ret[["student_id", "institution_id", "course_id", "topic_id", "term_id", "learning_date",
                "review_timestamp", "previous_review_timestamp", "days_since_last_review", "activity_type",
-               "previous_assessment_score_pct", "items_attempted", "items_correct",
+               "previous_assessment_score_pct", "previous_assessment_timestamp",
+               "items_attempted", "items_correct", "hints_used",
                "response_time_seconds", "recall_success"]]
 
     # Dataset 2: remove the simulation-only exam_dates field.

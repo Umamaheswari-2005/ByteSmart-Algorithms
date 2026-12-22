@@ -250,8 +250,8 @@ The application reads configuration from environment variables. Common settings 
 | `RABBITMQ_VHOST` | `/` | RabbitMQ virtual host |
 | `RABBITMQ_USE_TLS` | `false` | Use TLS for RabbitMQ |
 | `QUEUE_NAME` | `prediction_events` | Queue for prediction events |
-| `PERSIST_PREDICTIONS` | `0` | Set to `1` to save prediction JSON files |
-| `OUTPUT_DIR` | `/app/predictions` | Directory used when persistence is enabled |
+| `PERSIST_PREDICTIONS` | `1` | Set to `0` to disable prediction JSON files |
+| `OUTPUT_DIR` | `predictions/` in the project root | Directory used when saving prediction JSON files |
 
 ## Modeling and responsible use
 

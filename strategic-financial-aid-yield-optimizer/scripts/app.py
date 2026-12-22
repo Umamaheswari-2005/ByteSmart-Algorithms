@@ -262,10 +262,10 @@ MODEL_PATH = os.environ.get("MODEL_PATH", os.path.join(APP_DIR, "..", "model", "
 MODEL_MANIFEST_PATH = os.environ.get("MODEL_MANIFEST_PATH", default_manifest_path(MODEL_PATH))
 # Maximum accepted request body (bytes). PROVISIONAL default pending reviewer decision Q5.
 MAX_BODY_BYTES = int(os.environ.get("MAX_BODY_BYTES", 1_000_000))
-OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/app/predictions")
+OUTPUT_DIR = os.environ.get("OUTPUT_DIR", os.path.join(APP_DIR, "..", "predictions"))
 PORT = int(os.environ.get("PORT", 9101))
 
-PERSIST_PREDICTIONS = os.environ.get("PERSIST_PREDICTIONS", "0") == "1"
+PERSIST_PREDICTIONS = os.environ.get("PERSIST_PREDICTIONS", "1").strip().lower() in {"1", "true", "yes", "on"}
 LATEST_OUTPUT_PATH = os.path.join(OUTPUT_DIR, "latest_prediction.json")
 
 # ---------------------------------------------------------------------------

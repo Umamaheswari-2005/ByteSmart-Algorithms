@@ -39,4 +39,8 @@ __pycache__/
 explainable-learning-path/data/skill_builder_data.csv
 predictive-mentor-capacity-balancer/cleaned_data/studentVle_cleaned.csv
 predictive-mentor-capacity-balancer/cleaned_data/studentVle_enriched_cleaned.csv
-smartpm2706/progressAgent/progress_agent_bundle.pkl
+
+
+# Runtime recommendation JSON exports
+corporate-partnership-alignment-engine-ml-algorithm/prediction_outputs/
+exploratory-cold-star-recommender-engine/prediction_outputs/

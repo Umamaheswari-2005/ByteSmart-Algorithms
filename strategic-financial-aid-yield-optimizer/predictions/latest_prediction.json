@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-18T13:34:00.737186",
+  "model_version": "d0172d51935409ee20bb2cb4b0163189f5998fc95646bccd5539343561cf4be2",
+  "output": {
+    "yield_probability": 0.4297482371330261,
+    "predicted_enrolled": false,
+    "model_version": "d0172d51935409ee20bb2cb4b0163189f5998fc95646bccd5539343561cf4be2",
+    "data_origin": "SYNTHETIC_TRAINING_DATA"
+  }
+}
