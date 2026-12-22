@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run stateless recommendation examples or monitor rotating JSON API logs."""
+"""Run stateless recommendation examples or monitor persisted prediction JSON."""
 import argparse, concurrent.futures, json, sys, time, urllib.request
 from datetime import date,datetime,timezone,timedelta
 from pathlib import Path
@@ -18,15 +18,10 @@ def make_case(name,success,difficulty=.4):
     return recommend(state,MODEL,.5)
 
 def monitor(path):
-    paths=[path]+[Path(str(path)+f'.{i}') for i in range(1,6)]
-    rows=[]
-    for p in paths:
-        if p.exists():
-            for line in p.read_text(encoding='utf-8').splitlines():
-                try: rows.append(json.loads(line))
-                except json.JSONDecodeError: continue
-    predictions=[r for r in rows if r.get('kind')=='http' and r.get('realised_recall') is not None and r.get('actual_review_probability') is not None]
-    output={'log_files_read':[str(p) for p in paths if p.exists()],'http_requests':sum(r.get('kind')=='http' for r in rows),'recommendation_events':len(predictions)}
+    rows=json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+    if not isinstance(rows,list): raise ValueError('prediction output file must contain a JSON array')
+    predictions=[r for r in rows if r.get('realised_recall') is not None and r.get('actual_review_probability') is not None]
+    output={'prediction_file':str(path),'prediction_records':len(rows),'recommendation_events':len(predictions)}
     if predictions:
         y=np.array([r['realised_recall'] for r in predictions],float); p=np.array([r['actual_review_probability'] for r in predictions],float)
         output['realised_recall']={'rate':float(y.mean()),'mean_predicted_probability':float(p.mean()),'brier':float(np.mean((y-p)**2)),'calibration_gap':float(abs(y.mean()-p.mean()))}
@@ -36,8 +31,6 @@ def monitor(path):
             if vals:
                 z=abs((float(np.mean(vals))-ref['mean'])/max(ref['std'],1e-9)); drift[feature]={'mean':float(np.mean(vals)),'reference_mean':ref['mean'],'absolute_z_score':z,'alert':z>3}
         output['feature_drift']=drift
-    lat=[r['latency_ms'] for r in rows if r.get('kind')=='http' and isinstance(r.get('latency_ms'),(int,float))]
-    if lat: output['http_p95_ms']=float(np.percentile(lat,95))
     print(json.dumps(output,indent=2))
 
 def load_test(base_url):
@@ -52,9 +45,9 @@ def load_test(base_url):
     p95=float(ms[47]); print(json.dumps({'concurrent_requests':50,'p95_ms':p95,'max_ms':float(ms[-1]),'threshold_ms':200,'threshold_met':p95<200},indent=2))
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--monitor',action='store_true'); parser.add_argument('--load-test',action='store_true'); parser.add_argument('--base-url',default='http://127.0.0.1:9105'); parser.add_argument('--log-path',default=str(ROOT/'logs'/'api.jsonl')); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--monitor',action='store_true'); parser.add_argument('--load-test',action='store_true'); parser.add_argument('--base-url',default='http://127.0.0.1:9105'); parser.add_argument('--output-path',default=str(ROOT/'predictions'/'predicted_outputs.json')); args=parser.parse_args()
     if args.load_test: load_test(args.base_url); return
-    if args.monitor: monitor(Path(args.log_path)); return
+    if args.monitor: monitor(Path(args.output_path)); return
     cases=[('successful history',True),('failed history',False)]
     results=[{'case':name,'result':make_case(name,success)} for name,success in cases]
     print(json.dumps({'model':'CatBoostClassifier','results':results},indent=2))

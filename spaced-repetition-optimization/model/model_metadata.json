@@ -1,8 +1,8 @@
 {
-  "created_at_utc": "2026-12-22T08:16:18.262585+00:00",
+  "created_at_utc": "2026-12-22T08:30:08.580316+00:00",
   "model_type": "CatBoostClassifier",
   "model_format": "cbm",
-  "model_sha256": "bad7940b327940b49bebb4f816bad3d6ce9adbcb3cd5736a61f3faf0edbfa6d2",
+  "model_sha256": "405cc8523d5308c2e1e51d8e0ce416aab1d734fe05f328f157760dee1408b2ba",
   "data_sha256": "770deeb9fb2abb1c3e38456879f690fb1ba6f4eebc4339cb9b211650bb850879",
   "seed": 42017,
   "data_generation_seed": 42,
@@ -8307,5 +8307,5 @@
     "logistic regression",
     "half-life regression (CatBoost-only constraint)"
   ],
-  "metadata_payload_sha256": "0d500ce86ded2040b0de580474d177a7ac863fce22ff7e5dcb4b67f9c1e2fcc3"
+  "metadata_payload_sha256": "10155765e4a42ddf53b6c9957641537b106f4c4cd2f99a4a5b63ee9400c73883"
 }

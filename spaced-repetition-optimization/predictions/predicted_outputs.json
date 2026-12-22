@@ -16,5 +16,74 @@
       "target_recall": 0.8,
       "reason": null
     }
+  },
+  {
+    "generated_at_utc": "2026-12-22T08:39:08.815931+00:00",
+    "student_hash": "cbc0b71fca278ebfd026",
+    "topic_hash": "74a23eee838ffed8129b",
+    "course_hash": "9af9b987045a305a7aeb",
+    "realised_recall": 1,
+    "actual_review_probability": 0.08116243133470886,
+    "features": {
+      "elapsed_days": 51.75,
+      "last_unassisted_score": 0.5,
+      "success_count": 0,
+      "failure_count": 0,
+      "hint_count": 0,
+      "difficulty": 0.314,
+      "previous_assessment_score_pct": NaN
+    },
+    "prediction": {
+      "status": "needs_teacher_review",
+      "reason": "target_recall_unreachable_within_interval_limit",
+      "target_met": false,
+      "completed_review_probability": 0.08116243133470886
+    }
+  },
+  {
+    "generated_at_utc": "2026-12-22T08:42:57.697222+00:00",
+    "student_hash": "e1c3315854f1076011f4",
+    "topic_hash": "74a23eee838ffed8129b",
+    "course_hash": "9af9b987045a305a7aeb",
+    "realised_recall": 1,
+    "actual_review_probability": 0.3985880645171753,
+    "features": {
+      "elapsed_days": 51.75,
+      "last_unassisted_score": 1.0,
+      "success_count": 2,
+      "failure_count": 0,
+      "hint_count": 0,
+      "difficulty": 0.314,
+      "previous_assessment_score_pct": NaN
+    },
+    "prediction": {
+      "status": "needs_teacher_review",
+      "reason": "target_recall_unreachable_within_interval_limit",
+      "target_met": false,
+      "completed_review_probability": 0.3985880645171753
+    }
+  },
+  {
+    "generated_at_utc": "2026-12-22T08:43:27.912557+00:00",
+    "student_hash": "5b46c0b29882124924f7",
+    "topic_hash": "74a23eee838ffed8129b",
+    "course_hash": "9af9b987045a305a7aeb",
+    "realised_recall": 0,
+    "actual_review_probability": 0.1313385209188829,
+    "features": {
+      "elapsed_days": 51.75,
+      "last_unassisted_score": 0.6,
+      "success_count": 0,
+      "failure_count": 2,
+      "hint_count": 3,
+      "difficulty": 0.314,
+      "previous_assessment_score_pct": NaN
+    },
+    "prediction": {
+      "status": "needs_teacher_review",
+      "reason": "target_recall_unreachable_within_interval_limit",
+      "target_met": false,
+      "completed_review_probability": 0.1313385209188829
+    }
   }
 ]

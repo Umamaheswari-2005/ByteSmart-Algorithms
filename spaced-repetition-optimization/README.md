@@ -10,7 +10,7 @@ Intended users are teachers and authorized learning teams. The response is a pla
 
 ## Data handling
 
-The generated CSV data is synthetic. API input is not stored as learner history. Rotating JSON logs live under `logs/`; IDs are hashed before logging. Logs contain recommendation probabilities, review outcomes, and aggregate feature values for monitoring. Configure approved access, retention, deletion, and protected storage before using real student data. No consent, privacy review, expert label approval, owner sign-off, prospective study, or independent review is implied.
+The generated CSV data is synthetic. API input is not stored as learner history. Predictions are appended to `predictions/predicted_outputs.json`; IDs are hashed, and records include recommendation probabilities, review outcomes, and aggregate feature values for monitoring. Configure approved access, retention, deletion, and protected storage before using real student data. No consent, privacy review, expert label approval, owner sign-off, prospective study, or independent review is implied.
 
 ## Generate, process, train, and check
 
@@ -62,13 +62,13 @@ The classifier scores every integer candidate day from 1 through `MAX_INTERVAL_D
 
 ## Monitoring
 
-The existing test script reports monitoring values from the rotating JSON logs:
+The existing test script reports realised recall and feature drift from the prediction JSON:
 
 ```bash
 uv run python model/spaced-repetition-optimization-test.py --monitor
 ```
 
-It reports realised recall calibration, feature drift against training reference distributions, and observed HTTP p95. A local p95 run does not establish production capacity. The synthetic dataset cannot establish real-world calibration or learning benefit.
+It reports realised recall calibration and feature drift against training reference distributions. The separate `--load-test` mode measures HTTP p95. The synthetic dataset cannot establish real-world calibration or learning benefit.
 
 ## License and human review
 

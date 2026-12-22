@@ -1,9 +1,7 @@
 """Stateless CatBoost spaced-repetition API; binds to localhost only."""
 from __future__ import annotations
-import hashlib, json, logging, os, time
+import hashlib, json, os, tempfile, threading
 from contextlib import asynccontextmanager
-from logging.handlers import QueueHandler, QueueListener, RotatingFileHandler
-from queue import Queue
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -18,18 +16,13 @@ MODEL_PATH=ROOT/'model'/'recall_classifier.cbm'; META_PATH=ROOT/'model'/'model_m
 MODEL=None; METADATA={}; LOAD_ERROR=None
 try: MODEL,METADATA=load_verified_model(MODEL_PATH,META_PATH)
 except Exception as exc: LOAD_ERROR=f'{type(exc).__name__}: {exc}'
-LOG_PATH=Path(os.getenv('API_LOG_PATH',str(ROOT/'logs'/'api.jsonl'))); LOG_PATH.parent.mkdir(parents=True,exist_ok=True)
-class JsonFormatter(logging.Formatter):
-    def format(self,record): return json.dumps(getattr(record,'payload',{'message':record.getMessage()}),separators=(',',':'),ensure_ascii=False)
-handler=RotatingFileHandler(LOG_PATH,maxBytes=5_000_000,backupCount=5,encoding='utf-8'); handler.setFormatter(JsonFormatter())
-log_queue=Queue(); log_listener=QueueListener(log_queue,handler,respect_handler_level=True); log_listener.start()
-logger=logging.getLogger('spacing.api'); logger.setLevel(logging.INFO); logger.handlers=[QueueHandler(log_queue)]; logger.propagate=False
+PREDICTIONS_PATH=Path(os.getenv('PREDICTIONS_JSON',str(ROOT/'predictions'/'predicted_outputs.json')))
+_PREDICTIONS_LOCK=threading.Lock()
 @asynccontextmanager
 async def lifespan(_app):
     limiter=anyio.to_thread.current_default_thread_limiter()
     limiter.total_tokens=int(os.getenv('API_WORKER_THREADS','4'))
-    try: yield
-    finally: log_listener.stop()
+    yield
 
 app=FastAPI(title='Spaced Repetition Recommendation API',version='2.1.0',lifespan=lifespan)
 
@@ -87,21 +80,27 @@ class ReviewRequest(BaseModel):
 
 @app.middleware('http')
 async def size_and_timing(request:Request,call_next):
-    start=time.perf_counter(); length=request.headers.get('content-length')
+    length=request.headers.get('content-length')
     if length:
         try: body_length=int(length)
         except ValueError: return JSONResponse(status_code=400,content={'detail':'invalid Content-Length'})
         if body_length>16384: return JSONResponse(status_code=413,content={'detail':'request exceeds 16 KB'})
-    response=await call_next(request)
-    payload={'kind':'http','method':request.method,'path':request.url.path,'status':response.status_code,'latency_ms':round((time.perf_counter()-start)*1000,3)}
-    payload.update(getattr(request.state,'prediction_payload',{}))
-    logger.info('request',extra={'payload':payload})
-    return response
+    return await call_next(request)
 
 def _hash_id(value:str)->str: return hashlib.sha256(value.encode()).hexdigest()[:20]
 
+def _save_prediction(record:dict)->None:
+    PREDICTIONS_PATH.parent.mkdir(parents=True,exist_ok=True)
+    with _PREDICTIONS_LOCK:
+        records=json.loads(PREDICTIONS_PATH.read_text(encoding='utf-8')) if PREDICTIONS_PATH.exists() else []
+        if not isinstance(records,list): raise ValueError('prediction output JSON must contain an array')
+        records.append(record)
+        with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=PREDICTIONS_PATH.parent,delete=False) as out:
+            temp=Path(out.name); json.dump(records,out,indent=2,ensure_ascii=False); out.write('\n')
+        temp.replace(PREDICTIONS_PATH)
+
 @app.get('/')
-def home(): return {'service':app.title,'version':app.version,'purpose':'recommend a review interval from the completed review history supplied on each request','users':'teachers and authorized learning teams','data_handling':'stateless requests; rotating JSON logs contain hashed IDs and recommendation/outcome metrics'}
+def home(): return {'service':app.title,'version':app.version,'purpose':'recommend a review interval from the completed review history supplied on each request','users':'teachers and authorized learning teams','data_handling':'stateless review history; predictions are appended to predictions/predicted_outputs.json with hashed IDs'}
 
 @app.get('/health')
 def health():
@@ -116,7 +115,7 @@ def health():
     return {'status':'degraded' if mismatch else 'ok','version':app.version,'model_sha256':model_hash,'metadata_sha256':metadata_hash,'data_sha256':data_hash,'expected_model_sha256':METADATA.get('model_sha256'),'load_error':LOAD_ERROR}
 
 @app.post('/recommend')
-def recommend_route(request:ReviewRequest,http_request:Request):
+def recommend_route(request:ReviewRequest):
     if MODEL is None: raise HTTPException(503,detail='verified CatBoost model is unavailable')
     history=[{'review_timestamp':e.review_timestamp,'items_correct':e.items_correct,'items_attempted':e.items_attempted,'hints_used':e.hints_used} for e in request.review_history]
     lookup=METADATA.get('difficulty_lookup',{}).get(request.topic_id,{})
@@ -132,7 +131,7 @@ def recommend_route(request:ReviewRequest,http_request:Request):
     actual_probability=result.get('completed_review_probability'); feature_values=None
     if difficulty is not None and 0<=float(difficulty)<=1:
         if normal: feature_values=feature_state(request.learning_date,request.review_timestamp,normal[:-1],float(difficulty))
-    http_request.state.prediction_payload={'student_hash':_hash_id(request.student_id),'topic_hash':_hash_id(request.topic_id),'course_hash':_hash_id(request.course_id),'realised_recall':outcome,'actual_review_probability':actual_probability,'features':feature_values,'recommendation':result}
+    _save_prediction({'generated_at_utc':datetime.now(tz=request.review_timestamp.tzinfo).astimezone().isoformat(),'student_hash':_hash_id(request.student_id),'topic_hash':_hash_id(request.topic_id),'course_hash':_hash_id(request.course_id),'realised_recall':outcome,'actual_review_probability':actual_probability,'features':feature_values,'prediction':result})
     return result
 
 if __name__=='__main__':

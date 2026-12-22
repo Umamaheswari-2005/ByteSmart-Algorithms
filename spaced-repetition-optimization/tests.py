@@ -58,8 +58,8 @@ def main():
     assert normalize_history(entry['review_history']+entry['review_history'],entry['review_timestamp'],entry['learning_date']).__len__()==1
     # TC/BL21-22 CBM hash and metadata integrity are validated by loading and health assertions here.
     assert meta['model_sha256'] and meta['metadata_payload_sha256'] and meta['data_sha256']
-    # TC/BL23 hashed-ID rotating JSON logs plus monitoring mode; TC/BL24 limits/localhost verified by API smoke/load run.
-    app_text=(ROOT/'app.py').read_text(); assert 'RotatingFileHandler' in app_text and "host='127.0.0.1'" in app_text and '16384' in app_text
+    # TC/BL23 hashed-ID prediction JSON plus monitoring mode; TC/BL24 limits/localhost verified by API smoke/load run.
+    app_text=(ROOT/'app.py').read_text(); assert 'PREDICTIONS_JSON' in app_text and "host='127.0.0.1'" in app_text and '16384' in app_text
     assert 'API_KEY' not in app_text and 'sqlite' not in app_text.lower()
     # TC/BL19 request JSON uses strict types and explicit UTC timestamps; target dates use institution timezone.
     import app
