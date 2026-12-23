@@ -207,6 +207,8 @@ A successful response has this shape:
 
 `source` is `model` for a fresh inference and `cache` when Redis returns a prior result. The current cache key is based on `student_aid_index`; applicants sharing that value can therefore map to the same cache entry. For real use, replace this key strategy with a collision-safe identifier or a hash of the full input. Redis and RabbitMQ failures are handled as best-effort dependencies for prediction requests; `/health` reports Redis connectivity, and `/events` is an in-memory view of events consumed by this running API process.
 
+When prediction persistence is enabled, each successful `POST /predict` writes a UI-pipeline envelope JSON file under `predictions/` (or `OUTPUT_DIR`). The record contains the submitted model input, yield probability, enrollment classification, and completeness fields. Add optional `student_id` or `student_name` (or `name`) properties to the request to use that identifier as the filename; `student_id` takes precedence. If neither is supplied, the generated request ID is used. Filenames are sanitized, and a later prediction for the same identifier replaces that identifier's previous file. These optional identity properties are for output organization and are not model features. Incomplete requests are rejected and are not saved.
+
 Validation errors return HTTP 400 with an `error` field. Predictions and event payloads may include sensitive applicant information; use appropriately secured infrastructure and access controls before connecting real data.
 
 ## Generate data and train

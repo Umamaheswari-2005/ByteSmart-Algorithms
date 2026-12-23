@@ -58,11 +58,22 @@ def main():
     assert normalize_history(entry['review_history']+entry['review_history'],entry['review_timestamp'],entry['learning_date']).__len__()==1
     # TC/BL21-22 CBM hash and metadata integrity are validated by loading and health assertions here.
     assert meta['model_sha256'] and meta['metadata_payload_sha256'] and meta['data_sha256']
-    # TC/BL23 hashed-ID prediction JSON plus monitoring mode; TC/BL24 limits/localhost verified by API smoke/load run.
-    app_text=(ROOT/'app.py').read_text(); assert 'PREDICTIONS_JSON' in app_text and "host='127.0.0.1'" in app_text and '16384' in app_text
+    # TC/BL23 hashed-ID individual prediction JSON plus monitoring; TC/BL24 limits/localhost verified by API smoke/load run.
+    app_text=(ROOT/'app.py').read_text(); assert 'PREDICTIONS_DIR' in app_text and "host='127.0.0.1'" in app_text and '16384' in app_text
     assert 'API_KEY' not in app_text and 'sqlite' not in app_text.lower()
     # TC/BL19 request JSON uses strict types and explicit UTC timestamps; target dates use institution timezone.
     import app
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as output_dir:
+        old_prediction_dir=app.PREDICTIONS_DIR
+        app.PREDICTIONS_DIR=Path(output_dir)
+        saved=app._save_prediction({'_timestamp':datetime.now(timezone.utc),'student_id':app._hash_id('student'),'realised_recall':1,'features':{'bad':float('nan')}})
+        stored=json.loads(saved.read_text(encoding='utf-8'))
+        assert saved.parent==Path(output_dir) and stored['algorithm']['name']=='Spaced Repetition'
+        assert stored['generated_at'].endswith('Z') and len(stored['records'])==1
+        assert stored['records'][0]['features']['bad'] is None
+        assert not list(Path(output_dir).glob('*.pkl'))
+        app.PREDICTIONS_DIR=old_prediction_dir
     payload={'student_id':'s','topic_id':'t','course_id':'c','learning_date':'2026-01-01','review_timestamp':'2026-01-02T10:00:00+00:00','previous_interval_days':3,'review_history':[{'review_timestamp':'2026-01-02T10:00:00+00:00','items_correct':8,'items_attempted':10,'hints_used':0}]}
     parsed=app.ReviewRequest.model_validate_json(json.dumps(payload))
     assert parsed.review_timestamp.utcoffset()==timedelta(0)

@@ -31,6 +31,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import uuid
 
 import numpy as np
@@ -266,7 +267,6 @@ OUTPUT_DIR = os.environ.get("OUTPUT_DIR", os.path.join(APP_DIR, "..", "predictio
 PORT = int(os.environ.get("PORT", 9101))
 
 PERSIST_PREDICTIONS = os.environ.get("PERSIST_PREDICTIONS", "1").strip().lower() in {"1", "true", "yes", "on"}
-LATEST_OUTPUT_PATH = os.path.join(OUTPUT_DIR, "latest_prediction.json")
 
 # ---------------------------------------------------------------------------
 # Load the trained model once, at process start-up. load_model refuses any
@@ -430,22 +430,78 @@ def model_input_from_payload(payload):
 
 
 def save_prediction_output(payload, response_body):
-    """Persist the prediction output only. The applicant's input (personal and
-    financial data) is deliberately not written (remediation A-02.1); the
-    payload argument is kept for interface compatibility."""
+    """Save one successful prediction in the ML UI pipeline envelope format."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    record = {
-        "timestamp": datetime.datetime.now().isoformat(),
-        "model_version": response_body.get("model_version"),
-        "output": response_body,
-    }
-    filename = f"prediction_{datetime.datetime.now().strftime('%Y%m%dT%H%M%S%f')}.json"
-    filepath = os.path.join(OUTPUT_DIR, filename)
+    request_id = f"YO-{uuid.uuid4().hex[:12].upper()}"
+    student_id = payload.get("student_id")
+    student_name = payload.get("student_name") or payload.get("name")
 
-    with open(filepath, "w") as f:
-        json.dump(record, f, indent=2)
-    with open(LATEST_OUTPUT_PATH, "w") as f:
-        json.dump(record, f, indent=2)
+    def filename_part(value):
+        if value is None or not str(value).strip():
+            return None
+        safe = re.sub(r"[^\w-]+", "_", str(value).strip()).strip("_-")
+        return safe[:100] or None
+
+    filename_stem = filename_part(student_id) or filename_part(student_name) or request_id
+    record = {
+        "request_id": request_id,
+        "input": {field: payload[field] for field in REQUIRED_FIELDS},
+        "input_complete": True,
+        "fields_not_recovered": [],
+        "yield_probability": response_body["yield_probability"],
+        "predicted_enrolled": response_body["predicted_enrolled"],
+    }
+    if student_id is not None and str(student_id).strip():
+        record["student_id"] = str(student_id).strip()
+    if student_name is not None and str(student_name).strip():
+        record["student_name"] = str(student_name).strip()
+
+    artifact = {
+        "algorithm": {
+            "name": "Strategic Financial Aid Yield Optimizer",
+            "version": response_body.get("model_version", MODEL_VERSION),
+            "entity_type": "admitted_student",
+            "description": "Predicts the probability that an admitted student enrolls under a given financial aid offer",
+            "data_origin": response_body.get("data_origin", DATA_ORIGIN),
+        },
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "fields": {
+            "request_id": {"label": "Request ID", "description": "Unique identifier for this prediction request.", "type": "text"},
+            "student_id": {"label": "Student ID", "description": "Student identifier supplied with the request, when available.", "type": "text"},
+            "student_name": {"label": "Student Name", "description": "Student name supplied with the request, when available.", "type": "text"},
+            "input_complete": {"label": "Input Complete", "description": "False when part of the request was not recovered from the source material.", "type": "text"},
+            "fields_not_recovered": {"label": "Fields Not Recovered", "description": "Required request fields missing from this record's input.", "type": "string_list"},
+            "yield_probability": {"label": "Yield Probability", "description": "Model probability (0-1) that the admitted student enrolls under this aid offer.", "type": "number"},
+            "predicted_enrolled": {"label": "Predicted Enrolled", "description": "True when yield probability is 0.5 or above (fixed decision threshold).", "type": "text"},
+            "input.urban_centric_locale": {"label": "Applicant Locale", "description": "Applicant home locale category supplied to the model.", "type": "text"},
+            "input.institutional_tier": {"label": "Institutional Tier", "description": "Institution category supplied to the model.", "type": "text"},
+            "input.is_in_state": {"label": "In State", "description": "Whether the applicant is a resident of the institution's state.", "type": "number"},
+            "input.student_aid_index": {"label": "Student Aid Index", "description": "FAFSA-derived indicator of expected ability to pay, in USD.", "type": "number"},
+            "input.adjusted_gross_income": {"label": "Adjusted Gross Income", "description": "Applicant household adjusted gross income, in USD.", "type": "number"},
+            "input.first_gen": {"label": "First Generation", "description": "Whether the applicant is a first-generation college student (0 or 1).", "type": "number"},
+            "input.pell_eligible": {"label": "Pell Eligible", "description": "Whether the applicant is Pell Grant eligible (0 or 1).", "type": "number"},
+            "input.hs_gpa": {"label": "High School GPA", "description": "Applicant high-school grade point average.", "type": "number"},
+            "input.sat_act_percentile": {"label": "SAT/ACT Percentile", "description": "SAT/ACT percentile; null represents a test-optional applicant.", "type": "number"},
+            "input.cost_of_attendance": {"label": "Cost of Attendance", "description": "Annual estimated total cost of attendance, in USD.", "type": "number"},
+            "input.miles_from_campus": {"label": "Miles from Campus", "description": "Distance between the applicant's home and campus, in miles.", "type": "number"},
+            "input.fafsa_month_sin": {"label": "FAFSA Month Sine", "description": "Sine component of the cyclical FAFSA submission month encoding.", "type": "number"},
+            "input.fafsa_month_cos": {"label": "FAFSA Month Cosine", "description": "Cosine component of the cyclical FAFSA submission month encoding.", "type": "number"},
+            "input.demonstrated_interest": {"label": "Demonstrated Interest", "description": "Synthetic applicant interest measure, from 0 to 100.", "type": "number"},
+            "input.merit_scholarship_amt": {"label": "Merit Scholarship Amount", "description": "Merit scholarship amount supplied to the model, in USD.", "type": "number"},
+            "input.need_grant_amt": {"label": "Need Grant Amount", "description": "Need-based grant amount supplied to the model, in USD.", "type": "number"},
+            "input.net_price": {"label": "Net Price", "description": "Cost of attendance remaining after aid, as supplied in the request.", "type": "number"},
+            "input.net_price_to_income_ratio": {"label": "Net Price to Income Ratio", "description": "Net price divided by adjusted gross income; model preprocessing applies log1p.", "type": "number"},
+            "input.financial_aid_discount_rate": {"label": "Financial Aid Discount Rate", "description": "Share of cost of attendance covered by aid, represented from 0 to 1.", "type": "number"},
+            "input.unmet_financial_need_gap": {"label": "Unmet Financial Need Gap", "description": "Estimated financial need remaining after aid, in USD.", "type": "number"},
+            "input.engagement_velocity": {"label": "Engagement Velocity", "description": "Synthetic measure of engagement frequency over the application period.", "type": "number"},
+        },
+        "records": [record],
+    }
+    filepath = os.path.join(OUTPUT_DIR, f"{filename_stem}.json")
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(artifact, f, indent=2, ensure_ascii=False, allow_nan=False)
+        f.write("\n")
 
     return filepath
 
@@ -454,6 +510,14 @@ def save_prediction_output(payload, response_body):
 # Home page content
 # ---------------------------------------------------------------------------
 PREDICT_FIELDS = {
+    "student_id": {
+        "required": False,
+        "meaning": "Optional student identifier used only for the saved prediction filename and record metadata.",
+    },
+    "student_name": {
+        "required": False,
+        "meaning": "Optional student name used only for the saved prediction filename and record metadata; name is accepted as an alias.",
+    },
     "urban_centric_locale": {
         "required": True,
         "meaning": "Applicant's home locale category: City, Suburb, Town or Rural "

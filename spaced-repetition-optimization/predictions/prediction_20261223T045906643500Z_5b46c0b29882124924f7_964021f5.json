@@ -1,0 +1,71 @@
+{
+  "algorithm": {
+    "name": "Spaced Repetition",
+    "version": "2.1.0",
+    "entity_type": "learner",
+    "description": "Recommends a review interval from a learner’s completed topic-review history."
+  },
+  "generated_at": "2026-12-23T04:59:06.643494Z",
+  "fields": {
+    "recommended_interval_days": {
+      "label": "Recommended Interval (days)",
+      "description": "CatBoost-selected next review interval, capped by the configured maximum."
+    },
+    "review_on": {
+      "label": "Due Date",
+      "description": "Suggested due date in the institution timezone."
+    },
+    "expected_chance_of_recall": {
+      "label": "Expected Recall",
+      "description": "Classifier probability at the selected interval."
+    },
+    "target_recall": {
+      "label": "Target Recall",
+      "description": "Requested minimum recall probability."
+    },
+    "target_met": {
+      "label": "Target Met",
+      "description": "Whether predicted recall at the selected interval reaches the requested target."
+    },
+    "status": {
+      "label": "Prediction Status",
+      "description": "ok or needs_teacher_review."
+    },
+    "reason": {
+      "label": "Reason",
+      "description": "Explanation when teacher review is required."
+    }
+  },
+  "records": [
+    {
+      "student_id": "5b46c0b29882124924f7",
+      "topic_id": "74a23eee838ffed8129b",
+      "course_id": "9af9b987045a305a7aeb",
+      "learning_date": "2025-08-11",
+      "review_timestamp": "2025-10-01T18:00:00+00:00",
+      "previous_interval_days": 7.0,
+      "review_count": 3,
+      "items_attempted": 10,
+      "items_correct": 4,
+      "hints_used": 2,
+      "realised_recall": 0,
+      "actual_review_probability": 0.1313385209188829,
+      "features": {
+        "elapsed_days": 51.75,
+        "last_unassisted_score": 0.6,
+        "success_count": 0,
+        "failure_count": 2,
+        "hint_count": 3,
+        "difficulty": 0.314,
+        "previous_assessment_score_pct": null
+      },
+      "status": "needs_teacher_review",
+      "recommended_interval_days": null,
+      "review_on": null,
+      "expected_chance_of_recall": null,
+      "target_recall": 0.5,
+      "target_met": false,
+      "reason": "target_recall_unreachable_within_interval_limit"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "model_version": "1.0.0-synthetic-development",
+  "dataset_file": "Alumni-Donor-Propensity-Forecaster-synthetic-dataset.csv",
+  "dataset_source": "synthetic development data; not observed institutional outcomes",
+  "dataset_rows": 5000,
+  "dataset_generated_file_timestamp_utc": "2026-12-23T15:26:14.328321+00:00",
+  "target_positive_rate": 0.233,
+  "missing_value_rates": {
+    "alumni_id": 0.0,
+    "graduation_year": 0.0,
+    "age": 0.0,
+    "events_attended": 0.0,
+    "emails_received": 0.0,
+    "emails_opened": 0.0222,
+    "newsletter_clicks": 0.0,
+    "volunteer_events": 0.0138,
+    "previous_donations": 0.0234,
+    "total_donation_amount": 0.047,
+    "donation_frequency": 0.0234,
+    "days_since_last_donation": 0.047,
+    "career_level": 0.012,
+    "industry": 0.0092,
+    "days_since_last_interaction": 0.0,
+    "donation_history_status": 0.0,
+    "donated_next_12_months": 0.0
+  },
+  "dataset_sha256": "c3852a2b0f47a0c10abe342de346067f24ab123db832e955ea8755a22eddef52",
+  "model_sha256": "f299d8bca87f9fafa3b96c3c5d93d39fb19aab78d5843c341501bcc45a125821",
+  "python_version": "3.12.3",
+  "training_algorithm": "LogisticRegression",
+  "hyperparameters": {
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "candidate_hyperparameters": {
+    "LogisticRegression": {
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "RandomForest": {
+      "n_estimators": 200,
+      "random_state": 42,
+      "class_weight": "balanced"
+    },
+    "XGBoost": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "random_state": 42
+    },
+    "CatBoost": {
+      "iterations": 300,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "random_seed": 42
+    }
+  },
+  "random_seed": 42,
+  "decision_threshold": 0.5,
+  "score_category_thresholds": {
+    "medium": 50,
+    "high": 80
+  },
+  "training_timestamp_utc": "2026-12-23T15:26:19.686234+00:00",
+  "evaluation_timestamp_utc": "2026-12-23T15:26:19.686245+00:00",
+  "reference_date": "2026-12-31",
+  "split": "random stratified 80/20; synthetic development only; not prospective validation",
+  "split_seed": 42,
+  "calibration": "not fitted; independent outcomes unavailable",
+  "feature_configuration": {
+    "engagement_weights": {
+      "events": 0.3,
+      "email_open_rate": 0.3,
+      "newsletter": 0.15,
+      "volunteer": 0.15,
+      "interaction_recency": 0.1
+    },
+    "positive_label": 1
+  },
+  "evaluation_type": "measured_synthetic_development_only",
+  "evaluation_metrics": [
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.744,
+      "Balanced Accuracy": 0.570166357974607,
+      "Precision": 0.41605839416058393,
+      "Recall": 0.2446351931330472,
+      "F1 Score": 0.3081081081081081,
+      "ROC-AUC": 0.630294162082916,
+      "PR-AUC": 0.34529390562883727,
+      "Brier score (synthetic only)": 0.187124025,
+      "Log loss (synthetic only)": 0.5589469485429093,
+      "False Positive Rate": 0.10430247718383312,
+      "False Negative Rate": 0.7553648068669528,
+      "Predicted Positive Rate": 0.137
+    },
+    {
+      "Model": "Transparent prior-donation rule",
+      "Accuracy": 0.417,
+      "Balanced Accuracy": 0.5497283323354466,
+      "Precision": 0.25761772853185594,
+      "Recall": 0.7982832618025751,
+      "F1 Score": 0.38952879581151834,
+      "ROC-AUC": 0.5497283323354467,
+      "PR-AUC": 0.2526519206305803,
+      "Brier score (synthetic only)": 0.354,
+      "Log loss (synthetic only)": 0.928173036745289,
+      "False Positive Rate": 0.6988265971316818,
+      "False Negative Rate": 0.2017167381974249,
+      "Predicted Positive Rate": 0.722
+    },
+    {
+      "Model": "CatBoost",
+      "Accuracy": 0.766,
+      "Balanced Accuracy": 0.5217585934833334,
+      "Precision": 0.4838709677419355,
+      "Recall": 0.06437768240343347,
+      "F1 Score": 0.11363636363636363,
+      "ROC-AUC": 0.6411133058401552,
+      "PR-AUC": 0.3541033827708975,
+      "Brier score (synthetic only)": 0.17142088011842688,
+      "Log loss (synthetic only)": 0.5251997178348201,
+      "False Positive Rate": 0.020860495436766623,
+      "False Negative Rate": 0.9356223175965666,
+      "Predicted Positive Rate": 0.031
+    },
+    {
+      "Model": "XGBoost",
+      "Accuracy": 0.762,
+      "Balanced Accuracy": 0.5176569992893555,
+      "Precision": 0.42424242424242425,
+      "Recall": 0.060085836909871244,
+      "F1 Score": 0.10526315789473684,
+      "ROC-AUC": 0.6360156901365892,
+      "PR-AUC": 0.34562533112767935,
+      "Brier score (synthetic only)": 0.17324554920196533,
+      "Log loss (synthetic only)": 0.5308521389961243,
+      "False Positive Rate": 0.024771838331160364,
+      "False Negative Rate": 0.9399141630901288,
+      "Predicted Positive Rate": 0.033
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.768,
+      "Balanced Accuracy": 0.511110116333074,
+      "Precision": 0.5384615384615384,
+      "Recall": 0.030042918454935622,
+      "F1 Score": 0.056910569105691054,
+      "ROC-AUC": 0.6358366300899218,
+      "PR-AUC": 0.34257554704290777,
+      "Brier score (synthetic only)": 0.17161676351176708,
+      "Log loss (synthetic only)": 0.5227924545975584,
+      "False Positive Rate": 0.007822685788787484,
+      "False Negative Rate": 0.9699570815450643,
+      "Predicted Positive Rate": 0.013
+    },
+    {
+      "Model": "Prior-donation-only Logistic Regression",
+      "Accuracy": 0.767,
+      "Balanced Accuracy": 0.5,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1 Score": 0.0,
+      "ROC-AUC": 0.590503662337517,
+      "PR-AUC": 0.292010778930242,
+      "Brier score (synthetic only)": 0.17511024213109433,
+      "Log loss (synthetic only)": 0.533051756260175,
+      "False Positive Rate": 0.0,
+      "False Negative Rate": 1.0,
+      "Predicted Positive Rate": 0.0
+    },
+    {
+      "Model": "Prevalence-only baseline",
+      "Accuracy": 0.767,
+      "Balanced Accuracy": 0.5,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1 Score": 0.0,
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.233,
+      "Brier score (synthetic only)": 0.17871099999999998,
+      "Log loss (synthetic only)": 0.5428759426526434,
+      "False Positive Rate": 0.0,
+      "False Negative Rate": 1.0,
+      "Predicted Positive Rate": 0.0
+    }
+  ],
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "fastapi": "0.165.0"
+  },
+  "dependency_lock_sha256": "d5f54db6c4b756df131ab8788596ff485d3b8b18908f5e2b3d641eeb582239f4",
+  "source_commit": "3467a02f9f26380af6d51ef875d02584e09fd0b2",
+  "source_worktree_state": "modified; deployment must identify the reviewed source tree"
+}

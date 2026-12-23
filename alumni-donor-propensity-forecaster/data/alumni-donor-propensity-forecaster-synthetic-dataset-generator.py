@@ -22,6 +22,8 @@ DEFAULT_OUTPUT_PATH = ROOT / "data" / "Alumni-Donor-Propensity-Forecaster-synthe
 # Cell 2: Generate a consistent synthetic alumni dataset
 def generate_alumni_dataset(n=5000, random_state=42, reference_year=2026):
     rng = np.random.default_rng(random_state)
+    latent_affinity = rng.normal(0, 1, n)
+    latent_capacity = rng.normal(0, 1, n)
 
     graduation_year = rng.integers(1980, 2025, n)
     # Approximate age as years since graduation plus a plausible graduation age.
@@ -30,17 +32,20 @@ def generate_alumni_dataset(n=5000, random_state=42, reference_year=2026):
         22, 80
     )
 
-    events_attended = rng.integers(0, 11, n)
+    events_attended = rng.binomial(10, 1 / (1 + np.exp(-(-0.1 + 0.55 * latent_affinity))), n)
     emails_received = rng.integers(5, 51, n)
-    # An alumnus cannot open more emails than they received.
-    emails_opened = np.array([rng.integers(0, received + 1) for received in emails_received])
-    newsletter_clicks = rng.integers(0, 16, n)
-    volunteer_events = rng.integers(0, 6, n)
-    previous_donations = rng.integers(0, 6, n)
+    email_open_probability = 1 / (1 + np.exp(-(-0.25 + 0.65 * latent_affinity)))
+    emails_opened = rng.binomial(emails_received, email_open_probability)
+    newsletter_click_probability = 1 / (1 + np.exp(-(-1.0 + 0.45 * latent_affinity)))
+    newsletter_clicks = rng.binomial(15, newsletter_click_probability)
+    volunteer_probability = 1 / (1 + np.exp(-(-0.75 + 0.5 * latent_affinity)))
+    volunteer_events = rng.binomial(5, volunteer_probability)
+    historical_gift_probability = 1 / (1 + np.exp(-(-1.1 + 0.45 * latent_affinity + 0.35 * latent_capacity)))
+    previous_donations = rng.binomial(5, historical_gift_probability)
     # Keep donation amount consistent with donation history.
     total_donation_amount = np.where(
         previous_donations > 0,
-        rng.integers(100, 10001, n),
+        np.maximum(100, rng.lognormal(mean=7.2 + 0.25 * latent_capacity, sigma=0.65, size=n).astype(int)),
         0
     )
     # Here donation_frequency is treated as a count and cannot exceed prior donations.
@@ -70,25 +75,39 @@ def generate_alumni_dataset(n=5000, random_state=42, reference_year=2026):
         "days_since_last_interaction": days_since_last_interaction,
     })
 
-    # Synthetic target: higher engagement and previous giving increase propensity;
-    # the offset/scale avoid making almost every record a positive class.
-    score = (
-        0.35 * data["events_attended"]
-        + 0.04 * data["emails_opened"]
-        + 0.08 * data["newsletter_clicks"]
-        + 0.40 * data["volunteer_events"]
-        + 0.80 * data["previous_donations"]
-        + 0.00001 * data["total_donation_amount"]
-        + 0.20 * data["donation_frequency"]
-        - 0.002 * data["days_since_last_interaction"]
-    )
-    probability = 1 / (1 + np.exp(-((score - 6.0) / 2.5)))
+    # Development-only missingness: records with unavailable/incomplete source
+    # coverage remain distinguishable from verified zero-gift histories.
+    data["donation_history_status"] = np.where(previous_donations == 0, "verified_zero", "complete")
+    unavailable = rng.random(n) < 0.02
+    newly_onboarded = (~unavailable) & (rng.random(n) < 0.005)
+    incomplete = (~unavailable) & (~newly_onboarded) & (rng.random(n) < 0.025)
+    data.loc[unavailable, "donation_history_status"] = "unavailable"
+    data.loc[newly_onboarded, "donation_history_status"] = "new_alumnus"
+    data.loc[incomplete, "donation_history_status"] = "incomplete"
+    missing_history = unavailable | newly_onboarded
+    data.loc[missing_history, ["previous_donations", "total_donation_amount", "donation_frequency", "days_since_last_donation"]] = np.nan
+    data.loc[incomplete, ["total_donation_amount", "days_since_last_donation"]] = np.nan
+    data.loc[rng.random(n) < 0.02, "emails_opened"] = np.nan
+    data.loc[rng.random(n) < 0.015, "volunteer_events"] = np.nan
+    data.loc[rng.random(n) < 0.01, "career_level"] = None
+    data.loc[rng.random(n) < 0.01, "industry"] = None
+
+    # Simulated future outcome. A latent giving-capacity/affinity variable and
+    # independent random shocks generate the outcome; current predictors are
+    # correlated only indirectly through broad cohort variation and noise.
+    # This is synthetic engineering data, never an institutional ground truth.
+    cohort_effect = (graduation_year - 2002) / 22
+    future_shock = rng.logistic(0, 1, n)
+    eta = -1.35 + 0.65 * latent_affinity + 0.38 * latent_capacity + 0.12 * cohort_effect + future_shock * 0.35
+    probability = 1 / (1 + np.exp(-eta))
     data["donated_next_12_months"] = (rng.random(n) < probability).astype(int)
 
     # Fail fast if a synthetic-data rule is accidentally broken later.
-    assert (data["emails_opened"] <= data["emails_received"]).all()
-    assert (data["donation_frequency"] <= data["previous_donations"]).all()
-    assert (data.loc[data["previous_donations"] == 0, "total_donation_amount"] == 0).all()
+    assert (data.loc[data["emails_opened"].notna(), "emails_opened"] <= data.loc[data["emails_opened"].notna(), "emails_received"]).all()
+    known_donations = data["previous_donations"].notna() & data["donation_frequency"].notna()
+    assert (data.loc[known_donations, "donation_frequency"] <= data.loc[known_donations, "previous_donations"]).all()
+    verified_zero = data["donation_history_status"] == "verified_zero"
+    assert (data.loc[verified_zero, "total_donation_amount"] == 0).all()
     return data
 
 # ----------------------------------------------------------------------
@@ -122,7 +141,7 @@ def load_data(config):
     print("\nDuplicate Rows:", data.duplicated().sum())
     print("Emails opened greater than received:", (data["emails_opened"] > data["emails_received"]).sum())
     print("Donation frequency greater than previous donations:", (data["donation_frequency"] > data["previous_donations"]).sum())
-    print("Donation amount present when previous donations are zero:", ((data["previous_donations"] == 0) & (data["total_donation_amount"] != 0)).sum())
+    print("Donation amount present when verified-zero history has a nonzero amount:", (data.loc[data["donation_history_status"] == "verified_zero", "total_donation_amount"].notna() & (data.loc[data["donation_history_status"] == "verified_zero", "total_donation_amount"] != 0)).sum())
 
     print("\nTarget Class Distribution:")
     print(data["donated_next_12_months"].value_counts().sort_index())

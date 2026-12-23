@@ -1,8 +1,8 @@
 """Stateless CatBoost spaced-repetition API; binds to localhost only."""
 from __future__ import annotations
-import hashlib, json, os, tempfile, threading
+import hashlib, json, math, os, tempfile, threading, uuid
 from contextlib import asynccontextmanager
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from fastapi import FastAPI, HTTPException, Request
@@ -16,7 +16,7 @@ MODEL_PATH=ROOT/'model'/'recall_classifier.cbm'; META_PATH=ROOT/'model'/'model_m
 MODEL=None; METADATA={}; LOAD_ERROR=None
 try: MODEL,METADATA=load_verified_model(MODEL_PATH,META_PATH)
 except Exception as exc: LOAD_ERROR=f'{type(exc).__name__}: {exc}'
-PREDICTIONS_PATH=Path(os.getenv('PREDICTIONS_JSON',str(ROOT/'predictions'/'predicted_outputs.json')))
+PREDICTIONS_DIR=Path(os.getenv('PREDICTIONS_DIR',str(ROOT/'predictions')))
 _PREDICTIONS_LOCK=threading.Lock()
 @asynccontextmanager
 async def lifespan(_app):
@@ -89,18 +89,44 @@ async def size_and_timing(request:Request,call_next):
 
 def _hash_id(value:str)->str: return hashlib.sha256(value.encode()).hexdigest()[:20]
 
-def _save_prediction(record:dict)->None:
-    PREDICTIONS_PATH.parent.mkdir(parents=True,exist_ok=True)
+def _json_safe(value):
+    if isinstance(value,dict): return {str(k):_json_safe(v) for k,v in value.items()}
+    if isinstance(value,(list,tuple)): return [_json_safe(v) for v in value]
+    if isinstance(value,float) and not math.isfinite(value): return None
+    if hasattr(value,'item'):
+        try: return _json_safe(value.item())
+        except (ValueError,TypeError): pass
+    return value
+
+def _save_prediction(record:dict)->Path:
+    PREDICTIONS_DIR.mkdir(parents=True,exist_ok=True)
+    generated=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    record={k:v for k,v in record.items() if k!='_timestamp'}
+    output={
+      'algorithm':{'name':'Spaced Repetition','version':app.version,'entity_type':'learner','description':'Recommends a review interval from a learner’s completed topic-review history.'},
+      'generated_at':generated,
+      'fields':{
+        'recommended_interval_days':{'label':'Recommended Interval (days)','description':'CatBoost-selected next review interval, capped by the configured maximum.'},
+        'review_on':{'label':'Due Date','description':'Suggested due date in the institution timezone.'},
+        'expected_chance_of_recall':{'label':'Expected Recall','description':'Classifier probability at the selected interval.'},
+        'target_recall':{'label':'Target Recall','description':'Requested minimum recall probability.'},
+        'target_met':{'label':'Target Met','description':'Whether predicted recall at the selected interval reaches the requested target.'},
+        'status':{'label':'Prediction Status','description':'ok or needs_teacher_review.'},
+        'reason':{'label':'Reason','description':'Explanation when teacher review is required.'}
+      },
+      'records':[_json_safe(record)]
+    }
+    filename=f"prediction_{stamp}_{record['student_id']}_{uuid.uuid4().hex[:8]}.json"
+    destination=PREDICTIONS_DIR/filename
     with _PREDICTIONS_LOCK:
-        records=json.loads(PREDICTIONS_PATH.read_text(encoding='utf-8')) if PREDICTIONS_PATH.exists() else []
-        if not isinstance(records,list): raise ValueError('prediction output JSON must contain an array')
-        records.append(record)
-        with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=PREDICTIONS_PATH.parent,delete=False) as out:
-            temp=Path(out.name); json.dump(records,out,indent=2,ensure_ascii=False); out.write('\n')
-        temp.replace(PREDICTIONS_PATH)
+        with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=PREDICTIONS_DIR,delete=False) as out:
+            temp=Path(out.name); json.dump(output,out,indent=2,ensure_ascii=False,allow_nan=False); out.write('\n')
+        temp.replace(destination)
+    return destination
 
 @app.get('/')
-def home(): return {'service':app.title,'version':app.version,'purpose':'recommend a review interval from the completed review history supplied on each request','users':'teachers and authorized learning teams','data_handling':'stateless review history; predictions are appended to predictions/predicted_outputs.json with hashed IDs'}
+def home(): return {'service':app.title,'version':app.version,'purpose':'recommend a review interval from the completed review history supplied on each request','users':'teachers and authorized learning teams','data_handling':'stateless review history; each prediction is saved as an individual JSON file in predictions/ with hashed IDs'}
 
 @app.get('/health')
 def health():
@@ -131,7 +157,17 @@ def recommend_route(request:ReviewRequest):
     actual_probability=result.get('completed_review_probability'); feature_values=None
     if difficulty is not None and 0<=float(difficulty)<=1:
         if normal: feature_values=feature_state(request.learning_date,request.review_timestamp,normal[:-1],float(difficulty))
-    _save_prediction({'generated_at_utc':datetime.now(tz=request.review_timestamp.tzinfo).astimezone().isoformat(),'student_hash':_hash_id(request.student_id),'topic_hash':_hash_id(request.topic_id),'course_hash':_hash_id(request.course_id),'realised_recall':outcome,'actual_review_probability':actual_probability,'features':feature_values,'prediction':result})
+    recommended=result.get('recommended_interval_days')
+    record={'_timestamp':datetime.now(timezone.utc),
+      'student_id':_hash_id(request.student_id),'topic_id':_hash_id(request.topic_id),'course_id':_hash_id(request.course_id),
+      'learning_date':request.learning_date.isoformat(),'review_timestamp':request.review_timestamp.isoformat(),
+      'previous_interval_days':request.previous_interval_days,'review_count':len(normal),
+      'items_attempted':latest['items_attempted'],'items_correct':latest['items_correct'],'hints_used':latest['hints_used'],
+      'realised_recall':outcome,'actual_review_probability':actual_probability,'features':feature_values,
+      'status':result.get('status'),'recommended_interval_days':recommended,'review_on':result.get('review_on'),
+      'expected_chance_of_recall':result.get('expected_chance_of_recall'),'target_recall':result.get('target_recall',request.target_recall),
+      'target_met':result.get('target_met',False),'reason':result.get('reason')}
+    _save_prediction(record)
     return result
 
 if __name__=='__main__':

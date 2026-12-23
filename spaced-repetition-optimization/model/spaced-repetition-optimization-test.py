@@ -17,11 +17,16 @@ def make_case(name,success,difficulty=.4):
     state={'student_id':'example-'+name,'topic_id':topic,'course_id':course,'learning_date':date(2026,11,1),'review_timestamp':now,'previous_interval_days':7.,'review_history':history,'topic_response_count':topics[topic]['response_count'],'empirical_difficulty':difficulty,'course_difficulty_prior':META['course_priors'][course],'institution_timezone':'America/Chicago'}
     return recommend(state,MODEL,.5)
 
-def monitor(path):
-    rows=json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
-    if not isinstance(rows,list): raise ValueError('prediction output file must contain a JSON array')
+def monitor(directory):
+    files=sorted(directory.glob('prediction_*.json')) if directory.exists() else []
+    rows=[]
+    for path in files:
+        payload=json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(payload,dict) or not isinstance(payload.get('records'),list):
+            raise ValueError(f'{path} must use the individual prediction JSON schema')
+        rows.extend(payload['records'])
     predictions=[r for r in rows if r.get('realised_recall') is not None and r.get('actual_review_probability') is not None]
-    output={'prediction_file':str(path),'prediction_records':len(rows),'recommendation_events':len(predictions)}
+    output={'prediction_directory':str(directory),'prediction_files':len(files),'prediction_records':len(rows),'recommendation_events':len(predictions)}
     if predictions:
         y=np.array([r['realised_recall'] for r in predictions],float); p=np.array([r['actual_review_probability'] for r in predictions],float)
         output['realised_recall']={'rate':float(y.mean()),'mean_predicted_probability':float(p.mean()),'brier':float(np.mean((y-p)**2)),'calibration_gap':float(abs(y.mean()-p.mean()))}
@@ -45,9 +50,9 @@ def load_test(base_url):
     p95=float(ms[47]); print(json.dumps({'concurrent_requests':50,'p95_ms':p95,'max_ms':float(ms[-1]),'threshold_ms':200,'threshold_met':p95<200},indent=2))
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--monitor',action='store_true'); parser.add_argument('--load-test',action='store_true'); parser.add_argument('--base-url',default='http://127.0.0.1:9105'); parser.add_argument('--output-path',default=str(ROOT/'predictions'/'predicted_outputs.json')); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--monitor',action='store_true'); parser.add_argument('--load-test',action='store_true'); parser.add_argument('--base-url',default='http://127.0.0.1:9105'); parser.add_argument('--prediction-dir',default=str(ROOT/'predictions')); args=parser.parse_args()
     if args.load_test: load_test(args.base_url); return
-    if args.monitor: monitor(Path(args.output_path)); return
+    if args.monitor: monitor(Path(args.prediction_dir)); return
     cases=[('successful history',True),('failed history',False)]
     results=[{'case':name,'result':make_case(name,success)} for name,success in cases]
     print(json.dumps({'model':'CatBoostClassifier','results':results},indent=2))
