@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from collections.abc import Mapping
 from typing import Protocol, Sequence
 
 
@@ -27,7 +28,10 @@ class SessionEvent:
     learner_id: str
     event_id: str
     occurred_at: datetime
-    values: dict
+    values: Mapping[str, object]
+    # Required by the production event contract. The default keeps construction
+    # source-compatible for old adapters while validation fails closed.
+    session_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -59,18 +63,39 @@ class ContentProvider(Protocol):
 def validate_history(
     events: Sequence[SessionEvent], principal: Principal, prediction_time: datetime, max_age_seconds: int
 ) -> list[SessionEvent]:
-    """Reject cross-tenant, future, duplicate, stale, or unordered history."""
+    """Validate authoritative event identity and the prediction-time boundary.
+
+    Provider order is preserved and must be nondecreasing by UTC event time.
+    Equal timestamps are allowed because event IDs provide deterministic identity;
+    callers that aggregate events must apply an additional stable event-ID ordering.
+    """
     if prediction_time.tzinfo is None or prediction_time.utcoffset() is None:
         raise ValueError("prediction_time must be timezone-aware")
+    if isinstance(max_age_seconds, bool) or not isinstance(max_age_seconds, int) or max_age_seconds <= 0:
+        raise ValueError("max_age_seconds must be a positive integer")
+    if not isinstance(principal.tenant_id, str) or not principal.tenant_id.strip():
+        raise ValueError("authenticated principal is missing tenant identity")
+    if not isinstance(principal.learner_id, str) or not principal.learner_id.strip():
+        raise ValueError("authenticated principal is missing learner identity")
+    if isinstance(events, (str, bytes)) or not isinstance(events, Sequence):
+        raise ValueError("history provider response must be a sequence of events")
     cutoff = prediction_time.astimezone(timezone.utc)
     seen: set[str] = set()
     validated: list[SessionEvent] = []
     previous_time: datetime | None = None
     for event in events:
+        if not isinstance(event, SessionEvent):
+            raise ValueError("history provider returned a malformed event")
         if event.tenant_id != principal.tenant_id or event.learner_id != principal.learner_id:
             raise ValueError("history event identity does not match authenticated principal")
-        if not event.event_id or event.event_id in seen:
+        if not isinstance(event.session_id, str) or not event.session_id.strip():
+            raise ValueError("history event is missing session identity")
+        if not isinstance(event.event_id, str) or not event.event_id.strip() or event.event_id in seen:
             raise ValueError("history contains missing or duplicate event IDs")
+        if not isinstance(event.values, Mapping):
+            raise ValueError("history event values must be a mapping")
+        if not isinstance(event.occurred_at, datetime):
+            raise ValueError("history event timestamp must be a datetime")
         if event.occurred_at.tzinfo is None or event.occurred_at.utcoffset() is None:
             raise ValueError("history event timestamps must be timezone-aware")
         occurred = event.occurred_at.astimezone(timezone.utc)

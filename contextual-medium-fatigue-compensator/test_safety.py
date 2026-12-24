@@ -161,12 +161,31 @@ class SafetyTests(unittest.TestCase):
     def test_history_provider_boundary_rejects_future_and_cross_tenant_events(self):
         principal = Principal("tenant-a", "learner-a", frozenset({"predict"}))
         now = datetime.now(timezone.utc)
-        future = SessionEvent("tenant-a", "learner-a", "e1", now + timedelta(seconds=1), {})
+        future = SessionEvent("tenant-a", "learner-a", "e1", now + timedelta(seconds=1), {}, "s1")
         with self.assertRaisesRegex(ValueError, "after prediction cutoff"):
             validate_history([future], principal, now, 3600)
-        foreign = SessionEvent("tenant-b", "learner-a", "e2", now, {})
+        foreign = SessionEvent("tenant-b", "learner-a", "e2", now, {}, "s1")
         with self.assertRaisesRegex(ValueError, "identity"):
             validate_history([foreign], principal, now, 3600)
+
+    def test_history_contract_requires_session_identity_and_rejects_duplicate_stale_or_unordered_events(self):
+        principal = Principal("tenant-a", "learner-a", frozenset({"predict"}))
+        now = datetime.now(timezone.utc)
+        valid = SessionEvent("tenant-a", "learner-a", "e1", now - timedelta(seconds=2), {}, "s1")
+        latest = SessionEvent("tenant-a", "learner-a", "e2", now - timedelta(seconds=1), {}, "s1")
+        self.assertEqual(validate_history([valid, latest], principal, now, 3600), [valid, latest])
+        with self.assertRaisesRegex(ValueError, "session identity"):
+            validate_history([SessionEvent("tenant-a", "learner-a", "e3", now, {}, "")], principal, now, 3600)
+        with self.assertRaisesRegex(ValueError, "duplicate event IDs"):
+            validate_history([valid, valid], principal, now, 3600)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            validate_history([valid], principal, now, 1)
+        with self.assertRaisesRegex(ValueError, "not deterministically ordered"):
+            validate_history([latest, valid], principal, now, 3600)
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            validate_history([], principal, now, 0)
+        with self.assertRaisesRegex(ValueError, "timestamp must be a datetime"):
+            validate_history([SessionEvent("tenant-a", "learner-a", "e4", None, {}, "s1")], principal, now, 3600)
 
     def test_content_contract_excludes_unavailable_or_non_equivalent_content(self):
         principal = Principal("tenant-a", "learner-a", frozenset({"predict"}))

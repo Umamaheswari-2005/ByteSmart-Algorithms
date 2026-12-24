@@ -19,7 +19,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -58,7 +58,7 @@ Region = Enum("Region", {r: r for r in SUPPORTED_REGIONS}, type=str)
 class RecommendRequest(BaseModel):
     """What the student tells us. Every field is optional, but at least one must be given."""
     # extra="forbid": unsupported fields are rejected, not silently ignored
-    needs: list[Need] = Field(default_factory=list, max_length=MAX_NEEDS,
+    needs: Optional[list[Need]] = Field(default_factory=list, max_length=MAX_NEEDS,
                               description="Topics the student wants help with.")
     free_text: Optional[str] = Field(None, max_length=MAX_FREE_TEXT_CHARS,
                                      description="Optional short description in the student's own words.")
@@ -68,6 +68,18 @@ class RecommendRequest(BaseModel):
     worry_control: Optional[Frequency] = Field(None, description="Not being able to control worrying: how often?")
     wants_professional_support: Optional[StrictBool] = Field(None, description="True if the student wants professional-support information.")
     region: Optional[Region] = Field(None, description="Where the student is, so region-limited services are only shown when available.")
+
+    @field_validator("needs", mode="before")
+    @classmethod
+    def normalize_needs(cls, value):
+        if isinstance(value, list):
+            return [item.strip().lower() if isinstance(item, str) else item for item in value]
+        return value
+
+    @field_validator("sleep_difficulty", "academic_overwhelm", "difficulty_relaxing", "worry_control", "region", mode="before")
+    @classmethod
+    def normalize_enum_fields(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value
 
     model_config = ConfigDict(extra="forbid", json_schema_extra={"example": {
         "needs": ["sleep_difficulties"], "sleep_difficulty": "more_than_half_the_days", "region": "in"}})
@@ -89,12 +101,26 @@ class RecommendationOut(BaseModel):
     url: str
     source_organisation: str
     availability_notes: str
+    verification_status: str
+    availability_status: str
+    regional_eligibility_status: str
+    content_verification_status: str
+    owner_verification_status: str
+    source_authority_status: str
+    url_reachability_status: str
+    institutional_availability: str
+    individual_eligibility: str
+    service_availability: str
+    resource_type: str
+    intended_audience: str
+    scoring_details: dict[str, float]
     relevance_score: Optional[float] = Field(None, description="Match quality, NOT a risk score or probability.")
     why_recommended: list[str]
 
 
 class RecommendResponse(BaseModel):
     status: str
+    resource_state: str
     message: str
     clarifying_question: Optional[str]
     matched_categories: list[CategoryOut]
@@ -122,49 +148,88 @@ def create_app(model_path: Path = MODEL_PATH, catalogue_path: Path = CATALOGUE_P
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request: Request, exc: RequestValidationError):
         # Build our own message so submitted values are never echoed back.
-        problems = [{"field": ".".join(str(p) for p in e["loc"][1:]) or "body", "message": e["msg"], "type": e["type"]}
-                    for e in exc.errors()]
+        allowed_fields = set(RecommendRequest.model_fields)
+        problems = []
+        for error in exc.errors():
+            path = [str(p) for p in error["loc"][1:]]
+            field = ".".join(path) if path and path[0] in allowed_fields else "body"
+            problems.append({"field": field, "message": error["msg"], "type": error["type"]})
         return JSONResponse(status_code=422, content={"detail": problems,
                             "note": "Submitted values are intentionally not echoed back."})
+
+    @app.exception_handler(Exception)
+    async def internal_error_handler(request: Request, exc: Exception):
+        log.error("Unexpected request-processing failure (%s)", type(exc).__name__)
+        return JSONResponse(status_code=500, content={"detail": "Internal processing error."})
+
+    @app.middleware("http")
+    async def privacy_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
 
     @app.get("/")
     def home(request: Request):
         """Home page: what this service is, plus whether the saved model and files loaded."""
         engine = request.app.state.engine
         model_p, cat_p, rules_p = request.app.state.paths
+        info = engine.info() if engine else {}
+        verified_ready = bool(info.get("verified_resource_ready"))
+        ready = bool(engine and info.get("ranking_ready") and verified_ready)
         body = {
             "service": "Proactive Mental Health Resource Router",
             "purpose": "Supportive resource navigation. Not a diagnosis, not a risk score, not a crisis service.",
-            "status": "ok" if engine else "degraded",
+            "status": "ok" if ready else "degraded",
+            "process_available": True,
+            "configuration_valid": engine is not None,
+            "catalogue_valid": engine is not None,
             "usage": "POST /recommend with a JSON body (see /docs for the fields).",
             "model_file_found": model_p.is_file(),
             "catalogue_file_found": cat_p.is_file(),
             "rules_file_found": rules_p.is_file(),
             "model_loaded": engine is not None,
-            "model_matches_catalogue": engine is not None,
-            "ranking_ready": engine is not None,
+            "model_matches_catalogue": bool(info.get("model_matches_catalogue")),
+            "ranking_ready": bool(info.get("ranking_ready")),
+            "verified_resource_ready": verified_ready,
+            "verified_resource_count": info.get("verified_resource_count", 0),
+            "verified_service_resource_count": info.get("verified_service_resource_count", 0),
+            "unverified_resource_count": info.get("unverified_resource_count", 0),
+            "catalogue_coverage": info.get("catalogue_coverage", {}),
             "ranking_source": "pickle" if engine else None,
             "resource_count": len(engine.resources) if engine else 0,
-            "model_built_at_utc": engine.info()["model_built_at_utc"] if engine else None,
+            "model_built_at_utc": info.get("model_built_at_utc"),
             "warnings": engine.load_warnings if engine else [],
-            "problem": request.app.state.load_error,
+            "problem": None if ready else "The model or verified resource set is not ready for service delivery.",
             "cleaned_dataset_present": CLEANED_DATASET_PATH.is_file(),
             "note": "The cleaned survey dataset is not needed at runtime.",
         }
-        return JSONResponse(status_code=200 if engine else 503, content=body)
+        return JSONResponse(status_code=200 if ready else 503, content=body)
 
     @app.get("/health")
     def health(request: Request):
         """Small health check: is the saved model loaded and usable?"""
         engine = request.app.state.engine
-        ok = engine is not None
+        info = engine.info() if engine else {}
+        ready = bool(engine and info.get("ranking_ready") and info.get("verified_resource_ready"))
         return JSONResponse(
-            status_code=200 if ok else 503,
+            status_code=200 if ready else 503,
             content={
-                "status": "ok" if ok else "degraded",
-                "model_loaded": ok,
-                "resource_count": len(engine.resources) if ok else 0,
-                "problem": request.app.state.load_error,
+                "status": "ok" if ready else "degraded",
+                "process_available": True,
+                "configuration_valid": engine is not None,
+                "catalogue_valid": engine is not None,
+                "model_loaded": engine is not None,
+                "model_matches_catalogue": bool(info.get("model_matches_catalogue")),
+                "ranking_ready": bool(info.get("ranking_ready")),
+                "verified_resource_ready": bool(info.get("verified_resource_ready")),
+                "resource_count": len(engine.resources) if engine else 0,
+                "verified_resource_count": info.get("verified_resource_count", 0),
+                "verified_service_resource_count": info.get("verified_service_resource_count", 0),
+                "unverified_resource_count": info.get("unverified_resource_count", 0),
+                "catalogue_coverage": info.get("catalogue_coverage", {}),
+                "problem": None if ready else "The model or verified resource set is not ready for service delivery.",
             },
         )	
 
@@ -172,7 +237,7 @@ def create_app(model_path: Path = MODEL_PATH, catalogue_path: Path = CATALOGUE_P
     def recommend(req: RecommendRequest, request: Request):
         engine = request.app.state.engine
         if engine is None:
-            raise HTTPException(status_code=503, detail=[{"message": "The saved model is not loaded. Open / to see the problem."}])
+            raise HTTPException(status_code=503, detail=[{"message": "The recommendation service is not configured."}])
         try:
             student = validate_input(req.model_dump(mode="json", exclude_none=True))
         except InputValidationError as exc:

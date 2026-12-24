@@ -31,6 +31,19 @@ The input timing is end of a completed learning segment. Current-segment telemet
 
 ## Model features
 
+Each model input is supplied by the request in development. Intended sources are
+course metadata, learner preferences, completed-segment events, quiz results, and
+authorized prior-session history. Session duration, activity, completion, and
+quiz values are only available after the relevant segment or quiz completes.
+`is_first_session` and `quiz_available` are derived by the API; other historical
+aggregates are caller supplied. Numeric fields use seconds, counts, percentages,
+or unit-interval scores as indicated below. The shared feature contract enforces
+column order, categories, numeric bounds, and finite values. It does not verify
+institutional source, collection timestamp, or caller provenance. No authoritative
+identity/history provider is connected, so these request values are not production
+evidence. Omitted quiz values use per-medium training medians; development history
+defaults are not verified neutral values.
+
 The trained models use **25 features**: seven categorical, 16 observed numeric values, and two derived flags. Identifier fields are kept for joining and student-level splits, but are not model predictors. The fatigue target, recommender target, and intermediate behavior proxy are also excluded from model inputs.
 
 ### Learner and course context
@@ -261,11 +274,15 @@ Rollback and recovery are not implemented or tested. A production release needs 
 Run deterministic software checks without loading the checked-in pickle:
 
 ```bash
-./contextual-medium-fatigue-compensator-venv/bin/python -m unittest discover -s . -p 'test_*.py' -v
+uv run python -m unittest discover -s . -p 'test_*.py' -v
 ```
 
 The model evaluation script loads the artifact only after checking its pinned hash. Its metrics remain `SYNTHETIC_SIMULATION_ONLY — NOT REAL-WORLD VALIDATION`, not evidence of real fatigue detection or educational benefit. Production deployment and rollback commands are not claimed as validated because identity, governance, tenant isolation, release signing, content integrations, monitoring, and independent validation remain unresolved. A local restart is not a production rollback procedure.
 - The design notes reference Caliper, xAPI, CAST UDL, and cognitive-load research as schema and conceptual context. The generated files are synthetic and are not sourced from those systems.
+
+The test command runs after `uv sync`; the repository's local virtual environment
+and generated Python bytecode caches are not checked in. No production deployment,
+rollback, or recovery run has been completed.
 
 ## License
 

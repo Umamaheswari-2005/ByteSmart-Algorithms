@@ -22,22 +22,23 @@ Legend: **[Verified]** = checked in this build; **[Assumption]** = a design choi
 
 ```
 Proactive-Mental-Health-Resource-Router/
-├── app.py                      FastAPI app: GET / and POST /recommend (port 9112)
+├── app.py                      FastAPI app: GET /, GET /health, POST /recommend (port 9112)
 ├── pyproject.toml              Dependencies (uv)
 ├── uv.lock                     Locked versions (created by uv)
 ├── README.md
 ├── data/
 │   ├── mental_health2425v8in.csv, Data_cleaned.csv, StressLevelDataset.csv     original datasets (unchanged)
 │   ├── codebook.docx, student-guidebook-for-mental-health-dataset.docx         documentation
-│   ├── Proactive-Mental-Health-Resource-Router-dataset-preprocessing.py   cleans the survey data AND creates the two JSON files if missing
-│   ├── Proactive-Mental-Health-Resource-Router-cleaned-dataset.csv             generated
-│   ├── Proactive-Mental-Health-Resource-Router-preprocessing-report.txt        generated
-│   ├── Proactive-Mental-Health-Resource-Router-resource-catalogue.json         verified resources (edit here)
-│   └── Proactive-Mental-Health-Resource-Router-matching-rules.json             rules, weights, limits (edit here)
+│   ├── proactive-mental-health-resource-router-dataset-preprocessing.py   preprocessing script
+│   ├── proactive-mental-health-resource-router-cleaned-dataset.csv        generated survey output
+│   ├── proactive-mental-health-resource-router-preprocessing-report.txt   generated report
+│   ├── proactive-mental-health-resource-router-resource-catalogue.json    resource catalogue (edit here)
+│   └── proactive-mental-health-resource-router-matching-rules.json        rules, weights, limits (edit here)
 └── model/
-    ├── Proactive-Mental-Health-Resource-Router-recommender.py   hybrid engine + build/check commands
-    ├── Proactive-Mental-Health-Resource-Router-test.py          model tests + performance (loads the .pkl only)
-    └── Proactive-Mental-Health-Resource-Router-model.pkl        saved TF-IDF index (generated)
+    ├── proactive-mental-health-resource-router-recommender.py   hybrid engine + build/check commands
+    ├── proactive-mental-health-resource-router-test.py          model, evaluation, and API tests
+    ├── evaluation.py                                            independent-label evaluation helpers
+    └── proactive-mental-health-resource-router-model.pkl        saved TF-IDF index (generated)
 ```
 
 Notes
@@ -48,32 +49,38 @@ Notes
 ## 3. Setup and run (uv)
 
 ```bash
-uv sync                                                                                # creates .venv (activate it, or prefix commands with `uv run`), installs from pyproject.toml / uv.lock
-python data/Proactive-Mental-Health-Resource-Router-dataset-preprocessing.py --resource-files-only      # FIRST RUN: creates the catalogue + rules JSON if missing
-python data/Proactive-Mental-Health-Resource-Router-dataset-preprocessing.py --profile-all               # optional: survey cleaning + report (also keeps existing JSON)
-python model/Proactive-Mental-Health-Resource-Router-recommender.py                    # builds the .pkl, verifies it, prints a sample result
-python model/Proactive-Mental-Health-Resource-Router-test.py                              # model tests + performance (no app.py needed)
-uv run python app.py                                                                   # serves http://127.0.0.1:9112
+uv sync
+uv run python data/proactive-mental-health-resource-router-dataset-preprocessing.py --resource-files-only
+uv run python data/proactive-mental-health-resource-router-dataset-preprocessing.py --profile-all
+uv run python model/proactive-mental-health-resource-router-recommender.py build
+uv run python model/proactive-mental-health-resource-router-recommender.py check
+uv run python model/proactive-mental-health-resource-router-test.py
+uv run python app.py
 ```
 
 - **Rebuild the model whenever you edit the catalogue or rules JSON.** The `.pkl` stores a SHA-256 of both files; if they changed, the app refuses to use it (see section 6).
 - `python app.py` checks port 9112 first and **exits with an error if it is occupied**; it never switches ports silently. The server binds to `127.0.0.1` only.
 - Interactive docs: http://127.0.0.1:9112/docs
-- Tested with: Python 3.12, fastapi 0.162.0, uvicorn 0.54.0, pydantic 2.14.1, scikit-learn 1.8.0, numpy 2.4.4, scipy 1.17.1, pandas 3.0.2, httpx 0.28.1 (dev only).
+- The locked dependencies were installed and tested under Python 3.12. The dev TestClient uses `httpx2` on Python 3.11+; Python 3.10 retains `httpx` for its older Starlette version.
 
 ## 4. API
 
 ### `GET /` (home and health)
-Returns 200 with service info and load status, or **503** with `"status": "degraded"` and a `problem` message if the saved model could not be loaded. Actual output:
+Returns diagnostic information. It returns **503** while no catalogue resource has both verified content and confirmed service availability, even if the model loaded. This separates process/model availability from service readiness. The current catalogue therefore reports degraded readiness:
 
 ```json
 {"service": "Proactive Mental Health Resource Router",
  "purpose": "Supportive resource navigation. Not a diagnosis, not a risk score, not a crisis service.",
- "status": "ok", "usage": "POST /recommend with a JSON body (see /docs for the fields).",
+ "status": "degraded", "process_available": true,
+ "configuration_valid": true, "catalogue_valid": true,
+ "usage": "POST /recommend with a JSON body (see /docs for the fields).",
  "model_file_found": true, "catalogue_file_found": true, "rules_file_found": true,
  "model_loaded": true, "model_matches_catalogue": true, "ranking_ready": true,
+ "verified_resource_ready": false, "verified_resource_count": 0,
+ "verified_service_resource_count": 0, "unverified_resource_count": 11,
  "ranking_source": "pickle", "resource_count": 11, "model_built_at_utc": "2026-10-29T08:52:21+00:00",
- "warnings": [], "problem": null, "cleaned_dataset_present": true,
+ "warnings": [], "problem": "The model or verified resource set is not ready for service delivery.",
+ "cleaned_dataset_present": true,
  "note": "The cleaned survey dataset is not needed at runtime."}
 ```
 
@@ -88,11 +95,12 @@ JSON body. Every field is optional, but **at least one is required**. Unknown fi
 | `wants_professional_support` | `true` / `false` (strict boolean) |
 | `region` | `in`, `uk`, `us`, `au`, `other` |
 
-Response fields: `status` (`matched`, `no_support_indicated`, `fallback_insufficient_input`, `fallback_no_strong_match`), `message`, `clarifying_question`, `matched_categories`, `recommendations` (name, description, URL, source, availability notes, `relevance_score`, `why_recommended`), `safety_notice`, `disclaimer`, `choice_note`, `score_note`.
-Example result for `{"needs":["sleep_difficulties"],"sleep_difficulty":"more_than_half_the_days","region":"in"}` (actual): `matched`, `RES-001` (score 0.857), `RES-002` (0.737).
+Response fields include `status`, `resource_state`, `message`, `clarifying_question`, `matched_categories`, `recommendations` (resource metadata, verification/eligibility/availability states, score breakdown, and explanation), `safety_notice`, `disclaimer`, `choice_note`, and `score_note`.
+Statuses distinguish `matched`, `matched_unverified`, `no_available_verified_resources`, `no_eligible_resources`, `no_support_indicated`, `fallback_ambiguous_input`, `fallback_insufficient_input`, and `fallback_no_strong_match`. `resource_state` separately reports `verified_available`, `unverified`, `mixed`, `ineligible`, `none_configured`, or `unavailable_or_unverified`.
+The current example request returns `no_available_verified_resources`: relevant informational links may be shown, but the catalogue does not establish current availability.
 
 - `relevance_score` is match quality. It is **not** a risk score or a probability of anything.
-- Errors: **422** for invalid input (submitted values are never echoed back), **503** if the model is not loaded.
+- Errors: **422** for invalid input (submitted values are never echoed back), **503** if the model is unavailable. `/` and `/health` also return **503** until at least one resource has verified content and confirmed service availability.
 - Request bodies are not logged and nothing is sent to external services.
 
 **Linux / macOS (curl)**
@@ -102,7 +110,6 @@ curl -X POST http://127.0.0.1:9112/recommend -H "Content-Type: application/json"
   -d '{"needs":["sleep_difficulties"],"sleep_difficulty":"more_than_half_the_days","region":"in"}'
 ```
 **Windows PowerShell**
-```powershell
 Invoke-RestMethod http://127.0.0.1:9112/
 $body = @{ needs = @("sleep_difficulties"); sleep_difficulty = "more_than_half_the_days"; region = "in" } | ConvertTo-Json
 Invoke-RestMethod -Uri http://127.0.0.1:9112/recommend -Method Post -ContentType "application/json" -Body $body
@@ -127,7 +134,7 @@ Behaviour worth knowing:
 - **No support indicated:** if the student answers **all four** check-in questions (`sleep_difficulty`, `academic_overwhelm`, `difficulty_relaxing`, `worry_control`) with `not_at_all`, ticks no need, writes no free text and does not ask for professional support, the result is `no_support_indicated`: no resources, no clarifying question, and a message saying none of this tool's support areas were triggered. It deliberately does **not** say the student is "well" or "healthy": it is not a clinical assessment, and the safety notice and disclaimer are still included. Partial answers (e.g. 3 of 4, or any `several_days`) are *not* treated this way and go through normal matching or the fallback. The condition lives in the recommender code (`NO_SUPPORT_*` constants), not in the rules JSON.
 - **Duplicates:** resources with the same id or URL are removed at build time and again at output time.
 - **Explanations:** each recommendation lists the rules that fired, up to 3 words from the student's own text that matched the resource, and the resource's intended use.
-- **Ranking limits:** bag-of-words only, English only, no negation ("I sleep fine" still matches sleep resources) and no synonyms outside the catalogue text. Free-text-only matches score low by design.
+- **Ranking limits:** bag-of-words only, English only, and no synonym or semantic understanding. A narrow safeguard abstains on detected negation, hypothetical, and third-party phrasing; the cue list is not comprehensive, so context can still be misread. Free-text-only matches remain provisional.
 
 ## 6. The saved model (`.pkl`)
 
@@ -162,11 +169,11 @@ Deliberately excluded: sex, race, state, birth year, international/full-time sta
 
 **Rule coverage (descriptive, not validation):** "more than half the days" or higher occurs in 40.8% (sleep), 36.1% (relaxing) and 35.2% (worry) of the 579 rows, so the frequency rules are broad rather than selective.
 
-**Preprocessing:** `data/Proactive-Mental-Health-Resource-Router-dataset-preprocessing.py` reads the primary CSV, validates columns, text/number agreement and codebook counts, keeps 9 columns (`respondent_row_id` is a derived row number; `acha_12months_times_2_ordinal` is a derived 0-6 order), writes the cleaned CSV and a text report, and creates no labels. It also creates the catalogue and rules JSON files **only if they are missing** (`--overwrite-resource-files` replaces them and keeps a `.bak`; `--resource-files-only` skips the survey cleaning). Those JSON files are the source of truth once created: edit them in `data/`, not the copy inside the script. `--profile-all` also profiles the two other datasets without merging. The cleaned CSV is **not needed at runtime**.
+**Preprocessing:** `data/proactive-mental-health-resource-router-dataset-preprocessing.py` reads the primary CSV, validates columns, text/number agreement and codebook counts, keeps 9 columns (`respondent_row_id` is a derived row number; `acha_12months_times_2_ordinal` is a derived 0-6 order), writes the cleaned CSV and a text report, and creates no labels. It also creates the catalogue and rules JSON files **only if they are missing** (`--overwrite-resource-files` replaces them and keeps a `.bak`; `--resource-files-only` skips the survey cleaning). The lower-case `proactive-...` catalogue and rules JSON files are the runtime sources. The cleaned CSV is **not needed at runtime**.
 
 ## 8. Resource catalogue **[Pending manual click-through]**
 
-11 resources, each with source organisation, URL, eligibility notes and verification date: NHS Every Mind Matters (2), NIMH (2), WHO (1), Government of India DGHS / Tele-MANAS (1), University of Sydney, Deakin, James Cook and Jefferson study-skills pages (4), Find A Helpline (1). Each URL appeared as a result source in a web search on 2026-10-28 with matching content, but **none was click-tested in a browser**. The Tele-MANAS official site could not be fetched, so the Ministry's DGHS page (which states the 14416 number) is used. No campus service is claimed for any specific university; university pages are public guidance only.
+11 catalogue entries name NHS Every Mind Matters (2), NIMH (2), WHO (1), Government of India DGHS / Tele-MANAS (1), university study-skills pages (4), and Find A Helpline (1). Their `verified_on` values refer to search-result observations on 2026-10-28, **not live URL or service verification**. No URL was click-tested in that review. The Tele-MANAS official site could not be fetched, so the DGHS page was listed. No campus service is claimed for any specific university; university pages are public guidance only.
 
 The catalogue is small and uneven (only one sleep-specific resource) and needs expansion by a domain reviewer. To add a resource, append it to the catalogue JSON, re-run the recommender command above, then restart the app.
 
@@ -175,10 +182,10 @@ The catalogue is small and uneven (only one sleep-specific resource) and needs e
 ## 9. Testing the model (actual run)
 
 ```bash
-python model/Proactive-Mental-Health-Resource-Router-test.py     # works from any folder; no app.py or FastAPI needed
+python model/proactive-mental-health-resource-router-test.py     # run from this project folder
 ```
 
-The test file **loads the saved `.pkl` only** (`ResourceRouter.load`), the same way the API will later. It does not import `app.py`. Result: **21/21 passed, 0 failures, 0 errors**. For each case it prints the input, expected behaviour, observed result and PASS/FAIL. Edge-case tests that need a different catalogue (duplicates, missing resources, bad files, stale pickle) build throw-away models in a temporary folder and never touch the real `.pkl`.
+The suite includes model behavior cases, evidence-gate checks, metadata lifecycle checks, and API contract tests. Latest locked-dependency run: **29/29 passed, 0 failures, 0 errors**. Edge-case tests that need a different catalogue build throw-away models in a temporary folder and do not overwrite the saved `.pkl`.
 
 | # | Test | Covers |
 |---|---|---|
@@ -199,35 +206,43 @@ The test file **loads the saved `.pkl` only** (`ResourceRouter.load`), the same 
 | 15 | pickle_gives_same_answers_as_fresh_build | saved model is not stale relative to the code |
 | 16 | stale_missing_and_corrupt_pickle_are_rejected | model safety checks |
 | 17 | text_ranking_sanity_checks | hand-written sentences (report only, see below) |
-| 20 | no_support_indicated_when_all_answers_are_not_at_all | the "no help needed" outcome |
-| 21 | no_support_outcome_is_not_triggered_by_other_signals | partial answers, free text, needs or a professional-support request do not trigger it |
+| 20 | neutral_checkin_returns_no_support_indicated | all four check-in answers are `not_at_all` |
+| 21 | partial_or_other_signal_does_not_use_neutral_contract | missing check-in and explicit support request |
+| 22 | negated_hypothetical_and_third_party_text_abstains | conservative abstention where TF-IDF cannot resolve context |
 | 18 | file_size_and_load_time | performance |
 | 19 | recommendation_latency_and_throughput | performance |
+| added | health_recommendation_and_redacted_validation | HTTP health, response model, 422 redaction |
+| added | unlabelled/incomplete evaluation gate | metrics block when labels are unavailable/incomplete |
+| added | reviewer disagreement | disagreements retained as unresolved and block metrics |
+| added | strict rules/catalogue validation | invalid score weights and unsafe URL rejected |
+| added | fully judged ranking metrics | P@K, R@K, NDCG@K on a controlled fixture |
+| added | expired resource lifecycle | expired resources are excluded from ranking |
+| added | private redirect target rejection | URL verifier rejects a public URL that redirects to a private address |
 
 **Text-ranking sanity checks (test 17).** 12 hand-written sentences with no needs ticked, so only the TF-IDF part decides. Observed: **hit@1 = 11/12, hit@3 = 11/12**. The one miss was "my exams are overwhelming me", which returned a stress resource (RES-003) instead of an academic one, because "exams" appears in no catalogue text. **This is not an accuracy estimate:** the expectations are my own, the set is tiny, and the catalogue has 11 resources. There are no ground-truth labels, so real accuracy cannot be measured yet. The test reports the hit rate; it does not assert one.
 
-**API tests:** the FastAPI endpoint tests (home, `/recommend`, 422/503 responses) were removed from this file. They belong to a separate API test once `app.py` is in place.
+The API test uses Starlette's `TestClient` with the locked `httpx2` dependency on Python 3.12, avoiding the deprecated `httpx` fallback.
 
 ## 10. Observed model performance (this sandbox only: 1 CPU, Python 3.12, single thread)
 
 | Measure | Result |
 |---|---|
 | Saved model file size | 23.4 KB |
-| Load time (includes SHA-256 check of both JSON files), 20 loads | median 2.38 ms, max 4.84 ms |
+| Load time (includes SHA-256 check of both JSON files), 20 loads | median 0.36 ms, max 0.92 ms |
 | Peak Python-tracked memory while loading | 0.12 MB |
 
 | 1,000 calls of `recommend()` after 50 warm-up | median | p95 | p99 | max | calls/second |
 |---|---|---|---|---|---|
-| rules only (2 needs, 1 frequency answer, region) | 0.22 ms | 0.30 ms | 1.20 ms | 5.44 ms | ~4,100 |
-| long free text (480 characters) | 0.68 ms | 1.21 ms | 1.30 ms | 1.82 ms | ~1,300 |
-| fallback (`"hello"`) | 0.07 ms | 0.12 ms | 0.17 ms | 0.23 ms | ~13,300 |
+| rules only (2 needs, 1 frequency answer, region) | 0.10 ms | 0.12 ms | 0.15 ms | 0.84 ms | ~9,565 |
+| long free text (480 characters) | 0.58 ms | 0.84 ms | 2.17 ms | 3.17 ms | ~1,538 |
+| fallback (`"hello"`) | 0.06 ms | 0.07 ms | 0.09 ms | 1.58 ms | ~16,835 |
 
 Numbers vary between runs and machines (for example the load median was 0.44 ms in another run). They come from a tiny 11-resource catalogue and one thread, so they are **not** scalability figures. A larger catalogue, concurrent users and the HTTP layer will add time; load testing is still needed before production.
 
 ## 11. Limitations and future work
 - Rules, weights and thresholds are provisional and unvalidated. They need review by counselling staff and a user study. No effectiveness or accuracy is claimed.
 - Catalogue URLs need manual click-testing; the catalogue needs more verified, region-specific and campus-specific resources with evidence of availability.
-- Free text is English bag-of-words with no negation or synonym handling.
+- Free text is English bag-of-words without semantic or synonym handling. A conservative phrase gate catches a small set of negated, hypothetical, and third-party examples, but it is not comprehensive.
 - The datasets only shaped question wording and coverage statistics. A real evaluation needs consented student-resource interaction data (what was opened and found helpful).
 - A separate stress-classification experiment on `StressLevelDataset.csv` was **not** built: no codebook, unverified origin, and it must never drive resource decisions or diagnoses.
 - Accessibility, other languages and a front end are not addressed.
@@ -250,6 +265,20 @@ Numbers vary between runs and machines (for example the load median was 0.44 ms 
 | 6 | `web_fetch` refused `telemanas.mohfw.gov.in` | URL had not appeared in a fetched result | Used the DGHS page that states the 14416 number |
 | 7 | `ss`/`netstat` not installed in the sandbox | Minimal environment | The port check uses a Python socket instead |
 | 8 | `Connection refused` while measuring latency | Background server did not outlive the earlier tool call | Started the server, measured and stopped it in one command |
-| 9 | Starlette deprecation warning about `httpx` in `TestClient` | Newer Starlette prefers `httpx2` | Observed only; tests pass; revisit when upgrading |
+| 9 | Starlette `TestClient` used a deprecated `httpx` fallback | Newer Starlette prefers `httpx2` | Added a Python-version-marked `httpx2` dev dependency and confirmed the warning is absent |
 | 10 | A recommender file with hyphens in its name cannot be imported normally | Python identifiers cannot contain `-` | Load it by path with `importlib`; the `.pkl` holds plain data so no class path is pickled |
-| 11 | `uv sync` failed: "failed to symlink ... Function not implemented (os error 38)" | The sandbox's output mount does not support symlinks, so `.venv` could not be created there | Sandbox-only: used `UV_PROJECT_ENVIRONMENT=/tmp/...` for the runs. Plain `uv sync` is expected to work on a normal machine but was not tried there |
+| 11 | Test dependencies were absent from system Python | Isolated execution environment | Used the locked project dependencies in `/tmp`; no virtual environment was retained in the repository |
+
+## 14. Validation, resource status, and evaluation gates
+
+- Catalogue loading rejects malformed HTTPS URLs, embedded credentials, nonstandard ports, invalid regions, malformed categories, duplicate identifiers, and conflicting URLs. Rule loading rejects malformed weights, non-finite values, duplicate rule IDs, invalid caps, and weights that do not sum to 1. Invalid configuration prevents model building.
+- Recommendation results expose `verification_status` and `availability_status`. The current catalogue is reported as **unknown/unverified** because its recorded search observations are not live verification. Regional eligibility is a separate catalogue restriction; it does not confirm institutional access, personal eligibility, or service availability.
+- `verify_resource_url()` in the recommender can perform a bounded HTTPS reachability check. It rejects non-public DNS destinations, pins the checked address for TLS, limits redirects, and reads only a bounded response prefix. A reachable URL is not proof that the page is current or is the intended service; human review is required. No live URL verification was run for this change.
+- Responses include `scoring_details` (`rule`, `text_similarity`, `regional_bonus`, raw total, and capped final score) to make the calculation inspectable. The weights remain provisional; this is not evidence that the ranking is effective.
+- `model/evaluation.py` accepts independent labels with provenance, evidence reference, timestamp, pseudonymous reviewer ID, and adjudication status. Duplicate reviewer annotations, unresolved disagreements, absent labels, and incompletely judged eligible sets block ranking metrics. It calculates P@K, R@K, NDCG@K, MAP, hit rate, catalogue coverage, and resource exposure; paired hybrid/baseline comparison and descriptive regional/category coverage helpers are available. Confidence intervals are not produced without an approved sampling design. No approved relevance labels are present, so no recommendation-performance claim is available.
+- Frequency thresholds and question wording need qualified review. Safeguarding content needs institutional review. No crisis classifier or clinical inference has been added.
+- A complete all-`not_at_all` check-in now returns no resources and no follow-up question, with a message that explicitly avoids a wellbeing assessment. Partial check-ins continue through normal fallback behavior.
+- The pasted request refers to Prompt A findings, Prompt B cases TC-001 through TC-035, Prompt C cases and a consolidated issue register. Those source audit files and cases are not in this project folder; the current repository has 19 original model tests. They could not be represented as inspected or retained. Added deterministic checks cover evaluation gating, strict configuration, score explanations, resource status, and the HTTP health/recommend/422 contract.
+- The app binds to loopback in its current development entry point. Before exposing it beyond a trusted local environment, integrate the host's authentication, authorization, transport security, rate limits, and privacy controls; those deployment controls are not supplied by this repository.
+
+Passing code tests does not provide production release approval. Independent labels, professional review of measurement and safeguarding content, resource verification, institutional decisions, and deployment/performance evidence remain prerequisites. Deployment topology, latency SLOs, recovery, named ownership, and the other issues explicitly excluded in the pasted request are outside this change.

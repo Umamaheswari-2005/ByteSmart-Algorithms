@@ -27,6 +27,7 @@ import tempfile
 import time
 import tracemalloc
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 MODEL_DIR = Path(__file__).resolve().parent
@@ -97,10 +98,10 @@ class Base(unittest.TestCase):
 class LogicTests(Base):
     def test_01_normal_input(self):
         self.case_input = {"needs": ["stress_management"], "difficulty_relaxing": "nearly_every_day", "region": "us"}
-        self.expected = "status 'matched'; stress_management resources first; each has reasons and an https URL"
+        self.expected = "status 'no_available_verified_resources'; stress_management first; availability unknown"
         r = self.engine.recommend(self.case_input)
         self.observed = summ(r)
-        self.assertEqual(r["status"], "matched")
+        self.assertEqual(r["status"], "no_available_verified_resources")
         self.assertEqual(r["recommendations"][0]["category"], "stress_management")
         for item in r["recommendations"]:
             self.assertTrue(item["url"].startswith("https://"))
@@ -112,7 +113,7 @@ class LogicTests(Base):
         self.expected = "top results are academic_support resources"
         r = self.engine.recommend(self.case_input)
         self.observed = summ(r)
-        self.assertEqual(r["status"], "matched")
+        self.assertEqual(r["status"], "no_available_verified_resources")
         self.assertTrue(all(x["category"] == "academic_support" for x in r["recommendations"]))
 
     def test_03_sleep_difficulties(self):
@@ -173,6 +174,7 @@ class LogicTests(Base):
             self.assertTrue(r["clarifying_question"])
             self.assertTrue(all(x["relevance_score"] is None for x in r["recommendations"]))
         self.assertEqual(a["status"], "fallback_insufficient_input")
+        self.assertEqual(a["resource_state"], "unverified")
 
     def test_09_no_sufficiently_relevant_resource(self):
         self.case_input = [{"free_text": "quantum entanglement xyzzy"}, "model built from a catalogue with only RES-001"]
@@ -186,21 +188,18 @@ class LogicTests(Base):
         self.observed = {"status": r2["status"], "count": len(r2["recommendations"]), "message": r2["message"]}
         self.assertEqual(r2["status"], "fallback_no_strong_match")
         self.assertEqual(r2["recommendations"], [])
-        self.assertIn("No general resources", r2["message"])
+        self.assertIn("No general-wellbeing resources", r2["message"])
 
     def test_10_duplicates_removed(self):
         self.case_input = "catalogue with RES-001 repeated, plus the same URL under a new id"
-        self.expected = "build warns twice; output lists each resource and URL once"
+        self.expected = "conflicting catalogue entries are rejected before an index is built"
         cat = real_catalogue()
         first = cat["resources"][0]
         cat["resources"] += [dict(first), dict(first, resource_id="RES-DUP", url=first["url"] + "/")]
         with tempfile.TemporaryDirectory() as tmp:
-            eng = engine_from_catalogue(cat, Path(tmp))
-            r = eng.recommend({"needs": ["sleep_difficulties", "general_wellbeing", "stress_management"]})
-        self.observed = {"warnings": eng.load_warnings, "ids": ids(r)}
-        self.assertEqual(len(eng.load_warnings), 2)
-        self.assertEqual(len(ids(r)), len(set(ids(r))))
-        self.assertEqual(len(urls(r)), len(set(urls(r))))
+            with self.assertRaises(rec.ResourceLoadError):
+                engine_from_catalogue(cat, Path(tmp))
+        self.observed = "both duplicate identifier and conflicting URL were rejected"
 
     def test_11_catalogue_and_rules_build_failures(self):
         self.case_input = ["missing catalogue", "invalid JSON", "entry missing url", "http (non-https) url", "missing rules"]
@@ -216,6 +215,10 @@ class LogicTests(Base):
             bad.write_text("{not json", encoding="utf-8")
             with self.assertRaises(rec.ResourceLoadError):
                 rec.build_model(bad, RULES, out)
+            duplicate_keys = tmp / "duplicate-keys.json"
+            duplicate_keys.write_text('{"resources": [], "resources": []}', encoding="utf-8")
+            with self.assertRaises(rec.ResourceLoadError):
+                rec.build_model(duplicate_keys, RULES, out)
             cat = real_catalogue()
             del cat["resources"][0]["url"]
             nourl = tmp / "nourl.json"
@@ -249,13 +252,210 @@ class LogicTests(Base):
                   {"academic_overwhelm": "nearly_every_day", "free_text": "deadlines"}, {"needs": ["general_wellbeing"]}]
         for i in inputs:
             r = self.engine.recommend(i)
-            for key in ("status", "message", "disclaimer", "choice_note", "score_note", "safety_notice", "recommendations"):
+            for key in ("status", "resource_state", "message", "disclaimer", "choice_note", "score_note", "safety_notice", "recommendations"):
                 self.assertIn(key, r)
             self.assertIn("not a diagnosis", r["disclaimer"].lower())
             self.assertIn("findahelpline", r["safety_notice"]["directory_url"])
             for item in r["recommendations"]:
                 self.assertTrue(item["relevance_score"] is None or 0.0 <= item["relevance_score"] <= 1.0)
+                self.assertEqual(item["verification_status"], "unverified")
+                self.assertEqual(item["content_verification_status"], "unverified")
+                self.assertEqual(item["owner_verification_status"], "unknown")
+                self.assertEqual(item["source_authority_status"], "unknown")
+                self.assertEqual(item["url_reachability_status"], "unknown")
+                self.assertEqual(item["availability_status"], "unknown")
+                self.assertEqual(item["individual_eligibility"], "unknown")
+                self.assertEqual(item["service_availability"], "unknown")
+                self.assertEqual(item["resource_type"], "unknown")
+                self.assertEqual(item["intended_audience"], "unknown")
+                self.assertIn("current service availability", item["availability_notes"])
+                detail = item["scoring_details"]
+                self.assertAlmostEqual(detail["raw_total"], sum(detail[k] for k in ("rule", "text_similarity", "regional_bonus")), places=5)
+                if item["relevance_score"] is not None:
+                    self.assertAlmostEqual(detail["final_score"], item["relevance_score"], places=3)
         self.observed = "all 5 results OK"
+
+    def test_20_neutral_checkin_returns_no_support_indicated(self):
+        answers = {field: "not_at_all" for field in rec.FREQUENCY_FIELDS}
+        result = self.engine.recommend(answers)
+        self.case_input = answers
+        self.expected = "no recommendations, no follow-up question, and a non-clinical explanation"
+        self.observed = {"status": result["status"], "recommendations": result["recommendations"],
+                         "clarifying_question": result["clarifying_question"], "message": result["message"]}
+        self.assertEqual(result["status"], "no_support_indicated")
+        self.assertEqual(result["recommendations"], [])
+        self.assertIsNone(result["clarifying_question"])
+        self.assertIn("not an assessment", result["message"])
+
+    def test_21_partial_or_other_signal_does_not_use_neutral_contract(self):
+        partial = {field: "not_at_all" for field in rec.FREQUENCY_FIELDS[:-1]}
+        partial_result = self.engine.recommend(partial)
+        requested = {**{field: "not_at_all" for field in rec.FREQUENCY_FIELDS}, "wants_professional_support": True}
+        requested_result = self.engine.recommend(requested)
+        self.case_input = [partial, requested]
+        self.expected = "partial check-in uses fallback; explicit support request is matched"
+        self.observed = [partial_result["status"], requested_result["status"]]
+        self.assertEqual(partial_result["status"], "fallback_insufficient_input")
+        self.assertEqual(partial_result["resource_state"], "unverified")
+        self.assertEqual(requested_result["status"], "no_available_verified_resources")
+
+    def test_22_negated_hypothetical_and_third_party_text_abstains(self):
+        samples = ["I sleep fine", "I do not have trouble sleeping", "what if I cannot sleep?",
+                   "my friend is overwhelmed"]
+        results = [self.engine.recommend({"free_text": text}) for text in samples]
+        self.case_input = samples
+        self.expected = "ambiguous or third-party text does not produce recommendations"
+        self.observed = [{"status": r["status"], "ids": ids(r)} for r in results]
+        self.assertTrue(all(r["status"] == "fallback_ambiguous_input" and not r["recommendations"] for r in results))
+
+
+class EvidenceGateTests(unittest.TestCase):
+    def test_unlabelled_and_incomplete_evaluation_is_blocked(self):
+        from evaluation import EvaluationBlocked, evaluate_rankings, validate_labels
+        with self.assertRaises(EvaluationBlocked):
+            validate_labels([])
+        labels = validate_labels([{
+            "query_id": "q1", "resource_id": "r1", "label": "relevant", "reviewer_id": reviewer,
+            "annotated_at": "2026-01-01T00:00:00Z", "provenance": "independent_review",
+            "evidence_ref": f"record-{reviewer}", "adjudication_status": "no_disagreement",
+        } for reviewer in ("rev-01", "rev-02")])
+        with self.assertRaises(EvaluationBlocked):
+            evaluate_rankings({"q1": ["r1"]}, labels, {"q1": {"r1", "r2"}})
+        self.assertEqual(labels["q1"]["r1"]["label"], "relevant")
+
+    def test_fully_judged_metrics_and_unknown_values(self):
+        from evaluation import evaluate_rankings, validate_labels
+        rows = []
+        for resource, label in (("r1", "relevant"), ("r2", "not_relevant")):
+            for reviewer in ("rev-01", "rev-02"):
+                rows.append({"query_id": "q1", "resource_id": resource, "label": label, "reviewer_id": reviewer,
+                             "annotated_at": "2026-01-01T00:00:00Z", "provenance": "independent_review",
+                             "evidence_ref": f"record-{resource}-{reviewer}", "adjudication_status": "no_disagreement"})
+        metrics = evaluate_rankings({"q1": ["r1", "r2"]}, validate_labels(rows), {"q1": {"r1", "r2"}}, k=2)
+        self.assertEqual(metrics["precision_at_k"], 0.5)
+        self.assertEqual(metrics["recall_at_k"], 1.0)
+        self.assertEqual(metrics["ndcg_at_k"], 1.0)
+        self.assertEqual(metrics["judged_query_count"], 1)
+
+    def test_disagreements_are_explicit_and_block_metrics(self):
+        from evaluation import EvaluationBlocked, evaluate_rankings, validate_labels
+        rows = []
+        for reviewer, label in (("rev-01", "relevant"), ("rev-02", "not_relevant")):
+            rows.append({"query_id": "q1", "resource_id": "r1", "label": label, "reviewer_id": reviewer,
+                         "annotated_at": "2026-01-01T00:00:00Z", "provenance": "independent_review",
+                         "evidence_ref": f"record-{reviewer}", "adjudication_status": "pending"})
+        labels = validate_labels(rows)
+        self.assertEqual(labels["q1"]["r1"]["adjudication_status"], "unresolved")
+        self.assertEqual(labels["q1"]["r1"]["reviewer_agreement"], 0.0)
+        with self.assertRaises(EvaluationBlocked):
+            evaluate_rankings({"q1": ["r1"]}, labels, {"q1": {"r1"}})
+
+    def test_rule_and_catalogue_configuration_are_strict(self):
+        with self.assertRaises(ValueError):
+            rec.verify_resource_url("https://127.0.0.1/")
+        with self.assertRaises(ValueError):
+            rec.verify_resource_url("https://[::1]/")
+        cat = real_catalogue()
+        cat["resources"][0]["url"] = "https://user:pass@example.org/path"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalogue.json"
+            path.write_text(json.dumps(cat), encoding="utf-8")
+            with self.assertRaises(rec.ResourceLoadError):
+                rec.build_model(path, RULES, Path(tmp) / "out.pkl")
+            cat = real_catalogue()
+            cat["resources"][0]["verified_on"] = "not-a-date"
+            path.write_text(json.dumps(cat), encoding="utf-8")
+            with self.assertRaises(rec.ResourceLoadError):
+                rec.build_model(path, RULES, Path(tmp) / "out.pkl")
+            cat = real_catalogue()
+            cat["resources"][0]["unreviewed_status"] = "available"
+            path.write_text(json.dumps(cat), encoding="utf-8")
+            with self.assertRaises(rec.ResourceLoadError):
+                rec.build_model(path, RULES, Path(tmp) / "out.pkl")
+            cfg = json.loads(Path(RULES).read_text(encoding="utf-8"))
+            cfg["combination"]["w_rule"] = 4
+            rules = Path(tmp) / "rules.json"
+            rules.write_text(json.dumps(cfg), encoding="utf-8")
+            with self.assertRaises(rec.ResourceLoadError):
+                rec.build_model(CATALOGUE, rules, Path(tmp) / "out.pkl")
+
+    def test_url_verifier_rejects_private_redirect_target(self):
+        class FakeSocket:
+            def settimeout(self, value): pass
+            def connect(self, address): pass
+            def close(self): pass
+
+        class FakeContext:
+            def wrap_socket(self, sock, server_hostname): return sock
+
+        class FakeResponse:
+            status = 302
+            def getheader(self, name): return "https://internal.example/secret" if name == "Location" else None
+
+        class FakeConnection:
+            _context = FakeContext()
+            def __init__(self, *args, **kwargs): pass
+            def request(self, *args, **kwargs): pass
+            def getresponse(self): return FakeResponse()
+            def close(self): pass
+
+        def resolve(host, port, type):
+            address = "93.184.216.34" if host == "example.org" else "127.0.0.1"
+            return [(rec.socket.AF_INET, rec.socket.SOCK_STREAM, 6, "", (address, port))]
+
+        with patch.object(rec.socket, "getaddrinfo", side_effect=resolve), \
+                patch.object(rec.socket, "socket", return_value=FakeSocket()), \
+                patch.object(rec.http.client, "HTTPSConnection", FakeConnection):
+            with self.assertRaises(ValueError):
+                rec.verify_resource_url("https://example.org/start")
+
+    def test_expired_resource_is_not_ranked_as_current(self):
+        cat = real_catalogue()
+        cat["resources"][0].update({
+            "verification_status": "verified", "content_verification_status": "verified",
+            "last_verified_at": "2020-01-01T00:00:00Z", "verification_method": "controlled test fixture",
+            "verification_evidence_ref": "fixture-only", "expires_at": "2020-01-02T00:00:00Z",
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = engine_from_catalogue(cat, Path(tmp))
+            result = engine.recommend({"needs": ["sleep_difficulties"]})
+        self.assertNotIn("RES-001", ids(result))
+        self.assertEqual(result["status"], "no_available_verified_resources")
+
+
+class ApiContractTests(unittest.TestCase):
+    def test_health_recommendation_and_redacted_validation(self):
+        from fastapi.testclient import TestClient
+        spec = importlib.util.spec_from_file_location("resource_router_api_test", MODEL_DIR.parent / "app.py")
+        api = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = api
+        spec.loader.exec_module(api)
+        client = TestClient(api.create_app())
+        health = client.get("/health")
+        self.assertEqual(health.status_code, 503)
+        self.assertEqual(health.json()["status"], "degraded")
+        self.assertTrue(health.json()["model_loaded"])
+        home = client.get("/")
+        self.assertEqual(home.status_code, 503)
+        self.assertNotIn("model_path", home.text)
+        good = client.post("/recommend", json={"needs": ["sleep_difficulties"]})
+        self.assertEqual(good.status_code, 200)
+        self.assertEqual(good.json()["status"], "no_available_verified_resources")
+        self.assertIn("scoring_details", good.json()["recommendations"][0])
+        self.assertEqual(good.headers["cache-control"], "no-store")
+        normalized = client.post("/recommend", json={"needs": [" SLEEP_DIFFICULTIES "], "region": " IN "})
+        self.assertEqual(normalized.status_code, 200)
+        nullable = client.post("/recommend", json={"needs": None, "sleep_difficulty": "several_days"})
+        self.assertEqual(nullable.status_code, 200)
+        bad = client.post("/recommend", json={"free_text": "private test content", "unexpected": True})
+        self.assertEqual(bad.status_code, 422)
+        self.assertNotIn("private test content", bad.text)
+        self.assertEqual(bad.json()["detail"][0]["field"], "body")
+        missing_model = api.create_app(model_path=MODEL.parent / "absent-model.pkl")
+        missing_client = TestClient(missing_model)
+        unavailable = missing_client.post("/recommend", json={"needs": ["sleep_difficulties"]})
+        self.assertEqual(unavailable.status_code, 503)
+        self.assertNotIn(str(MODEL.parent), unavailable.text)
 
 
 # ------------------------------------------------------------------ the saved .pkl itself
@@ -279,7 +479,11 @@ class ModelFileTests(Base):
                   {"wants_professional_support": True, "region": "in"}, {"free_text": "hello"}]
         with tempfile.TemporaryDirectory() as tmp:
             fresh = engine_from_catalogue(real_catalogue(), Path(tmp))
-            same = [fresh.recommend(i) == self.engine.recommend(i) for i in inputs]
+            same = []
+            for item in inputs:
+                fresh_result, saved_result = fresh.recommend(item), self.engine.recommend(item)
+                same.append((fresh_result["status"], ids(fresh_result), [r["relevance_score"] for r in fresh_result["recommendations"]])
+                            == (saved_result["status"], ids(saved_result), [r["relevance_score"] for r in saved_result["recommendations"]]))
         self.observed = same
         self.assertTrue(all(same))
 
@@ -342,7 +546,7 @@ class RankingSanityTests(Base):
         by_id = {r["resource_id"]: r for r in self.engine.resources}
         for text, expected in SANITY_CASES:
             r = self.engine.recommend({"free_text": text})
-            got = [set(by_id[i]["_categories"]) for i in ids(r)] if r["status"] == "matched" else []
+            got = [set(by_id[i]["_categories"]) for i in ids(r)]
             if not expected:
                 hit1 = hit3 = r["status"].startswith("fallback")
             else:
