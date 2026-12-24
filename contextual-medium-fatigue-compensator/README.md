@@ -27,6 +27,8 @@ flowchart LR
 
 The service performs inference after it receives the session data. It does not itself collect playback events, monitor a live session, or switch a learner's content automatically.
 
+The input timing is end of a completed learning segment. Current-segment telemetry is only usable after that segment and must not be described as an early warning during it. The existing request still accepts caller-supplied history aggregates; it is a development interface, not an authoritative institutional history service.
+
 ## Model features
 
 The trained models use **25 features**: seven categorical, 16 observed numeric values, and two derived flags. Identifier fields are kept for joining and student-level splits, but are not model predictors. The fatigue target, recommender target, and intermediate behavior proxy are also excluded from model inputs.
@@ -94,7 +96,11 @@ The project trains two distinct targets:
 | `medium_fatigue_label` | Binary classification | `1` indicates the generator simulated fatigue for the session; `0` indicates it did not. |
 | `recommended_medium` | Four-class classification | Simulated preferred alternative among `video`, `text`, `audio`, and `interactive`. |
 
-The simulated fatigue label is sampled from a latent probability influenced by student-specific susceptibility, course difficulty and type, current format, time of day, same-format streak, relative session duration, prior behavior proxy, and random variation. The recommender target uses simulated medium suitability, learner preference, subject and course context, and random variation; when the fatigue label is positive, the generator penalizes the current format. These rules create learnable targets, but they do not validate the concepts against observed reports of fatigue or real outcomes after switching formats.
+The generator starts a fatigue logit at -2.15, then adds: 1.15 × hidden learner susceptibility; 0.60 × (difficulty index − 0.5); a time effect (night +0.45, evening +0.12, afternoon 0, morning −0.22); +0.30 when current medium differs from preference; +0.10 × same-medium streak capped at 6; +0.35 × clipped relative duration; +0.65 × (mean of up to five prior behavior proxies − 0.25); configured medium and course-type shifts; and Gaussian noise with standard deviation 0.65. A sigmoid gives a probability, then a Bernoulli draw creates `medium_fatigue_label`. Current-session duration, activity, pauses, seeks, completion, interactions, quiz accuracy, and response time are also simulated as functions of the same latent probability plus noise. These fields become available after a completed segment under the current API timing contract.
+
+For each medium, the synthetic recommendation score is hidden learner-medium suitability +0.35 when it matches preference + a fixed subject adjustment + a fixed course-type adjustment + Gaussian noise (standard deviation 0.12). If the synthetic fatigue label is positive, the current medium receives a −0.65 penalty. The maximum is emitted as `recommended_medium`. The generator does not check real availability, accessibility, objective equivalence, learner authorization, or learning outcomes.
+
+For future institutional validation, define medium-specific fatigue as a learner-reported, medium-attributed experience over a predeclared segment window, recorded after the segment and independently of model output. Capture the report source, instrument/version, timestamp, current medium, context, missingness reason, and consent basis. Do not infer the label from inactivity or quiz scores alone. Have two trained reviewers independently adjudicate ambiguous cases; report agreement and disagreements, and preserve unresolved labels as indeterminate. This protocol needs institutional ethics/privacy review and an approved instrument before collection. Evaluate recommendations prospectively against a no-change or preference baseline using objective completion, comprehension/assessment, learner-reported usefulness, accessibility fit, completion/continuity, rejection, and unwanted switching. Observational correlations alone do not establish causal benefit.
 
 The recommender distribution in the checked-in dataset is imbalanced: `interactive` is the largest class at 38.3%, while `audio` is 13.3%. Macro-F1 is therefore reported alongside accuracy to show performance across all four formats.
 
@@ -102,7 +108,7 @@ The recommender distribution in the checked-in dataset is imbalanced: `interacti
 
 ### Fatigue detection
 
-The training script fits a Logistic Regression baseline and a CatBoost binary classifier. CatBoost was used for the main fatigue model because it can work with mixed numeric and categorical tabular inputs, represent nonlinear relationships, and learn interactions between session behavior and context. Categorical values are passed to CatBoost natively. Logistic Regression uses one-hot encoding and standardization as a reference baseline.
+The training script compares Logistic Regression, a constrained Decision Tree, a constrained Random Forest, and CatBoost on the same learner-level training and validation partitions. The synthetic-development candidate is chosen by validation F1, ROC-AUC as a tie-breaker, and Logistic Regression as the final simplicity tie-breaker. This simulator-only comparison is not model selection for institutional deployment. Categorical values are native inputs for CatBoost and one-hot encoded for the baselines.
 
 The CatBoost decision threshold is selected on the validation set by searching for the threshold with the highest F1 score. The checked-in model uses a threshold of **0.22**. This is an operating point for the synthetic validation data; it is not a universal definition of fatigue.
 
@@ -115,7 +121,7 @@ The CatBoost decision threshold is selected on the validation set by searching f
 | Recall | 0.523 | 0.563 |
 | F1 | 0.422 | 0.415 |
 
-The saved results show a tradeoff: CatBoost finds more simulated fatigue cases (higher recall), while Logistic Regression has slightly higher validation F1, precision, accuracy, and ranking scores. The implementation still saves CatBoost as the production fatigue model; it does not claim that CatBoost wins every validation measure.
+The table above records historical metrics from the previously checked-in CatBoost artifact. The revised training command generates a new candidate after comparing all four models. Its generated manifest records model/data digests and is explicitly unsigned. No synthetic candidate is production approved.
 
 ### Medium recommendation
 
@@ -123,7 +129,7 @@ A separate CatBoost multiclass classifier predicts the simulated `recommended_me
 
 ### Data split
 
-Students are assigned to disjoint training, validation, and test groups (70% / 15% / 15%). The validation group is used to tune the fatigue threshold and monitor early stopping. The separate test script evaluates the held-out test students and checks that student IDs do not overlap with training IDs. The checked-in model bundle records 1,050 training students and 225 test students; validation students are a separate group.
+Students are assigned to disjoint training, validation, and test groups (70% / 15% / 15%). The validation group is used to tune the synthetic fatigue threshold and monitor early stopping. The test script checks that learner IDs do not overlap across all three groups. It reports Brier score, documented 10-bin equal-width ECE, reliability bins, learner-cluster bootstrap intervals, and current-medium/preference recommendation baselines. All remain synthetic-only.
 
 The displayed metrics are validation metrics saved in the model bundle. Run the test script for held-out test metrics. Neither result measures real-world validity because the labels and behavior are simulated.
 
@@ -135,8 +141,10 @@ The project exposes a FastAPI service on **port 9108**. It loads the saved model
 |---|---|---|
 | `GET` | `/` | Service status, model threshold, request format, and example input/output. |
 | `GET` | `/predict` | Request schema and example for the prediction endpoint. |
-| `POST` | `/predict` | Predict fatigue risk and, if above threshold, suggest an alternative format. |
-| `GET` | `/health` | Report whether the model is loaded. |
+| `POST` | `/predict` | Request-driven fatigue estimate, recommendation or structured abstention; never performs a content switch. |
+| `GET` | `/health` | Compatibility health summary. |
+| `GET` | `/live` | Process liveness. |
+| `GET` | `/ready` | Readiness; returns 503 until the model bundle passes startup checks. |
 | `GET` | `/docs` | Interactive FastAPI documentation. |
 
 ### Request fields
@@ -171,14 +179,24 @@ The request requires the learner/course/session context in the example below. Th
 }
 ```
 
-`is_first_session` and `quiz_available` are added by the API. For a first session (`previous_medium: "none"`), the API sets neutral history defaults. The response currently returns `current_medium`, `medium_change_required`, and `suggested_medium` when a switch is indicated. It does not return the fatigue probability or the recommender's full score vector, even though those values are computed internally.
+`is_first_session` and `quiz_available` are added by the API. For a first session (`previous_medium: "none"`), the API sets neutral history defaults. The response returns a fatigue score, explicit decision and recommendation status, reason code, score vector, model version, and `automatic_switch_performed: false`. A suggested format is returned only when the request confirms that it is available, accessibility supported, and equivalent for the same objective. Otherwise the API abstains. A learner override must name an available format. These request fields are caller declarations, not independently verified content-platform facts.
 
-Run and check the service:
+The optional development fields `available_media`, `objective_equivalent_media`, and `accessibility_supported_media` are caller declarations. They are not accepted as production evidence. Production requests fail closed until identity, authoritative history, and content provider implementations are supplied by the deployment environment. Those provider contracts and validators are in `integrations.py`.
+
+In `CMFC_ENV=production`, `POST /predict` requires `X-API-Key` matching `CMFC_API_KEY`, then fails closed while identity/history/content providers or a verified signed release are missing. A shared service key does not establish learner identity, institution authorization, rotation/revocation, or tenant isolation. Production readiness is intentionally impossible with the current repository configuration.
+
+Local configuration: `CMFC_PORT` defaults to `9108`; `CMFC_MAX_REQUEST_BYTES` defaults to `65536` and is restricted to 1–1,048,576 bytes; `CMFC_ENV` defaults to `development`. Production also requires `CMFC_API_KEY`, but configuring that key alone is insufficient because the identity/history/content providers and signature verifier are not connected. Store the key in the deployment secret manager; never commit it.
+
+The development pickle is deserialized only after its SHA-256 matches the digest pinned in `app.py` and the evaluation script, and its unsigned manifest agrees on digest, schema, threshold, and version. A source-pinned SHA-256 is not a digital signature. Production startup refuses to deserialize until a real signature verifier and trusted public key are configured. Retrained artifacts require a reviewed digest update in both scripts; that manual pin is not the production release process.
+
+Run local development and check the service:
 
 ```bash
 uv sync
 uv run python app.py
 curl http://localhost:9108/health
+curl http://localhost:9108/live
+curl http://localhost:9108/ready
 ```
 
 FastAPI's interactive documentation is at `http://localhost:9108/docs`.
@@ -226,6 +244,27 @@ The generator supports `--students`, `--courses`, `--days`, `--start-date`, and 
 - The recommender learns a synthetic utility rule. Its predictions do not establish that switching formats improves learning.
 - A model score or threshold should not be used to penalize learners or make high-stakes decisions.
 - Before real deployment, validate labels with learner feedback and appropriate research, test calibration and per-format/per-group performance on authorized data, and assess whether format changes improve learning outcomes.
+- The repository has no independent fatigue labels, prospective recommendation outcomes, approved consent process, authoritative learner-history provider, content availability/accessibility service, tenant identity provider, signed model releases, or operational alerting. These are production blockers; synthetic results cannot close them.
+- The request-driven API returns a recommendation only. It does not switch content, and it cannot verify caller claims about availability, accessibility, or objective equivalence.
+- Threshold selection, calibration metrics, confidence intervals, and baseline comparisons use synthetic data only. No approved threshold, independent calibration/subgroup/baseline evidence, or real-world performance estimate is available.
+
+## Privacy, governance, and operations
+
+The request schema contains medium preference, course context, segment interaction measures, quiz performance/response time, and caller-supplied history aggregates. The checked-in CSVs contain simulated learner/session identifiers and simulated values only. The service does not persist requests or learner-level audit data; it also has no deletion or retention service. Do not send real learner data until the institution establishes a lawful basis/consent process, data minimization and retention/deletion rules, access controls, TLS, and audit ownership. Local HTTP is not an encrypted production transport.
+
+The application has no operational metrics exporter, alert destination, drift detector, dependency vulnerability scan, rate limiter, tenant store, or incident owner. Candidate measures include availability, latency, error rate, model-load failures, provider availability, abstentions, recommendation frequency, authentication failures, and resource use. Targets and alert routing require approval by the deploying organization.
+
+Rollback and recovery are not implemented or tested. A production release needs signed artifacts, retained previous approved releases, compatibility checks, configuration restoration, health verification, and an organization-owned rollback runbook before deployment.
+
+## Verification
+
+Run deterministic software checks without loading the checked-in pickle:
+
+```bash
+./contextual-medium-fatigue-compensator-venv/bin/python -m unittest discover -s . -p 'test_*.py' -v
+```
+
+The model evaluation script loads the artifact only after checking its pinned hash. Its metrics remain `SYNTHETIC_SIMULATION_ONLY — NOT REAL-WORLD VALIDATION`, not evidence of real fatigue detection or educational benefit. Production deployment and rollback commands are not claimed as validated because identity, governance, tenant isolation, release signing, content integrations, monitoring, and independent validation remain unresolved. A local restart is not a production rollback procedure.
 - The design notes reference Caliper, xAPI, CAST UDL, and cognitive-load research as schema and conceptual context. The generated files are synthetic and are not sourced from those systems.
 
 ## License

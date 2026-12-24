@@ -561,19 +561,42 @@ def build_training_table(
 
 
 def preprocess(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.drop_duplicates(subset="session_id").copy()
+    # Reject both exact duplicates and conflicting duplicates. Neither kind is
+    # silently discarded; upstream data quality must be corrected explicitly.
+    duplicate_rows = df[df.duplicated(subset="session_id", keep=False)]
+    if not duplicate_rows.empty:
+        conflicting_ids = []
+        exact_ids = []
+        for session_id, group in duplicate_rows.groupby("session_id", sort=False):
+            if len(group.drop_duplicates()) > 1:
+                conflicting_ids.append(session_id)
+            else:
+                exact_ids.append(session_id)
+        if conflicting_ids:
+            preview = conflicting_ids[:10]
+            raise ValueError(f"Conflicting duplicate session_id records: {preview}")
+        raise ValueError(f"Exact duplicate session_id records: {exact_ids[:10]}")
+    df = df.copy()
     df = df.sort_values(["student_id", "session_timestamp"]).reset_index(drop=True)
 
-    # Enforce elapsed-time consistency.
-    df["active_time_seconds"] = np.minimum(
-        df["active_time_seconds"], df["session_duration_seconds"]
-    )
-
-    df["content_completion_rate"] = df["content_completion_rate"].clip(0, 100)
-    df["recent_quiz_accuracy"] = df["recent_quiz_accuracy"].clip(0, 100)
-    df["response_time_seconds"] = df["response_time_seconds"].clip(lower=0)
-    df["previous_fatigue_rate"] = df["previous_fatigue_rate"].clip(0, 1)
-    df["behaviour_fatigue_proxy"] = df["behaviour_fatigue_proxy"].clip(0, 1)
+    if df[["student_id", "course_id", "session_id", "session_timestamp"]].isna().any().any():
+        raise ValueError("Learner, course, session IDs and timestamps are required.")
+    numeric = df.select_dtypes(include=[np.number])
+    if np.isinf(numeric.to_numpy(dtype=float)).any():
+        raise ValueError("Infinite numeric values found before preprocessing.")
+    if (df["session_duration_seconds"] < 120).any() or (df["active_time_seconds"] < 0).any():
+        raise ValueError("Session duration or active time is outside the supported range.")
+    if (df["active_time_seconds"] > df["session_duration_seconds"]).any():
+        raise ValueError("active_time_seconds exceeds session_duration_seconds.")
+    if not df["content_completion_rate"].between(0, 100).all():
+        raise ValueError("content_completion_rate must be between 0 and 100.")
+    if not df["recent_quiz_accuracy"].dropna().between(0, 100).all():
+        raise ValueError("recent_quiz_accuracy must be between 0 and 100.")
+    if (df["response_time_seconds"].dropna() < 0).any():
+        raise ValueError("response_time_seconds cannot be negative.")
+    for column in ("previous_fatigue_rate", "behaviour_fatigue_proxy"):
+        if not df[column].dropna().between(0, 1).all():
+            raise ValueError(f"{column} must be between 0 and 1.")
 
     # Flags are made before imputation.
     df["is_first_session"] = df["previous_medium"].isna().astype(int)

@@ -1,0 +1,79 @@
+{
+  "algorithm": "Contextual Medium Fatigue Compensator",
+  "model_version": "cmfc-synthetic-20261224T092812Z",
+  "artifact_sha256": "8a2adc4a2e91c5d70be079351561550c708bc299d650b056bdfe1a2e68a71e48",
+  "dataset_sha256": "d898f44f4231b47f6feb3bf9d3179c62561b5a664fb930bc2d59935abc19867a",
+  "training_script_sha256": "30eb6fa9c40d20f501b88f3d4bd3f3c0afaafc5c9e21b51bb0950a59f7b02323",
+  "source_commit": "c3560b74ad1b996240ea00ac10e0ecb4547284dc",
+  "source_tree_dirty": true,
+  "dependency_lock_sha256": "3e97352a930b2e57def1f9549d3aa38baa0d5acb8960613ebd625798672d9e66",
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "split_id_digests": {
+    "train": "0f42a6a6acaa759313dac5536b63ede7566537e487040fbd4f895195a3fcabc7",
+    "validation": "45c0a547bef98dbfb084686fd6631adc5e36151b20822776ec4c68c25d4633c4",
+    "test": "70e5cb55439be57fefdd01463cd93e55b124255feff677db70f95a09dbe936a3"
+  },
+  "evaluation_results": {
+    "evidence_class": "SYNTHETIC_SIMULATION_ONLY \u2014 NOT REAL-WORLD VALIDATION",
+    "selected_model": "Logistic Regression",
+    "fatigue": {
+      "roc_auc": 0.680513986976827,
+      "pr_auc": 0.3731391038296712,
+      "accuracy": 0.7015760040671073,
+      "precision": 0.35443037974683544,
+      "recall": 0.5227272727272727,
+      "f1": 0.4224335847818957
+    },
+    "fatigue_candidates": {
+      "Logistic Regression": {
+        "roc_auc": 0.680513986976827,
+        "pr_auc": 0.3731391038296712,
+        "accuracy": 0.7015760040671073,
+        "precision": 0.35443037974683544,
+        "recall": 0.5227272727272727,
+        "f1": 0.4224335847818957
+      },
+      "Decision Tree": {
+        "roc_auc": 0.6171352809216913,
+        "pr_auc": 0.2945372100327681,
+        "accuracy": 0.46737841043890865,
+        "precision": 0.24567474048442905,
+        "recall": 0.7491883116883117,
+        "f1": 0.3700140308679094
+      },
+      "Random Forest": {
+        "roc_auc": 0.6715702909213297,
+        "pr_auc": 0.3642441481662211,
+        "accuracy": 0.6236231147263176,
+        "precision": 0.3075126508369015,
+        "recall": 0.6412337662337663,
+        "f1": 0.4156800841883715
+      },
+      "CatBoost": {
+        "roc_auc": 0.6785980270532637,
+        "pr_auc": 0.3721623126804625,
+        "accuracy": 0.6693780715133029,
+        "precision": 0.3292161520190024,
+        "recall": 0.5625,
+        "f1": 0.4153431225651783
+      }
+    },
+    "recommender": {
+      "accuracy": 0.47008981528554483,
+      "macro_f1": 0.4278861748568503
+    }
+  },
+  "feature_schema_version": "1.0.0",
+  "model_type": "Logistic Regression",
+  "threshold": 0.24,
+  "random_seed": 42,
+  "trained_at": "2026-12-24T09:28:12+00:00",
+  "python_version": "3.12.3",
+  "evidence_class": "SYNTHETIC_SIMULATION_ONLY \u2014 NOT REAL-WORLD VALIDATION",
+  "signature_status": "UNSIGNED \u2014 managed signing key and release approval required"
+}
