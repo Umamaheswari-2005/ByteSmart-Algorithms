@@ -1,0 +1,99 @@
+{
+  "dataset_name": "Open University Learning Analytics Dataset (OULAD), derived point-in-time snapshots",
+  "authors_or_provider": "Kuzilek et al.; OULAD R package maintained by dataset authors",
+  "source_reference": "https://github.com/jakubkuzilek/oulad",
+  "source_release": null,
+  "license": "CC-BY 4.0 (per OULAD dataset documentation)",
+  "source_archive_sha256": null,
+  "source_archive_status": "NOT VERIFIED; archive and acquisition record are unavailable",
+  "acquired_at": null,
+  "local_source_tables": [
+    {
+      "table": "assessments",
+      "file": "assessment.rda",
+      "sha256": "21e7385afb2d488411d0cf4e14300f218e68ae63c958c395b7d92a7b42bc8212",
+      "size_bytes": 1233
+    },
+    {
+      "table": "courses",
+      "file": "course.rda",
+      "sha256": "0b8748bea354e990f1c4e0939fcb7bc8b4e2c2610c18b7568d4503dfd0f8d8bd",
+      "size_bytes": 291
+    },
+    {
+      "table": "studentAssessment",
+      "file": "student_assessment.rda",
+      "sha256": "fb979fb6e30350e0ea179c634d44c85ba7847f747520411c8e4a81c5fa05bd6d",
+      "size_bytes": 366540
+    },
+    {
+      "table": "studentInfo",
+      "file": "student.rda",
+      "sha256": "235843f6c660e0de46d937a2edf16a96cb350cba7f473f697d6202d214b68d41",
+      "size_bytes": 164220
+    },
+    {
+      "table": "studentRegistration",
+      "file": "student_registration.rda",
+      "sha256": "8391da186b161a3208f4ec8c01c4dba1a0ea10738268138c8127cd1f79084d78",
+      "size_bytes": 137967
+    },
+    {
+      "table": "studentVle",
+      "file": "student_vle.rda",
+      "sha256": "2a7e83af477f347e4f46156fc8e81c4b1cda88c5f0c49e6f3bf13363354bbe3a",
+      "size_bytes": 15712131
+    },
+    {
+      "table": "vle",
+      "file": "vle.rda",
+      "sha256": "040d0f2969edffaccf2b17dcdb34c84be8357e08fd9ba73cffe206c8630d91e5",
+      "size_bytes": 15132
+    }
+  ],
+  "generated_at_utc": "2026-12-24T14:31:40.475751+00:00",
+  "generated_dataset_path": "data/motivation-and-engagement-scoring-dataset.csv",
+  "generated_dataset_sha256": "95a54e55c7e67d794077e0c556f04636407a4a6c58237d1609948ae0dcd8b562",
+  "generated_dataset_size_bytes": 30535269,
+  "preprocessing_script": "motivation-and-engagement-scoring-dataset-preprocessing.py",
+  "preprocessing_version": "2.2.0",
+  "schema_version": "2.0.0",
+  "transformations": [
+    "join OULAD enrollment, student, course, VLE, assessment and submission tables",
+    "exclude unplaceable or contradictory enrollment outcomes with counts recorded",
+    "generate 14-day activity windows and a 28-day target at fixed snapshots",
+    "apply a 14-day score availability lag"
+  ],
+  "quality_and_exclusions": {
+    "raw_row_counts": {
+      "assessments": 206,
+      "courses": 22,
+      "studentAssessment": 173912,
+      "studentInfo": 32593,
+      "studentRegistration": 32593,
+      "studentVle": 10655280,
+      "vle": 6364
+    },
+    "enrollments_before_label_date_filter": 32593,
+    "enrollments_after_label_date_filter": 32446,
+    "enrollment_exclusion_counts": {
+      "withdrawal_missing_unregistration_date": 93,
+      "nonwithdrawal_has_unregistration_date": 9,
+      "missing_registration_date": 45
+    },
+    "exact_duplicate_rows_detected_and_preserved": {
+      "assessments": 0,
+      "courses": 0,
+      "studentAssessment": 0,
+      "studentInfo": 0,
+      "studentRegistration": 0,
+      "studentVle": 787170,
+      "vle": 0
+    },
+    "student_vle_key_duplicate_rows_detected_and_preserved": 2195960,
+    "clickstream_rows_after_enrollment_join": 10649039,
+    "assessment_schedule_rows_after_exam_or_missing_deadline_filter": 182,
+    "submission_rows_after_assessment_and_enrollment_join": 168886
+  },
+  "lineage_status": "LOCAL_SOURCE_TABLE_HASHES_RECORDED; SOURCE_ARCHIVE_AND_ACQUISITION_UNVERIFIED"
+}

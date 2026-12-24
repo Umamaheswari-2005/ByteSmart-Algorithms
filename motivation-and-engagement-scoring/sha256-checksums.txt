@@ -1,8 +1,11 @@
+144b9a120b36958e9e4ba53ab0170041996b396cb1e9ed5075918cee55b74ffa  ./README.md
 de41e1194cd2bac5e376427c517023f9d35c7245b4dab9a57c62f48e9513f2e2  ./pyproject.toml
-9086071195f47d41f0173937f60e78513b334c95475c3bb53092777b5a1803ad  ./model/motivation-and-engagement-scoring-model.pkl
-d51fe6918b77aa543b90421375ed8b1d8bfcc5295fe39dc13d0faf32e654d61c  ./model/motivation-and-engagement-scoring-test.py
-9c43e36fbc5ef16d657f4399fefcd039721cff960ec55ae356201a62b910923f  ./model/motivation-and-engagement-scoring-train.py
-1da6c572e5b4ada82cfa41239354a0e4877b7900ed398b327a7cd6d036d09cb1  ./app.py
-f6bba448fa0bdf0c6ea3e4a02255819847ee96b17167cd5a1efc9a491a2368f0  ./uv.lock
+9840d1b344761e1be553a2f2c51f4734fee8439025c67a7d6ad93293040f389f  ./app.py
+c98d628479ba2605c7122bc83b86cd0b9a7a2ae99343ca91550a0e9a9e193ee7  ./model/motivation-and-engagement-scoring-model.pkl
+b22b7e0cb8bf2b084083a3e52fe1c695de2f7b6990f34e687ce05fbb926a029b  ./model/motivation-and-engagement-scoring-test.py
+98d60e2c98c639282d69a15dbe683c3cbdf3256f54eebd19f20bfa09e4b064f5  ./model/motivation-and-engagement-scoring-train.py
 95a54e55c7e67d794077e0c556f04636407a4a6c58237d1609948ae0dcd8b562  ./data/motivation-and-engagement-scoring-dataset.csv
-1b4c943b6ab1f15747ea0027ce2e6cfd53b629db9bc2b89205f1663fc49b8b5b  ./data/motivation-and-engagement-scoring-dataset-preprocessing.py
+5604dfd60146443da3c84d5392cbae816c3e73d7a0ed2aae84d591c26d6149c2  ./data/motivation-and-engagement-scoring-dataset-preprocessing.py
+1ab7388637ed153f511eb39c2066ff3aa375a72f887f697fcb1a73aba2601d17  ./data/intake-manifest.json
+654a39772c388c0099cbbb95e460d6199b3d8d33cb814d5d6337a8b899bfd2f1  ./data/evaluation-manifest.json
+f6bba448fa0bdf0c6ea3e4a02255819847ee96b17167cd5a1efc9a491a2368f0  ./uv.lock

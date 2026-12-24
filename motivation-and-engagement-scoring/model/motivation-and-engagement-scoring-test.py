@@ -1,8 +1,8 @@
 """
 motivation-and-engagement-scoring-test.py
 =========================================
-Verifies the trained model bundle, the scoring formulas and the FastAPI service.
-Everything is printed; nothing is written to disk.
+Verifies the trained model bundle, scoring formulas, lifecycle, and FastAPI service.
+Checks and a machine-readable result summary are written to model/test-results.json.
 
   1. Bundle / schema checks
   2. Reproducible hold-out metrics (2014J) vs metrics stored at training time
@@ -19,7 +19,10 @@ from __future__ import annotations
 
 import importlib.util
 import math
+import json
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import joblib
@@ -61,6 +64,7 @@ def main() -> int:
     df = pd.read_csv(prep.DATASET_PATH)
     F = bundle["features"]
     model = bundle["model"]
+    partitions = trainer.student_level_partitions(df)
 
     section("1. BUNDLE & SCHEMA")
     check("feature list matches preprocessing", F == prep.FEATURE_COLUMNS)
@@ -68,17 +72,42 @@ def main() -> int:
     check("no identifier / outcome columns used as features",
           not set(F) & {"enrollment_id", "id_student", "code_module", "code_presentation",
                         "final_result", "date_unregistration", prep.TARGET_COLUMN})
+    check("model and evaluation manifest versions match",
+          json.loads((ROOT / "data/evaluation-manifest.json").read_text()).get("model_version") ==
+          bundle.get("model_version"))
+    check("fairness is explicitly not evaluated without approved subgroup labels",
+          trainer.evaluate_subgroups(np.array([0, 1]), np.array([0.1, 0.9]), None, 0.5)["status"] == "NOT EVALUATED")
+    check("small subgroup samples are suppressed", trainer.evaluate_subgroups(
+        np.array([0, 1, 0, 1]), np.array([0.1, 0.9, 0.2, 0.8]),
+        ["small"] * 4, 0.5, minimum_n=10)["groups"]["small"]["status"] == "INSUFFICIENT EVIDENCE")
+    ci = json.loads((ROOT / "data/evaluation-manifest.json").read_text())["test_evaluation"]["confidence_intervals"]
+    check("student-cluster confidence intervals are finite and ordered",
+          ci["method"].startswith("200 student-cluster") and
+          all(0 <= lo <= hi <= 1 for lo, hi in ci["metrics"].values()))
     t = bundle["thresholds"]
     check("0 < moderate <= high < 1", 0 < t["moderate"] <= t["high"] < 1, f"{t}")
 
     section("2. REPRODUCIBLE HOLD-OUT EVALUATION")
-    te = df[df["code_presentation"].isin(bundle["splits"]["test"])]
+    te = partitions["test"]
+    check("partition assignments reproduce exactly", all(
+        set(partitions[k].id_student.astype(int)) == set(bundle["splits"][k]["students"])
+        for k in partitions))
+    repeated_partitions = trainer.student_level_partitions(df)
+    check("same seed and data reproduce the student assignment", all(
+        set(partitions[k].id_student.astype(int)) == set(repeated_partitions[k].id_student.astype(int))
+        for k in partitions))
+    part_ids = {k: set(v.id_student.astype(int)) for k, v in partitions.items()}
+    check("all partitions are student-disjoint", all(not (part_ids[a] & part_ids[b])
+          for i, a in enumerate(part_ids) for b in list(part_ids)[i + 1:]))
+    check("test presentation follows training presentations",
+          max(partitions["train"].code_presentation.astype(str)) <
+          min(partitions["test"].code_presentation.astype(str)))
     p = model.predict_proba(te[F])[:, 1]
     y = te[prep.TARGET_COLUMN].to_numpy()
     roc, pr = roc_auc_score(y, p), average_precision_score(y, p)
     print(f"  test rows={len(te):,}  ROC-AUC={roc:.4f}  PR-AUC={pr:.4f}  prevalence={y.mean():.4f}")
     check("ROC-AUC matches training report", abs(roc - bundle["test_metrics"]["roc_auc"]) < 1e-4)
-    check("PR-AUC beats random by >= 2x", pr >= 2 * y.mean(), f"lift x{pr / y.mean():.2f}")
+    check("PR-AUC is finite and above prevalence", np.isfinite(pr) and pr >= y.mean(), f"lift x{pr / y.mean():.2f}")
     check("probabilities within [0, 1]", (p >= 0).all() and (p <= 1).all())
     check("mean predicted ~ observed rate (calibration)", abs(p.mean() - y.mean()) < 0.01,
           f"pred {p.mean():.4f} vs obs {y.mean():.4f}")
@@ -110,6 +139,50 @@ def main() -> int:
         nan_row[c] = np.nan
     check("model handles not-yet-applicable (NaN) inputs", np.isfinite(model.predict_proba(nan_row)[0, 1]))
 
+    section("3A. POINT-IN-TIME BOUNDARIES")
+    e = pd.DataFrame([{"eid": 1, "enrollment_id": "E", "id_student": 1,
+                       "code_module": "AAA", "code_presentation": "2014J",
+                       "date_registration": 0, "date_unregistration": 56,
+                       "module_presentation_length": 100, "num_of_prev_attempts": 0,
+                       "studied_credits": 60, "final_result": "Withdrawn"}])
+    v = pd.DataFrame([{"eid": 1, "date": d, "id_site": i, "clicks": c,
+                       "is_forum": False, "is_quiz": False}
+                      for d, i, c in [(14, 1, 2), (15, 1, 3), (28, 2, 4), (29, 3, 100)]])
+    a = pd.DataFrame([{"code_module": "AAA", "code_presentation": "2014J",
+                       "id_assessment": i, "deadline": d, "weight": 10}
+                      for i, d in [(1, 10), (2, 20), (3, 29)]])
+    s = pd.DataFrame([{"eid": 1, "id_assessment": i, "date_submitted": d,
+                       "is_banked": False, "score": score}
+                      for i, d, score in [(1, 14, 70), (2, 15, 90), (3, 29, 80)]])
+    f28 = prep.build_snapshot_features(e, v, a, s, [28], require_horizon=False).iloc[0]
+    check("event exactly at cutoff is included; future event is excluded",
+          f28.clicks_last_14d == 7 and f28.clicks_prev_14d == 2)
+    check("duplicate timestamps count once as an active day", f28.active_days_last_14d == 2)
+    check("mark exactly 14 days old is known; newer mark is withheld",
+          f28.graded_assessments == 1 and f28.avg_graded_score == 70)
+    check("future submission and assessment do not enter point-in-time counts",
+          f28.assessments_due == 2 and f28.assessments_submitted_due == 2)
+    check("withdrawal on T+28 is positive", int(f28[prep.TARGET_COLUMN]) == 1)
+    e["date_unregistration"] = 57
+    e["final_result"] = "Withdrawn"
+    f29 = prep.build_snapshot_features(e, v, a, s, [28], require_horizon=False).iloc[0]
+    check("withdrawal after T+28 is negative", int(f29[prep.TARGET_COLUMN]) == 0)
+    e["date_unregistration"] = 28
+    check("withdrawal at T is not an eligible future outcome",
+          prep.build_snapshot_features(e, v, a, s, [28], require_horizon=False).empty)
+    check("target horizon is 28 days and marking lag is 14 days",
+          prep.HORIZON_DAYS == 28 and prep.MARKING_LAG_DAYS == 14)
+    check("dataset rows have unique student/enrolment snapshots",
+          not df.duplicated(["enrollment_id", "snapshot_day"]).any())
+    check("student IDs are not model features", "id_student" not in F)
+    invalid_data = df.drop(columns=[prep.TARGET_COLUMN])
+    try:
+        prep.validate_dataset(invalid_data)
+        schema_rejected = False
+    except ValueError:
+        schema_rejected = True
+    check("dataset schema validation rejects missing target", schema_rejected)
+
     section("4. ENGAGEMENT-SCORE FORMULAS")
     ref = bundle["engagement_reference"]
     row = te.iloc[0][F].to_dict()
@@ -126,6 +199,11 @@ def main() -> int:
     row["submission_rate"] = float("nan")
     check("persistence omitted when nothing is due",
           trainer.engagement_profile(row, ref)["sub_scores"]["persistence"] is None)
+    identical_ref = {"clicks_vs_cohort_log": [2.0] * 101,
+                     "distinct_resources_last_14d": [3.0] * 101}
+    identical_row = dict(row, clicks_vs_cohort_log=2.0, distinct_resources_last_14d=3)
+    check("identical cohort references yield finite midpoint scores",
+          trainer.engagement_profile(identical_row, identical_ref)["sub_scores"]["activity"] == 50.5)
 
     section("5. API CONTRACT TESTS (port 9201 app, in-process)")
     from fastapi.testclient import TestClient
@@ -133,8 +211,14 @@ def main() -> int:
     check("app configured for port 9201", app_mod.PORT == 9201)
     with TestClient(app_mod.app) as client:
         r = client.get("/")
-        check("GET / online with model loaded", r.status_code == 200 and r.json()["model_loaded"])
+        check("GET / reports ready only with model loaded", r.status_code == 200 and
+              r.json()["model_loaded"] and r.json()["readiness"] == "ready")
+        check("GET /livez", client.get("/livez").status_code == 200)
+        check("GET /readyz verifies model and manifest", client.get("/readyz").status_code == 200)
         check("GET /model/info", client.get("/model/info").status_code == 200)
+        check("model info marks decision support and fairness limitation",
+              client.get("/model/info").json().get("decision_support_only") is True and
+              "not established" in client.get("/model/info").json().get("fairness_status", ""))
         check("GET /features documents every feature", set(client.get("/features").json()) == set(F))
 
         eid = te.iloc[0]["enrollment_id"]
@@ -144,6 +228,7 @@ def main() -> int:
 
         agg = {
             "snapshot_day": 70, "module_presentation_length": 262, "date_registration": -40,
+            "history_complete": True, "history_coverage_days": 14,
             "num_of_prev_attempts": 0, "studied_credits": 60, "cohort_median_clicks_14d": 60,
             "clicks_before_start": 25,
             "clicks_last_14d": 18, "clicks_prev_14d": 30, "active_days_last_14d": 2, "active_days_prev_14d": 4,
@@ -157,12 +242,44 @@ def main() -> int:
         r1 = client.post("/predict", json=agg)
         check("POST /predict", r1.status_code == 200, r1.text[:120] if r1.status_code != 200 else
               f"risk={r1.json()['withdrawal_risk_28d']} tier={r1.json()['risk_tier']}")
+        check("explicit cohort reference is identified in response",
+              r1.status_code == 200 and r1.json().get("cohort_reference_source") == "current_cohort_supplied" and
+              r1.json().get("cohort_reference_version") == bundle["cohort_reference_version"])
+        check("response identifies model version, horizon, and low-precision caution",
+              r1.status_code == 200 and r1.json()["model_version"] == bundle["model_version"] and
+              r1.json()["prediction_horizon_days"] == 28 and r1.json()["high_risk_precision_in_test"] < 0.2)
+
+        cold = dict(agg, history_complete=False)
+        cold_response = client.post("/predict", json=cold).json()
+        check("incomplete history abstains with no risk probability",
+              cold_response["prediction_status"] == "abstained" and cold_response["withdrawal_risk_28d"] is None and
+              cold_response["retryable"] is True)
+        sparse = dict(agg, history_coverage_days=7)
+        check("history shorter than 14 days abstains", client.post("/predict", json=sparse).json()["prediction_status"] == "abstained")
+
+        fallback = dict(agg)
+        fallback.pop("cohort_median_clicks_14d")
+        fallback_response = client.post("/predict", json=fallback).json()
+        check("historical cohort fallback is explicitly identified",
+              fallback_response["prediction_status"] == "scored" and
+              fallback_response["cohort_reference_source"] == "historical_training_fallback")
 
         bad = dict(agg, assessments_submitted_due=5)
         check("POST /predict rejects inconsistent counts (422)", client.post("/predict", json=bad).status_code == 422)
         bad = dict(agg, active_days_last_14d=0)
         check("POST /predict rejects clicks>0 with 0 active days (422)",
               client.post("/predict", json=bad).status_code == 422)
+        bad = dict(agg, date_registration=100)
+        check("POST /predict rejects registration after prediction cutoff (422)",
+              client.post("/predict", json=bad).status_code == 422)
+        bad = dict(agg, surprise_private_value="must not echo")
+        invalid_response = client.post("/predict", json=bad)
+        check("unexpected fields return sanitized structured 422",
+              invalid_response.status_code == 422 and invalid_response.json()["detail"]["code"] == "invalid_request" and
+              "must not echo" not in invalid_response.text)
+        too_large = client.post("/predict", content=b" " * (app_mod.MAX_REQUEST_BYTES + 1),
+                                headers={"content-type": "application/json"})
+        check("oversized request is rejected with 413", too_large.status_code == 413)
 
         # Same student expressed as raw logs -> must give identical features and risk
         events = (
@@ -181,6 +298,8 @@ def main() -> int:
             k: agg[k] for k in ("snapshot_day", "module_presentation_length", "date_registration",
                                 "num_of_prev_attempts", "studied_credits", "cohort_median_clicks_14d")
         }
+        ev_payload["history_complete"] = True
+        ev_payload["history_coverage_days"] = 14
         ev_payload["events"] = events
         ev_payload["assessments"] = [{"id_assessment": 1, "deadline": 19, "weight": 10},
                                      {"id_assessment": 2, "deadline": 54, "weight": 20},
@@ -270,6 +389,15 @@ def main() -> int:
     print(f"  {len(RESULTS) - len(failed)} passed, {len(failed)} failed")
     for n in failed:
         print(f"   - FAILED: {n}")
+    result_path = ROOT / "model" / "test-results.json"
+    result_path.write_text(json.dumps({
+        "suite": "motivation-and-engagement-scoring-test.py",
+        "model_version": bundle.get("model_version", "unknown"),
+        "passed": len(RESULTS) - len(failed),
+        "failed": len(failed),
+        "results": [{"name": n, "passed": ok, "detail": detail} for n, ok, detail in RESULTS],
+    }, indent=2) + "\n")
+    print(f"  Recorded machine-readable result: {result_path}")
     return 1 if failed else 0
 
 

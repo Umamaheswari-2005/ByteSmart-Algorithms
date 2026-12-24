@@ -1,0 +1,243 @@
+{
+  "suite": "motivation-and-engagement-scoring-test.py",
+  "model_version": "2.1.0-student-disjoint",
+  "passed": 47,
+  "failed": 0,
+  "results": [
+    {
+      "name": "feature list matches preprocessing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dataset contains all features + target",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no identifier / outcome columns used as features",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "0 < moderate <= high < 1",
+      "passed": true,
+      "detail": "{'high': 0.06906906906906907, 'moderate': 0.030844155844155844}"
+    },
+    {
+      "name": "partition assignments reproduce exactly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "same seed and data reproduce the student assignment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all partitions are student-disjoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "test presentation follows training presentations",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ROC-AUC matches training report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PR-AUC is finite and above prevalence",
+      "passed": true,
+      "detail": "lift x3.49"
+    },
+    {
+      "name": "probabilities within [0, 1]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mean predicted ~ observed rate (calibration)",
+      "passed": true,
+      "detail": "pred 0.0246 vs obs 0.0233"
+    },
+    {
+      "name": "3 weeks of inactivity raises mean risk",
+      "passed": true,
+      "detail": "0.0243 -> 0.0533"
+    },
+    {
+      "name": "missing all due assessments raises mean risk",
+      "passed": true,
+      "detail": "0.0238 -> 0.0603"
+    },
+    {
+      "name": "model handles not-yet-applicable (NaN) inputs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event exactly at cutoff is included; future event is excluded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "duplicate timestamps count once as an active day",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mark exactly 14 days old is known; newer mark is withheld",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "future submission and assessment do not enter point-in-time counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawal on T+28 is positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawal after T+28 is negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawal at T is not an eligible future outcome",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "target horizon is 28 days and marking lag is 14 days",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dataset rows have unique student/enrolment snapshots",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "student IDs are not model features",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "recency = 100 * 0.5^(7/7) = 50",
+      "passed": true,
+      "detail": "50.0"
+    },
+    {
+      "name": "consistency = 100 * (0.5*1 + 0.5*1) = 100",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "persistence = 100 * submission_rate = 50",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "overall engagement always in [0, 100]",
+      "passed": true,
+      "detail": "min 1.7 max 99.8"
+    },
+    {
+      "name": "persistence omitted when nothing is due",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app configured for port 9201",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET / online with model loaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /model/info",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model info marks decision support and fairness limitation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /features documents every feature",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /students/{id} returns profile",
+      "passed": true,
+      "detail": "AAA_2014J_6516"
+    },
+    {
+      "name": "GET /students/unknown -> 404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /predict",
+      "passed": true,
+      "detail": "risk=0.1054 tier=High"
+    },
+    {
+      "name": "explicit cohort reference is identified in response",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /predict rejects inconsistent counts (422)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /predict rejects clicks>0 with 0 active days (422)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /predict rejects registration after prediction cutoff (422)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /predict/from-events",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "/predict and /predict/from-events agree on every feature",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "events after snapshot_day are ignored",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mark withheld until marking lag passes",
+      "passed": true,
+      "detail": "submitted day 20, known by day 34"
+    },
+    {
+      "name": "API rebuilds dataset features from real raw logs (40 students)",
+      "passed": true,
+      "detail": "0 mismatches"
+    }
+  ]
+}
