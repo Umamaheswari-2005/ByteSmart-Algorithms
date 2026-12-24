@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:explainable-learning-path:educational-annotation:v1",
+  "title": "Expert reviewed next topic suitability annotation",
+  "type": "object",
+  "required": ["annotation_id", "context", "proposed_skill_id", "reviewer_id", "reviewer_role", "decision", "reasoning", "reviewed_at", "label_source"],
+  "properties": {
+    "annotation_id": {"type": "string", "minLength": 1},
+    "context": {"type": "object", "required": ["history", "current_skill_id"], "properties": {"history": {"type": "array", "items": {"type": "object"}}, "current_skill_id": {"type": "integer"}, "mastery_estimates": {"type": "object"}, "curriculum_version": {"type": ["string", "null"]}}},
+    "proposed_skill_id": {"type": "integer"},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "reviewer_role": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["approve", "reject"]},
+    "reasoning": {"type": "string", "minLength": 1},
+    "reviewed_at": {"type": "string", "format": "date-time"},
+    "label_source": {"const": "expert_review"},
+    "review_round": {"type": "integer", "minimum": 1},
+    "independent_reviews": {"type": "array", "items": {"type": "object", "required": ["reviewer_id", "decision", "reasoning"]}}
+  },
+  "additionalProperties": false
+}

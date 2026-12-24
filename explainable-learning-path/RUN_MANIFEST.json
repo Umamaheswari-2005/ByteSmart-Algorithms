@@ -1,0 +1,51 @@
+{
+  "algorithm": "Explainable Learning Path",
+  "application_version": "2.1.0",
+  "checksum_file_modified": false,
+  "code_revision": "458f055ec6c4fd274621e17250b626e6e74c7ddb",
+  "configuration_sha256": "43a5cb1c2b55673a7c9b9dd9c32897a5f043d1bdfa0ae74dd37f8982b46ca8a5",
+  "dependency_lock_sha256": "4e94caf5e279e7002a63816d22aacc528fbba311f7e438671b060352249cf8c6",
+  "environment": {
+    "platform": "Linux-7.0.0-1013-oracle-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "scope": "local project virtual environment"
+  },
+  "execution_timestamp": "2026-12-24T08:00:00Z",
+  "harness_report": "HARNESS_RUN_REPORT.txt",
+  "manifest_sha256": "a92a6609e0dcb20550bd6db00617f7a26cceff3bc16ddc30e38f0b53ba139b3b",
+  "model_evaluation_report": "MODEL_EVALUATION_REPORT.json",
+  "model_sha256": "8cca3ebd49c6d3eec1d60473913eb952fd2243c2ea3430773535c9d3b1855836",
+  "model_version": "2.0.0",
+  "production_validation_report": "PRODUCTION_VALIDATION_REPORT.json",
+  "readiness": "NOT_PRODUCTION_READY",
+  "scope_note": "Project structure preserved; existing checksum file was not modified. Issue numbering has a source prompt discrepancy: 40 listed issue rows (IDs 1-6, 8-41), despite a stated total of 45.",
+  "security_scan_report": "SECURITY_SCAN_REPORT.json",
+  "test_execution_report": "TEST_EXECUTION_REPORT.json",
+  "test_summary": {
+    "dependency_scan": "unresolved runtime and optional-extra findings",
+    "existing_harness": {
+      "failed": 0,
+      "passed": 5
+    },
+    "integration_security": {
+      "failed": 0,
+      "passed": 21
+    },
+    "performance": "measured local only; no SLO acceptance",
+    "source_scan": {
+      "bandit_findings": 9,
+      "severity_counts": {
+        "LOW_B403": 2,
+        "LOW_B404": 1,
+        "LOW_B603": 2,
+        "MEDIUM_B301": 1,
+        "MEDIUM_B310": 3
+      }
+    },
+    "unit": {
+      "failed": 0,
+      "passed": 24
+    }
+  },
+  "working_tree_changes_present": true
+}

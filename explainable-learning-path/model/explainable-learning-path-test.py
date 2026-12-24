@@ -8,7 +8,6 @@ Everything is printed to the terminal; nothing is written to disk.
 
 Run:  python model/explainable-learning-path-test.py
 """
-import pickle
 import sys
 import textwrap
 from pathlib import Path
@@ -80,8 +79,7 @@ def wrap(text, indent="    "):
 def main():
     if not MODEL_FILE.exists():
         raise SystemExit(f"Model not found: {MODEL_FILE}\nRun model/explainable-learning-path-train.py first.")
-    with open(MODEL_FILE, "rb") as fh:
-        bundle = pickle.load(fh)
+    bundle = service.load_bundle(MODEL_FILE)
 
     m = bundle["metrics"]
     print("=" * 100)

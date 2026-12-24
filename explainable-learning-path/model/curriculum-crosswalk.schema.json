@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:explainable-learning-path:curriculum-crosswalk:v1",
+  "title": "Approved curriculum skill crosswalk and prerequisites",
+  "type": "object",
+  "required": ["skill_id", "curriculum_topic", "curriculum_source", "curriculum_version", "approval_status"],
+  "properties": {
+    "skill_id": {"type": "integer"},
+    "curriculum_topic": {"type": "string", "minLength": 1},
+    "curriculum_source": {"type": "string", "minLength": 1},
+    "curriculum_version": {"type": "string", "minLength": 1},
+    "prerequisites": {"type": "array", "items": {"type": "object", "required": ["skill_id", "source", "verification_status"], "properties": {"skill_id": {"type": "integer"}, "source": {"type": "string"}, "verification_status": {"enum": ["pending", "approved", "rejected"]}, "evidence": {"type": "string"}}}},
+    "approval_status": {"enum": ["pending", "approved", "rejected"]},
+    "reviewer_id": {"type": ["string", "null"]},
+    "reviewed_at": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "additionalProperties": false
+}

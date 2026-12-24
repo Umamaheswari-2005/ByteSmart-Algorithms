@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:explainable-learning-path:independent-mastery-assessment:v1",
+  "title": "Independent mastery assessment record",
+  "type": "object",
+  "required": ["student_id", "skill_id", "assessment_id", "assessed_at", "mastery", "assessment_source", "independent_of_model_features"],
+  "properties": {
+    "student_id": {"type": "string", "minLength": 1},
+    "skill_id": {"type": "integer"},
+    "assessment_id": {"type": "string", "minLength": 1},
+    "assessed_at": {"type": "string", "format": "date-time"},
+    "mastery": {"type": "number", "minimum": 0, "maximum": 1},
+    "assessment_source": {"type": "string", "minLength": 1},
+    "independent_of_model_features": {"const": true},
+    "curriculum_version": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

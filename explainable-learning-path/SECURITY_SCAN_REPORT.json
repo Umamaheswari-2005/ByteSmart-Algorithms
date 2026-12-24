@@ -1,0 +1,145 @@
+{
+  "dependency_audit": {
+    "all_extras_scope": {
+      "known_vulnerabilities": [
+        {
+          "assessment": "Same unresolved dependency finding as runtime.",
+          "fix_versions": [],
+          "id": "CVE-2026-92786",
+          "package": "lightgbm",
+          "version": "4.7.0"
+        },
+        {
+          "assessment": "ImageMath signed-int division/modulo denial-of-service; only in optional CatBoost training dependency tree, not runtime serving dependency set.",
+          "fix_versions": [],
+          "id": "CVE-2026-137940",
+          "package": "pillow",
+          "version": "13.0.0"
+        }
+      ],
+      "packages_audited": 40,
+      "requirements_file": "/tmp/elp-audit-all-requirements.txt"
+    },
+    "result": "FAIL_UNRESOLVED_KNOWN_VULNERABILITIES",
+    "runtime_scope": {
+      "known_vulnerabilities": [
+        {
+          "assessment": "Text-model parsing plus SHAP feature-contribution issue; this service loads a hash-verified pickle and does not parse LightGBM text models or invoke SHAP. Package remains in runtime due to existing model architecture; no fix version was published at scan time.",
+          "fix_versions": [],
+          "id": "CVE-2026-92786",
+          "package": "lightgbm",
+          "version": "4.7.0"
+        }
+      ],
+      "packages_audited": 30,
+      "requirements_file": "/tmp/elp-audit-requirements.txt"
+    },
+    "tool": "pip-audit 2.10.1"
+  },
+  "generated_at": "2026-12-24T08:00:00Z",
+  "overall": "FAIL",
+  "secrets_scan": "No dedicated secrets scanner executed; source and staged changes were manually inspected for committed credentials.",
+  "source_scan": {
+    "findings": [
+      {
+        "assessment": "Pickle use is limited to hash-verified trusted artifact bytes.",
+        "confidence": "HIGH",
+        "description": "Consider possible security implications associated with pickle module.",
+        "file": "./app.py",
+        "line": 28,
+        "severity": "LOW",
+        "test_id": "B403"
+      },
+      {
+        "assessment": "Pickle use is limited to hash-verified trusted artifact bytes.",
+        "confidence": "HIGH",
+        "description": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+        "file": "./app.py",
+        "line": 1003,
+        "severity": "MEDIUM",
+        "test_id": "B301"
+      },
+      {
+        "assessment": "Pickle use is limited to hash-verified trusted artifact bytes.",
+        "confidence": "HIGH",
+        "description": "Consider possible security implications associated with pickle module.",
+        "file": "./model/explainable-learning-path-train.py",
+        "line": 18,
+        "severity": "LOW",
+        "test_id": "B403"
+      },
+      {
+        "assessment": "Test-only local subprocess/HTTP calls in production_validation.py, fixed localhost URLs and argument arrays.",
+        "confidence": "HIGH",
+        "description": "Consider possible security implications associated with the subprocess module.",
+        "file": "./model/production_validation.py",
+        "line": 17,
+        "severity": "LOW",
+        "test_id": "B404"
+      },
+      {
+        "assessment": "Test-only local subprocess/HTTP calls in production_validation.py, fixed localhost URLs and argument arrays.",
+        "confidence": "HIGH",
+        "description": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+        "file": "./model/production_validation.py",
+        "line": 34,
+        "severity": "MEDIUM",
+        "test_id": "B310"
+      },
+      {
+        "assessment": "Test-only local subprocess/HTTP calls in production_validation.py, fixed localhost URLs and argument arrays.",
+        "confidence": "HIGH",
+        "description": "subprocess call - check for execution of untrusted input.",
+        "file": "./model/production_validation.py",
+        "line": 57,
+        "severity": "LOW",
+        "test_id": "B603"
+      },
+      {
+        "assessment": "Test-only local subprocess/HTTP calls in production_validation.py, fixed localhost URLs and argument arrays.",
+        "confidence": "HIGH",
+        "description": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+        "file": "./model/production_validation.py",
+        "line": 120,
+        "severity": "MEDIUM",
+        "test_id": "B310"
+      },
+      {
+        "assessment": "Test-only local subprocess/HTTP calls in production_validation.py, fixed localhost URLs and argument arrays.",
+        "confidence": "HIGH",
+        "description": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+        "file": "./model/production_validation.py",
+        "line": 130,
+        "severity": "MEDIUM",
+        "test_id": "B310"
+      },
+      {
+        "assessment": "Test-only local subprocess/HTTP calls in production_validation.py, fixed localhost URLs and argument arrays.",
+        "confidence": "HIGH",
+        "description": "subprocess call - check for execution of untrusted input.",
+        "file": "./model/production_validation.py",
+        "line": 156,
+        "severity": "LOW",
+        "test_id": "B603"
+      }
+    ],
+    "findings_total": 9,
+    "scope": [
+      "app.py",
+      "sequencer.py",
+      "model/evaluation_tools.py",
+      "model/production_validation.py",
+      "model/evaluate_existing_model.py",
+      "model/explainable-learning-path-train.py",
+      "model/explainable-learning-path-test.py"
+    ],
+    "severity_counts": {
+      "LOW_B403": 2,
+      "LOW_B404": 1,
+      "LOW_B603": 2,
+      "MEDIUM_B301": 1,
+      "MEDIUM_B310": 3
+    },
+    "tool": "Bandit 1.9.4"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "algorithm": "Explainable Learning Path",
+  "architecture": [
+    "Bayesian Knowledge Tracing",
+    "LightGBM multiclass classifier",
+    "feed-forward MLP over a fixed sequence window",
+    "validation-selected probability ensemble",
+    "inferred historical transition graph",
+    "template-based counterfactual explanations"
+  ],
+  "data_sources": [
+    "ASSISTments 2009-2010 Skill Builder dataset in data/skill_builder_data.csv and its cleaned derivative"
+  ],
+  "deployment_requirements": [
+    "Externally pinned model SHA-256",
+    "Read-only model and manifest",
+    "API and reviewer secrets of at least 32 characters",
+    "TLS-terminating trusted ingress",
+    "Persistent protected review store",
+    "Trusted reviewer identity gateway",
+    "External metrics collector and alert manager",
+    "Address runtime LightGBM vulnerability or document a formally accepted mitigation"
+  ],
+  "evidence_gaps": [
+    "No expert-approved next-topic labels",
+    "No independent mastery assessment dataset",
+    "No approved curriculum crosswalk",
+    "No valid fairness cohort data or stakeholder thresholds",
+    "No external institutional validation",
+    "Production authentication and protected artifact pinning require deployment configuration",
+    "Dependency scan found unresolved runtime vulnerability",
+    "No production identity/TLS/storage/monitoring integration was provisioned or tested",
+    "No agreed performance SLO or deployment-scale load environment"
+  ],
+  "existing_validation_evidence": {
+    "bkt_response_auc": 0.715,
+    "external_institution_validation": "pending",
+    "fairness_validation": "pending",
+    "independent_mastery_assessment": "pending",
+    "independent_suitability_validation": "pending",
+    "known_class_held_out_student_top1": 0.653,
+    "source": "Metrics embedded in the existing checked-in model and recorded in the harness output",
+    "unseen_class_top1": 0.22
+  },
+  "features": [
+    "current and prior skill IDs",
+    "response accuracy and streak",
+    "attempt and hint summaries",
+    "response time summary",
+    "BKT mastery estimates",
+    "learning history summaries",
+    "recent sequence window"
+  ],
+  "intended_decisions": [
+    "review a model-generated topic suggestion with a human educator"
+  ],
+  "intended_users": [
+    "students",
+    "educators",
+    "application integrators"
+  ],
+  "known_risks": [
+    "Curriculum and institution shift",
+    "Misinterpretation of BKT confidence as verified mastery",
+    "Historical course-order bias",
+    "Uncalibrated confidence under distribution shift",
+    "Artifact and API deployment misconfiguration",
+    "Unresolved runtime LightGBM CVE-2026-92786 with no published fix at audit time",
+    "Optional CatBoost training extra includes Pillow CVE-2026-137940 with no published fix",
+    "Single-process local load test is not representative of deployment SLOs"
+  ],
+  "limitations": [
+    "Historical transitions do not establish educational suitability.",
+    "The unseen-class score indicates substantial class/curriculum transfer limitations.",
+    "Inferred prerequisites are not expert verified and therefore do not automatically block candidates.",
+    "Optional missing attempts, hints, and response times use compatibility defaults in legacy model inputs; missingness is now surfaced but the model must be retrained to learn missingness explicitly.",
+    "The current dataset does not include approved demographic evaluation fields or external assessment labels."
+  ],
+  "production_readiness": "NOT_PRODUCTION_READY",
+  "purpose": "Estimate learner knowledge with Bayesian Knowledge Tracing and rank likely next topics from historical learning sequences using a LightGBM and feed-forward MLP ensemble, with evidence-oriented explanations.",
+  "recommendation_semantics": {
+    "historical_next_topic": "The model estimates the topic that similar histories were followed by in the source data.",
+    "mastery": "A BKT estimate and next-response prediction; not an independent assessment of actual mastery.",
+    "pedagogical_suitability": "Unvalidated. No independent expert suitability labels are present."
+  },
+  "version": "2.1.0"
+}

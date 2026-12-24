@@ -21,20 +21,36 @@ Docs: http://localhost:9115/docs
 from __future__ import annotations
 
 import math
+import hashlib
+import json
+import logging
+import os
 import pickle
+import secrets
+import stat
+import threading
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field, field_validator, model_validator
+from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, Field, FiniteFloat, StrictInt, field_validator, model_validator
 
 import sequencer
+from model.evaluation_tools import (DuplicateReviewError, append_review_record,
+                                    create_review_record, read_review_history)
 
 BASE_DIR = Path(__file__).resolve().parent
+APP_VERSION = "2.1.0"
+SUPPORTED_MODEL_VERSIONS = {"2.0.0", "2.1.0"}
+logger = logging.getLogger("explainable_learning_path")
 MODEL_PATH = BASE_DIR / "model" / "explainable-learning-path-model.pkl"
+MODEL_MANIFEST_PATH = BASE_DIR / "model" / "model-manifest.json"
 
 # ----------------------------------------------------------------------------
 # Constants shared by training and serving
@@ -65,7 +81,8 @@ FEATURE_SCALE = {"cur_n_responses": 100.0, "cur_streak": 10.0, "cur_avg_attempts
                  "cur_avg_hints": 10.0, "cur_log_median_time": 6.5,
                  "cur_log_total_opportunities": 6.3, "n_assignments_so_far": 100.0,
                  "n_skills_so_far": 50.0, "n_mastered_skills": 50.0}
-assert len(STEP_FEATURES) + 1 == sequencer.STEP_CHANNELS and len(CONTEXT_FEATURES) == sequencer.CTX_DIM
+if len(STEP_FEATURES) + 1 != sequencer.STEP_CHANNELS or len(CONTEXT_FEATURES) != sequencer.CTX_DIM:
+    raise RuntimeError("Sequence feature layout does not match the sequencer contract")
 
 # --- explainability: learner factors the model decision is attributed to -------
 # "tab" lists the tabular features that belong to the factor; the same values are neutralised in
@@ -92,6 +109,10 @@ MIN_NOTABLE_EFFECT = 0.02     # factors that move the probability by < 2 percent
 def bkt_step(p_known: float, correct: int, params: dict) -> float:
     """Update P(known) after one response, then apply the learning transition."""
     s, g, l = params["p_slip"], params["p_guess"], params["p_learn"]
+    if not (0.0 <= p_known <= 1.0 and 0.0 <= s < 1.0 and 0.0 <= g < 1.0 and 0.0 <= l <= 1.0):
+        raise ValueError("BKT probabilities must be finite and in their valid ranges")
+    if correct not in (0, 1):
+        raise ValueError("correct must be 0 or 1")
     if correct:
         num = p_known * (1.0 - s)
         den = num + (1.0 - p_known) * g
@@ -99,11 +120,14 @@ def bkt_step(p_known: float, correct: int, params: dict) -> float:
         num = p_known * s
         den = num + (1.0 - p_known) * (1.0 - g)
     posterior = num / den if den > 0 else p_known
-    return posterior + (1.0 - posterior) * l
+    return float(np.clip(posterior + (1.0 - posterior) * l, 0.0, 1.0))
 
 
 def bkt_p_correct(p_known: float, params: dict) -> float:
-    return p_known * (1.0 - params["p_slip"]) + (1.0 - p_known) * params["p_guess"]
+    value = p_known * (1.0 - params["p_slip"]) + (1.0 - p_known) * params["p_guess"]
+    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+        raise ValueError("BKT response probability is invalid")
+    return float(value)
 
 
 # ----------------------------------------------------------------------------
@@ -141,7 +165,7 @@ class LearnerState:
         """Current P(known); never-practised skills fall back to the skill prior."""
         return self.mastery.get(skill_id, self.params(skill_id)["p_init"])
 
-    def update(self, skill_id, responses, attempts, hints, times) -> dict:
+    def update(self, skill_id, responses, attempts, hints, times, missing=None) -> dict:
         params = self.params(skill_id)
         m = self.mastery.get(skill_id, params["p_init"])
         for r in responses:
@@ -167,7 +191,23 @@ class LearnerState:
         none = self.none_code
         prev = self.skill_index.get(self.trail[-2], none) if len(self.trail) >= 2 else none
         prev2 = self.skill_index.get(self.trail[-3], none) if len(self.trail) >= 3 else none
-        times_c = np.clip(np.asarray(times, dtype=float), 0.5, 600.0)
+        resp_array = np.asarray(responses, dtype=float)
+        def _clean(values, fallback, low, high):
+            if values is None:
+                arr = np.asarray(fallback, dtype=float)
+                return arr, True
+            arr = np.asarray(values, dtype=float)
+            if len(arr) != n:
+                raise ValueError("attempt, hint and response-time arrays must match responses")
+            invalid = ~np.isfinite(arr)
+            if invalid.any():
+                arr = arr.copy()
+                arr[invalid] = np.asarray(fallback, dtype=float)[invalid]
+            return np.clip(arr, low, high), bool(invalid.any())
+        attempts_v, attempts_invalid = _clean(attempts, np.where(resp_array == 1, 1.0, 2.0), 1, 10)
+        hints_v, hints_invalid = _clean(hints, np.zeros(n), 0, 10)
+        times_v, times_invalid = _clean(times, np.full(n, 20.0), 0.5, 600.0)
+        times_c = times_v
         mastery_values = list(self.mastery.values())
         feats = {
             "cur_skill": self.skill_index.get(skill_id, none),
@@ -177,8 +217,12 @@ class LearnerState:
             "cur_accuracy": acc,
             "cur_streak": float(min(streak, 10)),
             "cur_completed": float(streak >= 3),
-            "cur_avg_attempts": float(np.clip(attempts, 1, 10).mean()),
-            "cur_avg_hints": float(np.clip(hints, 0, 10).mean()),
+            "cur_avg_attempts": float(attempts_v.mean()),
+            "cur_avg_hints": float(hints_v.mean()),
+            # Missingness indicators are reported for auditing, not fed to legacy models.
+            "attempts_missing": bool((missing or {}).get("attempts", attempts is None) or attempts_invalid),
+            "hints_missing": bool((missing or {}).get("hints", hints is None) or hints_invalid),
+            "response_times_missing": bool((missing or {}).get("response_times_sec", times is None) or times_invalid),
             "cur_log_median_time": float(np.log1p(np.median(times_c))),
             "cur_mastery": m,
             "cur_log_total_opportunities": math.log1p(min(self.opportunities[skill_id], 500)),
@@ -219,7 +263,9 @@ def tabular_proba(bundle: dict, feature_rows: List[dict]) -> np.ndarray:
     frame = pd.DataFrame(feature_rows)[FEATURE_COLUMNS]
     for col in CATEGORICAL_FEATURES:
         frame[col] = frame[col].astype(int)
-    return np.asarray(bundle["model"].predict_proba(frame))
+    model = bundle["model"]
+    raw = np.asarray(model.predict_proba(frame), dtype=float)
+    return align_probabilities(raw, getattr(model, "classes_", None), len(bundle["classes"]))
 
 
 predict_proba = tabular_proba      # backwards-compatible name
@@ -227,17 +273,46 @@ predict_proba = tabular_proba      # backwards-compatible name
 
 def sequence_proba(bundle: dict, nums, skls, ctxs) -> np.ndarray:
     n_codes = len(bundle["skill_index"]) + 1
-    return sequencer.predict_proba(bundle["sequence_net"], n_codes, np.asarray(nums),
-                                   np.asarray(skls), np.asarray(ctxs))
+    model = bundle["sequence_net"]
+    raw = sequencer.predict_proba(model, n_codes, np.asarray(nums), np.asarray(skls), np.asarray(ctxs))
+    return align_probabilities(raw, getattr(model, "classes_", None), len(bundle["classes"]))
+
+
+def align_probabilities(probs: np.ndarray, model_classes, n_classes: int) -> np.ndarray:
+    """Align classifier columns by explicit encoded class IDs and reject malformed outputs."""
+    p = np.asarray(probs, dtype=float)
+    if p.ndim != 2 or not np.isfinite(p).all() or (p < 0).any() or (p > 1.0 + 1e-8).any():
+        raise ValueError("Model returned invalid probabilities")
+    classes = np.arange(p.shape[1]) if model_classes is None else np.asarray(model_classes)
+    if len(classes) != p.shape[1] or len(set(map(int, classes))) != len(classes):
+        raise ValueError("Model class mapping is missing or duplicated")
+    if any(int(c) < 0 or int(c) >= n_classes for c in classes):
+        raise ValueError("Model class mapping contains an unknown class")
+    out = np.zeros((len(p), n_classes), dtype=float)
+    out[:, classes.astype(int)] = p
+    sums = out.sum(axis=1, keepdims=True)
+    if (sums <= 0).any():
+        raise ValueError("Model returned a zero probability row")
+    return out / sums
 
 
 def ensemble_proba(bundle: dict, feature_rows: List[dict], nums, skls, ctxs) -> np.ndarray:
     """Next-topic probabilities = w * neural sequence network + (1 - w) * gradient-boosted trees."""
     tab = tabular_proba(bundle, feature_rows)
     w = float(bundle.get("ensemble_weight", 0.0))
-    if w <= 0.0 or bundle.get("sequence_net") is None:
+    if not math.isfinite(w) or not 0.0 <= w <= 1.0:
+        raise ValueError("Invalid ensemble weight")
+    if w <= 0.0:
         return tab
-    return w * sequence_proba(bundle, nums, skls, ctxs) + (1.0 - w) * tab
+    if bundle.get("sequence_net") is None:
+        raise ValueError("Configured neural model component is unavailable")
+    if bundle.get("model") is None:
+        raise ValueError("Tree model unavailable; ensemble cannot produce a supported prediction")
+    seq = sequence_proba(bundle, nums, skls, ctxs)
+    if seq.shape != tab.shape:
+        raise ValueError("Ensemble components returned incompatible class dimensions")
+    mixed = w * seq + (1.0 - w) * tab
+    return align_probabilities(mixed, np.arange(mixed.shape[1]), mixed.shape[1])
 
 
 def mastery_label(m: float) -> str:
@@ -256,6 +331,8 @@ def unmet_prerequisites(bundle: dict, state: LearnerState, skill_id: int) -> Lis
     """
     unmet = []
     for edge in bundle["prerequisites"].get(skill_id, []):
+        if not edge.get("verified", False):
+            continue
         pre = edge["skill_id"]
         if pre in state.mastery and state.mastery[pre] < PREREQ_READY:
             unmet.append({"skill_id": pre, "mastery": state.mastery[pre], "edge": edge, "observed": True})
@@ -363,6 +440,10 @@ def describe_factor(group: str, v: dict) -> dict:
                             f"{v['streak']} in a row at the end)", "meaning": meaning, "readiness": ready,
                 "caution": "your accuracy suggests more practice would still help"}
     if group == "effort":
+        if not v.get("effort_observed", True):
+            return {"evidence": "attempt, hint and response-time measurements were not supplied",
+                    "meaning": "support-needs evidence is unavailable", "readiness": "neutral",
+                    "caution": "support needs cannot be assessed from missing measurements"}
         h, a = v["avg_hints"], v["avg_attempts"]
         if h < 0.3 and a < 1.3:
             meaning, ready = "you are working independently and fluently", "ready"
@@ -475,7 +556,10 @@ def build_explanations(ctx: dict) -> dict:
         f"Recommended: '{rec}' [{kind}], model confidence {_pct(conf)} "
         f"(renormalised over prerequisite-eligible topics). Next-topic model: {comp}.",
         f"BKT mastery of '{cur}': {m:.3f} ({status}); first-attempt accuracy {correct}/{n}; "
-        f"final streak {streak}; avg hints {ctx['avg_hints']:.2f}; avg attempts {ctx['avg_attempts']:.2f}.",
+        f"final streak {streak}; " +
+        (f"avg hints {ctx['avg_hints']:.2f}; avg attempts {ctx['avg_attempts']:.2f}."
+         if ctx["values"]["effort_observed"] else
+         "attempt, hint and response-time measurements were missing; compatibility imputation was used for model input."),
         f"Learning history: {_plural(ctx['n_assignments'], 'assignment')}, {_plural(ctx['n_skills'], 'skill')} tracked, "
         f"{ctx['n_mastered']} at mastery >= {_pct(MASTERY_THRESHOLD)}; overall accuracy "
         f"{_pct(ctx['overall_accuracy'])}.",
@@ -520,7 +604,7 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
         if ep["skill_id"] not in bundle["skill_index"]:
             raise ValueError(f"Unknown skill_id {ep['skill_id']}")
         feats = state.update(ep["skill_id"], ep["responses"], ep["attempts"],
-                             ep["hints"], ep["response_times_sec"])
+                             ep["hints"], ep["response_times_sec"], ep.get("_missing"))
     last = history[-1]
     cur_id = last["skill_id"]
 
@@ -528,6 +612,8 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
     probs = ensemble_proba(bundle, [feats], seq_num[None], seq_skl[None], seq_ctx[None])[0]
     classes = bundle["classes"]
     class_pos = {int(c): i for i, c in enumerate(classes)}
+    if len(set(map(int, classes))) != len(classes) or len(probs) != len(classes):
+        raise ValueError("Model class vocabulary is invalid")
     candidates = [(int(c), float(p)) for c, p in zip(classes, probs) if int(c) != cur_id]
     candidates.sort(key=lambda t: -t[1])
 
@@ -536,8 +622,14 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
         unmet = unmet_prerequisites(bundle, state, cid)
         (blocked if unmet else eligible).append((cid, p, unmet))
 
+    if not candidates:
+        return abstention("no_suitable_candidate", "No next-topic classes are available for this learner's current topic.",
+                          "Ask an educator to review the learning path or add a validated candidate topic.")
     total_mass = sum(p for _, p, _ in eligible) + sum(p for _, p, _ in blocked)
     mass = sum(p for _, p, _ in eligible)
+    if not eligible or mass <= 0 or not math.isfinite(mass):
+        return abstention("no_suitable_candidate", "No candidate remains after verified prerequisite checks.",
+                          "Ask an educator to review prerequisite evidence and available curriculum topics.")
     remediate = bool(blocked) and (not eligible or blocked[0][1] > eligible[0][1])
     if not remediate:
         kind = "advance"
@@ -557,6 +649,14 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
                   if mass > 0 else [(rec_id, confidence)])
         explained_id = blocked[0][0]          # explain what the model itself wanted
         sel_mask = np.array([0.0 if int(c) == cur_id else 1.0 for c in classes])
+
+    min_confidence = float(os.getenv("ELP_MIN_CONFIDENCE", "0.05"))
+    if not math.isfinite(min_confidence) or not 0.0 <= min_confidence <= 1.0:
+        raise ValueError("ELP_MIN_CONFIDENCE must be between 0 and 1")
+    if confidence < min_confidence:
+        return abstention("insufficient_evidence",
+                          "The available learning evidence does not support a recommendation above the provisional confidence threshold.",
+                          "Ask an educator to review the learner's recent work and available curriculum options.")
 
     # --- which learner factors drove the model's choice? ---------------------
     drivers = driver_effects(bundle, feats, seq_num, seq_skl, seq_ctx, class_pos[explained_id], sel_mask)
@@ -594,6 +694,8 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
         "median_time": float(np.expm1(feats["cur_log_median_time"])),
         "mastery": cur_mastery, "n_assignments": state.n_assignments, "n_skills": len(state.mastery),
         "overall_accuracy": feats["overall_accuracy"],
+        "effort_observed": not any(feats.get(k, False) for k in
+                                    ("attempts_missing", "hints_missing", "response_times_missing")),
     }
     ctx = {
         "current_name": names[cur_id], "recommended_name": names[rec_id],
@@ -614,6 +716,10 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
     explanation = build_explanations(ctx)
 
     return {
+        "recommendation_available": True,
+        "status": "recommendation_available",
+        "reason": None,
+        "next_action": None,
         "recommended_skill_id": rec_id,
         "recommended_topic": names[rec_id],
         "recommendation_type": kind,
@@ -653,12 +759,13 @@ def recommend(bundle: dict, history: List[dict], top_k: int = 3) -> dict:
 # 7. FastAPI
 # ----------------------------------------------------------------------------
 class LearningEntry(BaseModel):
-    skill_id: int = Field(..., description="ASSISTments skill id")
-    responses: List[int] = Field(..., min_length=1, max_length=500,
+    skill_id: StrictInt = Field(..., ge=0, description="ASSISTments skill id")
+    activity_id: Optional[str] = Field(None, min_length=1, max_length=100)
+    responses: List[StrictInt] = Field(..., min_length=1, max_length=500,
                                  description="First-attempt correctness (1/0), oldest first")
-    attempts: Optional[List[int]] = Field(None, description="Attempts per problem (default 1 if correct else 2)")
-    hints: Optional[List[int]] = Field(None, description="Hints used per problem (default 0)")
-    response_times_sec: Optional[List[float]] = Field(None, description="Seconds to first response (default 20)")
+    attempts: Optional[List[StrictInt]] = Field(None, description="Attempts per problem (default 1 if correct else 2)")
+    hints: Optional[List[StrictInt]] = Field(None, description="Hints used per problem (default 0)")
+    response_times_sec: Optional[List[FiniteFloat]] = Field(None, description="Seconds to first response (default 20)")
 
     @field_validator("responses")
     @classmethod
@@ -678,7 +785,7 @@ class LearningEntry(BaseModel):
             raise ValueError("attempts must be >= 1")
         if self.hints is not None and any(h < 0 for h in self.hints):
             raise ValueError("hints must be >= 0")
-        if self.response_times_sec is not None and any(t < 0 for t in self.response_times_sec):
+        if self.response_times_sec is not None and any(not math.isfinite(t) or t < 0 for t in self.response_times_sec):
             raise ValueError("response_times_sec must be >= 0")
         return self
 
@@ -687,40 +794,236 @@ class LearningEntry(BaseModel):
         return {
             "skill_id": self.skill_id,
             "responses": self.responses,
-            "attempts": self.attempts or [1 if r else 2 for r in self.responses],
-            "hints": self.hints or [0] * n,
-            "response_times_sec": self.response_times_sec or [20.0] * n,
+            "attempts": self.attempts if self.attempts is not None else [1 if r else 2 for r in self.responses],
+            "hints": self.hints if self.hints is not None else [0] * n,
+            "response_times_sec": self.response_times_sec if self.response_times_sec is not None else [20.0] * n,
+            "_missing": {"attempts": self.attempts is None, "hints": self.hints is None,
+                         "response_times_sec": self.response_times_sec is None},
         }
 
 
 class RecommendRequest(BaseModel):
-    student_id: Optional[str] = None
-    history: List[LearningEntry] = Field(..., min_length=1, max_length=300,
+    student_id: Optional[str] = Field(None, max_length=200,
+                                      description="Optional caller reference; echoed for compatibility and not logged")
+    history: List[LearningEntry] = Field(default_factory=list, max_length=300,
                                          description="Chronological learning entries; the LAST one is the current skill")
-    top_k: int = Field(3, ge=1, le=10)
+    top_k: StrictInt = Field(3, ge=1, le=10)
+
+    @model_validator(mode="after")
+    def _history_bounds_and_ids(self):
+        if sum(len(entry.responses) for entry in self.history) > 5000:
+            raise ValueError("history may contain at most 5000 responses")
+        ids = [entry.activity_id for entry in self.history if entry.activity_id is not None]
+        if len(ids) != len(set(ids)):
+            raise ValueError("activity_id values must be unique within history")
+        return self
+
+
+class ReviewRequest(BaseModel):
+    recommendation: dict
+    final_skill_id: Optional[StrictInt] = Field(None, ge=0)
+    reviewer_id: str = Field(..., min_length=1, max_length=200)
+    decision: str
+    reason: str = Field(..., min_length=1, max_length=2000)
+
+    @field_validator("decision")
+    @classmethod
+    def _decision(cls, value):
+        if value not in {"approve", "reject", "override"}:
+            raise ValueError("decision must be approve, reject or override")
+        return value
+
+    @field_validator("reviewer_id", "reason")
+    @classmethod
+    def _nonblank_text(cls, value):
+        value = value.strip()
+        if not value:
+            raise ValueError("reviewer and reason must not be blank")
+        return value
+
+    @model_validator(mode="after")
+    def _review_consistency(self):
+        if len(self.recommendation) > 32:
+            raise ValueError("recommendation reference contains too many fields")
+        original = self.recommendation.get("recommended_skill_id")
+        if original is not None and (type(original) is not int or original < 0):
+            raise ValueError("recommendation reference is invalid")
+        if self.decision == "approve" and (original is None or self.final_skill_id != original):
+            raise ValueError("approved review must retain the original recommendation")
+        if self.decision == "reject" and self.final_skill_id is not None:
+            raise ValueError("rejected review must not provide a final recommendation")
+        if self.decision == "override" and (self.final_skill_id is None or self.final_skill_id == original):
+            raise ValueError("override must provide a different final skill")
+        return self
 
 
 _bundle: Optional[dict] = None
+_bundle_lock = threading.Lock()
+_load_error: Optional[str] = None
+_metrics_lock = threading.Lock()
+_runtime_metrics = {"requests": 0, "errors": 0, "abstentions": 0, "latency_ms_sum": 0.0,
+                    "confidence_sum": 0.0, "missing_attempts": 0, "missing_hints": 0,
+                    "missing_response_times": 0, "unknown_skills": 0,
+                    "recommendations": 0, "insufficient_evidence": 0, "no_suitable_candidate": 0,
+                    "invalid_inputs": 0, "model_load_failures": 0, "auth_rejections": 0,
+                    "oversized_requests": 0, "rate_limited": 0,
+                    "confidence_buckets": {"lt_005": 0, "005_010": 0, "010_025": 0,
+                                           "025_050": 0, "050_075": 0, "075_100": 0},
+                    "latency_buckets_ms": {"le_10": 0, "le_50": 0, "le_100": 0,
+                                           "le_500": 0, "le_1000": 0, "gt_1000": 0}}
+_rate_lock = threading.Lock()
+_rate_windows: dict[str, tuple[float, int]] = {}
+
+
+def _env_enabled(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    if value.lower() not in {"true", "false"}:
+        return default
+    return value.lower() == "true"
+
+
+def production_configuration_errors() -> List[str]:
+    if os.getenv("ELP_ENV", "development").lower() != "production":
+        return []
+    errors = []
+    if not _env_enabled("ELP_REQUIRE_AUTH", True):
+        errors.append("API authentication must remain enabled in production")
+    for name in ("ELP_API_TOKEN", "ELP_REVIEW_TOKEN"):
+        if len(os.getenv(name, "")) < 32:
+            errors.append(f"{name} must contain at least 32 characters")
+    if not os.getenv("ELP_MODEL_SHA256") or len(os.getenv("ELP_MODEL_SHA256", "")) != 64:
+        errors.append("ELP_MODEL_SHA256 must be externally pinned")
+    if not _env_enabled("ELP_TLS_TERMINATED", False):
+        errors.append("TLS termination must be configured at the trusted ingress")
+    if not _env_enabled("ELP_REVIEW_STORAGE_APPROVED", False):
+        errors.append("Protected persistent review storage must be configured")
+    review_log = os.getenv("ELP_REVIEW_LOG")
+    if not review_log:
+        errors.append("ELP_REVIEW_LOG must point to protected persistent storage")
+    else:
+        parent = Path(review_log).parent
+        if not parent.is_dir() or not os.access(parent, os.W_OK):
+            errors.append("Review storage directory must exist and be writable")
+    if not _env_enabled("ELP_REVIEW_IDENTITY_GATEWAY", False):
+        errors.append("A trusted reviewer identity gateway must be configured")
+    for artifact_path in (MODEL_PATH, MODEL_MANIFEST_PATH):
+        try:
+            if stat.S_IMODE(artifact_path.stat().st_mode) & 0o222:
+                errors.append("Model artifacts must be mounted read-only")
+                break
+        except OSError:
+            errors.append("Model artifacts are unavailable")
+            break
+    return errors
+
+
+def abstention(reason: str, message: str, next_action: str) -> dict:
+    return {"status": reason, "reason": message, "next_action": next_action,
+            "recommendation_available": False, "recommended_skill_id": None,
+            "recommended_topic": None, "recommendation_type": "abstain", "confidence": 0.0,
+            "current_skill_id": None, "current_topic": None, "mastery_probability": None,
+            "mastery_level": "unknown", "predicted_first_answer_correct_probability": None,
+            "alternatives": [], "filtered_by_prerequisites": [],
+            "model_components": None,
+            "explanation": {"student": message, "educator": [message, f"Next action: {next_action}"]}}
+
+
+def verify_model_artifact(path: Path = MODEL_PATH, manifest_path: Path = MODEL_MANIFEST_PATH) -> bytes:
+    """Check manifest metadata and SHA-256 before any pickle deserialization."""
+    if not path.is_file() or not manifest_path.is_file():
+        raise FileNotFoundError("Model or integrity manifest is missing")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    expected = os.getenv("ELP_MODEL_SHA256") or manifest.get("sha256")
+    dataset_version = manifest.get("dataset_version")
+    training_version = manifest.get("training_code_version")
+    if (manifest.get("model_name") != "explainable-learning-path" or
+            manifest.get("model_version") not in SUPPORTED_MODEL_VERSIONS or
+            manifest.get("application_version") != APP_VERSION or manifest.get("format") != "pickle" or
+            manifest.get("feature_columns") != FEATURE_COLUMNS or
+            not manifest.get("created_at") or not isinstance(dataset_version, str) or
+            len(dataset_version) != 64 or any(c not in "0123456789abcdef" for c in dataset_version.lower()) or
+            not (training_version == "unknown_for_existing_artifact" or
+                 (isinstance(training_version, str) and len(training_version) == 64 and
+                  all(c in "0123456789abcdef" for c in training_version.lower()))) or
+            not isinstance(expected, str) or
+            len(expected) != 64 or any(c not in "0123456789abcdef" for c in expected.lower())):
+        raise RuntimeError("Model integrity manifest is invalid")
+    if os.getenv("ELP_ENV", "development").lower() == "production":
+        if not os.getenv("ELP_MODEL_SHA256"):
+            raise RuntimeError("Production model hash pin is not configured")
+        for artifact_path in (path, manifest_path):
+            if stat.S_IMODE(artifact_path.stat().st_mode) & 0o222:
+                raise RuntimeError("Production model artifacts must be mounted read-only")
+    artifact = path.read_bytes()
+    digest = hashlib.sha256(artifact).hexdigest()
+    if digest != expected.lower() or manifest.get("sha256") != digest:
+        raise RuntimeError("Model integrity verification failed")
+    return artifact
+
+
+def validate_bundle_metadata(bundle: dict) -> None:
+    required = {"model", "classes", "skill_index", "skill_names", "bkt", "prerequisites",
+                "sequence_net", "baseline", "ensemble_weight"}
+    missing = required - set(bundle)
+    if missing:
+        raise RuntimeError("Model bundle is missing required metadata")
+    skills = set(map(int, bundle["skill_names"]))
+    classes = list(map(int, bundle["classes"]))
+    indices = list(map(int, bundle["skill_index"].values()))
+    if len(set(classes)) != len(classes) or not set(classes).issubset(skills):
+        raise RuntimeError("Model recommendation vocabulary is invalid")
+    if len(set(indices)) != len(indices) or any(i < 0 for i in indices):
+        raise RuntimeError("Model skill index mapping is invalid")
+    expected = set(range(len(classes)))
+    weight = float(bundle["ensemble_weight"])
+    if not math.isfinite(weight) or not 0.0 <= weight <= 1.0:
+        raise RuntimeError("Model ensemble weight is invalid")
+    if bundle.get("feature_columns") != FEATURE_COLUMNS:
+        raise RuntimeError("Model feature definitions do not match this application version")
+    for name in ("model", "sequence_net"):
+        component = bundle[name]
+        if component is None:
+            if name == "sequence_net" and weight == 0.0:
+                continue
+            raise RuntimeError("A configured model component is unavailable")
+        model_classes = getattr(component, "classes_", None)
+        if model_classes is None or len(model_classes) != len(classes) or set(map(int, model_classes)) != expected:
+            raise RuntimeError("Model class IDs do not align with the recommendation vocabulary")
 
 
 def load_bundle(path: Path = MODEL_PATH) -> dict:
-    global _bundle
+    global _bundle, _load_error
     if _bundle is None:
-        if not Path(path).exists():
-            raise FileNotFoundError(
-                f"Trained model not found: {path}. Run model/explainable-learning-path-train.py first.")
-        with open(path, "rb") as fh:
-            _bundle = pickle.load(fh)
-        missing = [k for k in ("sequence_net", "baseline", "ensemble_weight") if k not in _bundle]
-        if missing:
-            raise RuntimeError(f"Model file was built by an older version (missing {missing}). "
-                               "Re-run model/explainable-learning-path-train.py.")
+        with _bundle_lock:
+            if _bundle is None:
+                try:
+                    artifact = verify_model_artifact(Path(path))
+                    candidate = pickle.loads(artifact)
+                    validate_bundle_metadata(candidate)
+                    _bundle = candidate
+                    _load_error = None
+                except Exception as exc:
+                    error_type = type(exc).__name__
+                    if _load_error != error_type:
+                        logger.error("model_load_failed", extra={"error_type": error_type})
+                        with _metrics_lock:
+                            _runtime_metrics["model_load_failures"] += 1
+                    _load_error = error_type
+                    raise
     return _bundle
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    load_bundle()
+    try:
+        load_bundle()
+    except Exception as exc:
+        global _load_error
+        _load_error = type(exc).__name__
+    for error in production_configuration_errors():
+        logger.error("production_configuration_invalid", extra={"configuration_error": error})
     yield
 
 
@@ -728,14 +1031,165 @@ app = FastAPI(
     title="Explainable Learning Path API",
     description="BKT mastery tracing + neural sequence network / LightGBM next-topic ensemble + "
                 "prerequisite-aware ranking + factor-attributed natural-language explanations.",
-    version="2.0.0",
+    version=APP_VERSION,
     lifespan=lifespan,
 )
 
 
+class RequestSecurityMiddleware:
+    """Bound request bodies while streaming, enforce auth/rate limits, and add safe headers."""
+    def __init__(self, application):
+        self.application = application
+
+    async def _error(self, scope, receive, send, code: int, detail: str, headers=None):
+        safe_headers = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+                        "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+                        "Content-Security-Policy": "frame-ancestors 'none'"}
+        safe_headers.update(headers or {})
+        response = JSONResponse(status_code=code, content={"detail": detail}, headers=safe_headers)
+        await response(scope, receive, send)
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.application(scope, receive, send)
+            return
+        headers = {k.lower(): v for k, v in scope.get("headers", [])}
+        path, method = scope.get("path", "/"), scope.get("method", "GET").upper()
+        if path == "/recommend" and method == "POST":
+            with _metrics_lock:
+                _runtime_metrics["requests"] += 1
+        try:
+            max_bytes = int(os.getenv("ELP_MAX_REQUEST_BYTES", str(2 * 1024 * 1024)))
+            per_minute = int(os.getenv("ELP_RATE_LIMIT_PER_MINUTE", "120"))
+        except ValueError:
+            await self._error(scope, receive, send, 503, "Request protection is misconfigured")
+            return
+        if max_bytes < 1024 or per_minute < 1:
+            await self._error(scope, receive, send, 503, "Request protection is misconfigured")
+            return
+        content_length = headers.get(b"content-length")
+        if content_length is not None:
+            try:
+                if int(content_length) < 0:
+                    raise ValueError
+                if int(content_length) > max_bytes:
+                    with _metrics_lock:
+                        _runtime_metrics["oversized_requests"] += 1
+                    await self._error(scope, receive, send, 413, "Request body too large")
+                    return
+            except ValueError:
+                await self._error(scope, receive, send, 400, "Invalid content length")
+                return
+
+        protected = {("POST", "/recommend"), ("GET", "/skills"), ("GET", "/metrics"),
+                     ("GET", "/metrics/prometheus")}
+        docs_protected = path in {"/docs", "/redoc", "/openapi.json", "/docs/oauth2-redirect"} and _env_enabled("ELP_REQUIRE_AUTH", True)
+        api_token = os.getenv("ELP_API_TOKEN", "")
+        requires_api_auth = (method, path) in protected and (_env_enabled("ELP_REQUIRE_AUTH", True) or bool(api_token))
+        if docs_protected:
+            requires_api_auth = True
+        if requires_api_auth:
+            if not api_token:
+                await self._error(scope, receive, send, 503, "API authentication is not configured")
+                return
+            supplied = headers.get(b"authorization", b"").decode("latin-1")
+            if not secrets.compare_digest(supplied, f"Bearer {api_token}"):
+                with _metrics_lock:
+                    _runtime_metrics["auth_rejections"] += 1
+                await self._error(scope, receive, send, 401, "Authentication required",
+                                  {"WWW-Authenticate": "Bearer"})
+                return
+
+        rate_limited_path = path in {"/recommend", "/reviews"}
+        if rate_limited_path:
+            client = scope.get("client")
+            address = str(client[0]) if client else "unknown"
+            now = time.monotonic()
+            with _rate_lock:
+                start, count = _rate_windows.get(address, (now, 0))
+                if now - start >= 60:
+                    start, count = now, 0
+                if count >= per_minute:
+                    with _metrics_lock:
+                        _runtime_metrics["rate_limited"] += 1
+                    await self._error(scope, receive, send, 429, "Rate limit exceeded",
+                                      {"Retry-After": str(max(1, int(60 - (now - start))))})
+                    return
+                if address not in _rate_windows and len(_rate_windows) >= 2048:
+                    expired = [key for key, value in _rate_windows.items() if now - value[0] >= 60]
+                    for key in expired:
+                        _rate_windows.pop(key, None)
+                    if len(_rate_windows) >= 2048:
+                        _rate_windows.pop(next(iter(_rate_windows)))
+                _rate_windows[address] = (start, count + 1)
+
+        body = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            if message["type"] != "http.request":
+                continue
+            body.extend(message.get("body", b""))
+            if len(body) > max_bytes:
+                with _metrics_lock:
+                    _runtime_metrics["oversized_requests"] += 1
+                await self._error(scope, receive, send, 413, "Request body too large")
+                return
+            if not message.get("more_body", False):
+                break
+        body_bytes = bytes(body)
+        replayed = False
+
+        async def replay_receive():
+            nonlocal replayed
+            if not replayed:
+                replayed = True
+                return {"type": "http.request", "body": body_bytes, "more_body": False}
+            return {"type": "http.disconnect"}
+
+        async def secure_send(message):
+            if message["type"] == "http.response.start":
+                response_headers = [(k, v) for k, v in message.get("headers", []) if k.lower() != b"server"]
+                existing = {k.lower() for k, _ in response_headers}
+                security = [(b"x-content-type-options", b"nosniff"),
+                            (b"x-frame-options", b"DENY"),
+                            (b"referrer-policy", b"no-referrer"),
+                            (b"cache-control", b"no-store"),
+                            (b"content-security-policy", b"frame-ancestors 'none'"),
+                            (b"permissions-policy", b"camera=(), microphone=(), geolocation=()")]
+                if (os.getenv("ELP_ENV", "development").lower() == "production" and
+                        _env_enabled("ELP_TLS_TERMINATED", False)):
+                    security.append((b"strict-transport-security", b"max-age=63072000; includeSubDomains"))
+                response_headers.extend((k, v) for k, v in security if k not in existing)
+                message["headers"] = response_headers
+            await send(message)
+        await self.application(scope, replay_receive, secure_send)
+
+
+app.add_middleware(RequestSecurityMiddleware)
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_error_handler(_: Request, exc: RequestValidationError):
+    with _metrics_lock:
+        _runtime_metrics["errors"] += 1
+        _runtime_metrics["invalid_inputs"] += 1
+    errors = [{"location": e.get("loc", []), "type": e.get("type", "invalid")}
+              for e in exc.errors()]
+    payload = abstention("invalid_input", "The request did not match the supported input format.",
+                         "Correct the highlighted fields and submit the request again.")
+    payload["errors"] = errors
+    return JSONResponse(status_code=422, content=payload,
+                        headers={"Cache-Control": "no-store"})
+
+
 @app.get("/")
 def root():
-    b = load_bundle()
+    try:
+        b = load_bundle()
+    except Exception:
+        raise HTTPException(status_code=503, detail="Recommendation model is unavailable")
     return {"service": "Explainable Learning Path", "status": "ok",
             "model": f"neural sequence network ({b['ensemble_weight']:.0%}) + {b['model_name']}",
             "skills_known": len(b["skill_index"]),
@@ -747,24 +1201,175 @@ def health():
     return {"status": "ok", "model_loaded": _bundle is not None}
 
 
+@app.get("/ready")
+def readiness():
+    errors = production_configuration_errors()
+    if _env_enabled("ELP_REQUIRE_AUTH", True) and len(os.getenv("ELP_API_TOKEN", "")) < 16:
+        errors.append("API authentication is not configured")
+    ready = _bundle is not None and not errors
+    payload = {"status": "ready" if ready else "not_ready", "model_loaded": _bundle is not None,
+               "configuration_errors": errors, "model_error_type": _load_error}
+    return payload if ready else JSONResponse(status_code=503, content=payload)
+
+
+@app.get("/metrics")
+def metrics():
+    with _metrics_lock:
+        return json.loads(json.dumps(_runtime_metrics))
+
+
+@app.get("/metrics/prometheus", include_in_schema=False)
+def prometheus_metrics():
+    with _metrics_lock:
+        snapshot = json.loads(json.dumps(_runtime_metrics))
+    lines = ["# HELP elp_requests_total Recommendation requests received.",
+             "# TYPE elp_requests_total counter"]
+    simple = ["requests", "recommendations", "abstentions", "insufficient_evidence",
+              "no_suitable_candidate", "invalid_inputs", "errors", "unknown_skills",
+              "model_load_failures", "auth_rejections", "oversized_requests", "rate_limited",
+              "missing_attempts", "missing_hints", "missing_response_times"]
+    for key in simple:
+        lines.append(f"elp_{key}_total {int(snapshot.get(key, 0))}")
+    lines.extend(["# TYPE elp_recommendation_latency_ms histogram"])
+    cumulative = 0
+    bucket_limits = [("10", "le_10"), ("50", "le_50"), ("100", "le_100"),
+                     ("500", "le_500"), ("1000", "le_1000")]
+    for label, key in bucket_limits:
+        cumulative += int(snapshot["latency_buckets_ms"][key])
+        lines.append(f'elp_recommendation_latency_ms_bucket{{le="{label}"}} {cumulative}')
+    cumulative += int(snapshot["latency_buckets_ms"]["gt_1000"])
+    lines.append(f'elp_recommendation_latency_ms_bucket{{le="+Inf"}} {cumulative}')
+    lines.append(f"elp_recommendation_latency_ms_count {cumulative}")
+    lines.append(f"elp_recommendation_latency_ms_sum {float(snapshot['latency_ms_sum'])}")
+    lines.append(f"elp_recommendation_confidence_sum {float(snapshot['confidence_sum'])}")
+    for key, count in snapshot["confidence_buckets"].items():
+        lines.append(f'elp_recommendation_confidence_bucket{{bucket="{key}"}} {int(count)}')
+    return Response("\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
+
+
 @app.get("/skills")
 def skills():
-    b = load_bundle()
+    try:
+        b = load_bundle()
+    except Exception:
+        raise HTTPException(status_code=503, detail="Recommendation model is unavailable")
     return [{"skill_id": sid, "name": b["skill_names"][sid],
              "recommendable": sid in set(b["classes"])} for sid in sorted(b["skill_index"])]
 
 
 @app.post("/recommend")
 def recommend_endpoint(req: RecommendRequest):
-    bundle = load_bundle()
+    if not req.history:
+        with _metrics_lock:
+            _runtime_metrics["abstentions"] += 1
+            _runtime_metrics["insufficient_evidence"] += 1
+        result = abstention("insufficient_evidence", "No learning history was supplied.",
+                            "Provide at least one completed learning activity or ask an educator for guidance.")
+        result["student_id"] = req.student_id
+        return result
+    started = time.perf_counter()
+    try:
+        bundle = load_bundle()
+    except Exception:
+        raise HTTPException(status_code=503, detail="Recommendation model is unavailable")
     try:
         result = recommend(bundle, [e.to_dict() for e in req.history], top_k=req.top_k)
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+        with _metrics_lock:
+            _runtime_metrics["errors"] += 1
+            _runtime_metrics["abstentions"] += 1
+            _runtime_metrics["invalid_inputs"] += 1
+            if "Unknown skill" in str(exc):
+                _runtime_metrics["unknown_skills"] += 1
+        result = abstention("invalid_input", str(exc), "Check skill IDs against /skills and correct the request.")
+        result["student_id"] = req.student_id
+        return result
+    except Exception:
+        with _metrics_lock:
+            _runtime_metrics["errors"] += 1
+        raise HTTPException(status_code=500, detail="Recommendation could not be completed")
+    with _metrics_lock:
+        elapsed_ms = (time.perf_counter() - started) * 1000
+        _runtime_metrics["latency_ms_sum"] += elapsed_ms
+        bucket = ("le_10" if elapsed_ms <= 10 else "le_50" if elapsed_ms <= 50 else
+                  "le_100" if elapsed_ms <= 100 else "le_500" if elapsed_ms <= 500 else
+                  "le_1000" if elapsed_ms <= 1000 else "gt_1000")
+        _runtime_metrics["latency_buckets_ms"][bucket] += 1
+        if not result.get("recommendation_available", True):
+            _runtime_metrics["abstentions"] += 1
+            if result.get("status") == "insufficient_evidence":
+                _runtime_metrics["insufficient_evidence"] += 1
+            if result.get("status") == "no_suitable_candidate":
+                _runtime_metrics["no_suitable_candidate"] += 1
+        else:
+            _runtime_metrics["recommendations"] += 1
+        _runtime_metrics["confidence_sum"] += float(result.get("confidence", 0))
+        confidence = float(result.get("confidence", 0))
+        confidence_bucket = ("lt_005" if confidence < .05 else "005_010" if confidence < .10 else
+                             "010_025" if confidence < .25 else "025_050" if confidence < .50 else
+                             "050_075" if confidence < .75 else "075_100")
+        _runtime_metrics["confidence_buckets"][confidence_bucket] += 1
+        _runtime_metrics["missing_attempts"] += sum(e.attempts is None for e in req.history)
+        _runtime_metrics["missing_hints"] += sum(e.hints is None for e in req.history)
+        _runtime_metrics["missing_response_times"] += sum(e.response_times_sec is None for e in req.history)
     result["student_id"] = req.student_id
     return result
 
 
+def _authorize_reviewer(token: Optional[str]) -> None:
+    configured = os.getenv("ELP_REVIEW_TOKEN")
+    if not configured:
+        raise HTTPException(status_code=503, detail="Educator review is not configured")
+    if not token or not secrets.compare_digest(token, configured):
+        raise HTTPException(status_code=401, detail="Educator authorization failed")
+
+
+@app.post("/reviews", status_code=201)
+def submit_review(req: ReviewRequest, request: Request,
+                  x_reviewer_token: Optional[str] = Header(None, alias="X-Reviewer-Token"),
+                  idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key")):
+    _authorize_reviewer(x_reviewer_token)
+    try:
+        bundle = load_bundle()
+    except Exception:
+        raise HTTPException(status_code=503, detail="Recommendation model is unavailable")
+    original_id = req.recommendation.get("recommended_skill_id")
+    if original_id is None or int(original_id) not in set(map(int, bundle["classes"])):
+        raise HTTPException(status_code=422, detail="Review must reference a valid recommendation")
+    reviewer = req.reviewer_id
+    if os.getenv("ELP_ENV", "development").lower() == "production":
+        reviewer = request.headers.get("x-authenticated-reviewer", "").strip()
+        if not reviewer:
+            raise HTTPException(status_code=401, detail="Authenticated reviewer identity is required")
+    if idempotency_key is not None and (not 8 <= len(idempotency_key) <= 128 or
+                                         any(ord(c) < 33 or ord(c) > 126 for c in idempotency_key)):
+        raise HTTPException(status_code=400, detail="Invalid idempotency key")
+    record = create_review_record(req.recommendation, req.final_skill_id, reviewer,
+                                  req.decision, req.reason)
+    if idempotency_key:
+        record["idempotency_key"] = idempotency_key
+    path = Path(os.getenv("ELP_REVIEW_LOG", "/var/lib/explainable-learning-path/reviews.jsonl"))
+    try:
+        append_review_record(path, record)
+    except DuplicateReviewError:
+        raise HTTPException(status_code=409, detail="Review operation was already recorded")
+    except OSError:
+        raise HTTPException(status_code=503, detail="Educator review storage is unavailable")
+    return {"review_id": record["review_id"], "status": "recorded"}
+
+
+@app.get("/reviews")
+def review_history(x_reviewer_token: Optional[str] = Header(None, alias="X-Reviewer-Token"),
+                   limit: int = Query(100, ge=1, le=1000), offset: int = Query(0, ge=0, le=10000)):
+    _authorize_reviewer(x_reviewer_token)
+    path = Path(os.getenv("ELP_REVIEW_LOG", "/var/lib/explainable-learning-path/reviews.jsonl"))
+    try:
+        return read_review_history(path, limit, offset)
+    except (OSError, ValueError):
+        raise HTTPException(status_code=503, detail="Educator review storage is unavailable")
+
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app", host="0.0.0.0", port=9115, reload=False)
+    uvicorn.run("app:app", host=os.getenv("ELP_HOST", "127.0.0.1"),
+                port=int(os.getenv("ELP_PORT", "9115")), reload=False)

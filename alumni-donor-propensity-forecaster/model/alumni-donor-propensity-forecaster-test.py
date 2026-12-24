@@ -10,12 +10,16 @@ Standardized Pipeline Implementation
 """
 import argparse
 import asyncio
+from datetime import date
 import hashlib
 import hmac
 import json
 import os
+import stat
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 import sys
+import tempfile
 from pathlib import Path
 
 import joblib
@@ -108,6 +112,29 @@ def load_data(config):
     if model_file.parent != approved_dir and os.environ.get("ALLOW_EXTERNAL_MODEL_PATH") != "1":
         raise ValueError("Refusing to load a model outside the approved model directory")
     manifest_path = ROOT / "sha256-checksums.txt"
+    if not manifest_path.is_file() or stat.S_IMODE(manifest_path.stat().st_mode) & 0o022:
+        raise PermissionError("Artifact manifest is unavailable or group/world writable")
+    manifest_signature_path = Path(os.environ.get("MODEL_MANIFEST_SIGNATURE_PATH", ROOT / "sha256-checksums.txt.sig")).expanduser().resolve()
+    manifest_key = os.environ.get("MODEL_MANIFEST_HMAC_KEY")
+    app_env = os.environ.get("APP_ENV", os.environ.get("ENVIRONMENT", "development")).lower()
+    require_signature = os.environ.get("REQUIRE_SIGNED_MANIFEST", "1" if app_env == "production" else "0").strip().lower() not in {"0", "false", "no"}
+    if app_env == "production":
+        public_key = os.environ.get("MODEL_MANIFEST_PUBLIC_KEY")
+        if not public_key or not manifest_signature_path.is_file():
+            raise ValueError("Production requires an Ed25519-signed manifest and public key")
+        with tempfile.TemporaryDirectory(prefix="adpf-test-verify-") as temp_dir:
+            public_key_path = Path(temp_dir) / "manifest-public.pem"
+            public_key_path.write_text(public_key, encoding="ascii")
+            verified = subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", str(public_key_path), "-sigfile", str(manifest_signature_path), "-rawin", "-in", str(manifest_path)], capture_output=True, check=False)
+        if verified.returncode != 0:
+            raise ValueError("Ed25519 artifact manifest signature verification failed")
+    elif require_signature or manifest_key:
+        if not manifest_key or not manifest_signature_path.is_file():
+            raise ValueError("Signed model manifest and verification key are required")
+        expected_signature = manifest_signature_path.read_text(encoding="ascii").strip()
+        actual_signature = hmac.new(manifest_key.encode("utf-8"), manifest_path.read_bytes(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(actual_signature, expected_signature):
+            raise ValueError("Artifact manifest signature verification failed")
     hashes = {}
     for line in manifest_path.read_text(encoding="utf-8").splitlines():
         parts = line.split(maxsplit=1)
@@ -115,12 +142,16 @@ def load_data(config):
             hashes[parts[1].strip().lstrip("*./")] = parts[0].lower()
     relative = model_file.relative_to(ROOT).as_posix()
     actual_hash = hashlib.sha256(model_file.read_bytes()).hexdigest()
+    if stat.S_IMODE(model_file.stat().st_mode) & 0o022:
+        raise PermissionError("Model artifact is group/world writable")
     if relative not in hashes or not hmac.compare_digest(actual_hash, hashes[relative]):
         raise ValueError("Model integrity verification failed")
     run_file = model_file.with_suffix(model_file.suffix + ".run.json")
     run_relative = run_file.relative_to(ROOT).as_posix()
     if not run_file.is_file() or run_relative not in hashes or not hmac.compare_digest(hashlib.sha256(run_file.read_bytes()).hexdigest(), hashes[run_relative]):
         raise ValueError("Model run metadata integrity verification failed")
+    if stat.S_IMODE(run_file.stat().st_mode) & 0o022:
+        raise PermissionError("Model run metadata is group/world writable")
     if json.loads(run_file.read_text(encoding="utf-8")).get("model_sha256") != actual_hash:
         raise ValueError("Model and run metadata hashes do not match")
     model = joblib.load(model_file)
@@ -402,19 +433,34 @@ def run_contract_checks():
               "emails_received": 30, "emails_opened": 21, "newsletter_clicks": 8,
               "volunteer_events": 2, "previous_donations": 3, "total_donation_amount": 3500,
               "donation_frequency": 2, "days_since_last_donation": 200,
+              "do_not_contact": False, "opt_out": False, "outreach_contacts_last_30_days": 0,
               "career_level": "Senior", "industry": "Technology", "days_since_last_interaction": 30}
     checks = []
-    api.API_KEY = "self-test-secret"
     api.model, api.model_integrity_ok = StubModel(), True
-    assert api.health()["configuration_ready"] is True; checks.append("production auth configuration readiness")
+    assert api.health()["configuration_ready"] is True and api.predict_help()["authentication_required"] is False
+    assert not hasattr(api, "API_KEY") and not hasattr(api, "SCORING_API_KEY")
+    checks.append("prediction works without a scoring API key")
     assert api.home()["status"] == "running"; checks.append("GET / handler")
     assert api.predict_help()["required_fields"]; checks.append("GET /predict help handler")
     assert api.health()["prediction_ready"] is True; checks.append("health readiness")
     assert "model_path" not in api.model_info(); checks.append("path disclosure")
     one = api.predict(api.AlumniInput(**record)); checks.append("valid request/schema")
+    assert one["outreach_eligible"] is True; checks.append("explicit outreach consent/suppression fields permit eligibility")
+    missing_suppression = api.predict(api.AlumniInput(**{**record, "do_not_contact": None}))
+    assert missing_suppression["outreach_eligible"] is False and missing_suppression["review_required"] is True
+    checks.append("missing suppression information blocks outreach eligibility")
+    suppressed = api.predict(api.AlumniInput(**{**record, "opt_out": True}))
+    assert suppressed["outreach_eligible"] is False and suppressed["outreach_eligibility_status"] == "suppressed"
+    checks.append("opt-out blocks outreach eligibility")
     batch = api.predict([api.AlumniInput(**record), api.AlumniInput(**{**record, "events_attended": 1})])
     assert len(batch) == 2; checks.append("batch size/order")
-    assert batch[0] == one; checks.append("single/batch consistency")
+    assert all(batch[0][key] == one[key] for key in one); checks.append("single/batch consistency")
+    original_top_k, original_top_n = api.TOP_K, api.TOP_N_PERCENT
+    api.TOP_K, api.TOP_N_PERCENT = 1, 0
+    ranked_batch = api.predict([api.AlumniInput(**record), api.AlumniInput(**{**record, "events_attended": 2}), api.AlumniInput(**{**record, "events_attended": 3})])
+    assert [item["top_k_selected"] for item in ranked_batch] == [False, False, True]
+    api.TOP_K, api.TOP_N_PERCENT = original_top_k, original_top_n
+    checks.append("configured top-K batch ranking")
     assert one["category"] == "Low"; checks.append("score/category below 50")
     at_fifty = api.predict(api.AlumniInput(**{**record, "events_attended": 1}))
     assert at_fifty["category"] == "Medium" and at_fifty["prediction"] == 1 and at_fifty["decision_threshold"] == 0.5; checks.append("category at 50 and binary threshold")
@@ -486,10 +532,87 @@ def run_contract_checks():
     assert all(item == concurrent[0] for item in concurrent); checks.append("concurrent deterministic predictions")
     monitoring = api.monitoring()
     assert "recent_category_counts" in monitoring and "recent_latency_p95_ms" in monitoring; checks.append("aggregate monitoring fields")
+    original_env = api.APP_ENV
+    api.APP_ENV = "production"
+    assert "authorised_real_training_data" in api.production_gate_failures() and api.health()["status"] == "degraded"
+    api.APP_ENV = original_env
+    checks.append("production gate reports synthetic model as not ready")
+    original_audit, original_reviewer_key, original_admin_key = api.AUDIT_DB_PATH, api.REVIEWER_API_KEY, api.ADMIN_API_KEY
+    with tempfile.TemporaryDirectory() as audit_dir:
+        api.AUDIT_DB_PATH = Path(audit_dir) / "audit.sqlite3"
+        api.REVIEWER_API_KEY, api.ADMIN_API_KEY = "reviewer-test-key", "admin-test-key"
+        from starlette.requests import Request
+        request = Request({"type": "http", "method": "POST", "path": "/feedback", "headers": [(b"authorization", b"Bearer reviewer-test-key")], "client": ("127.0.0.1", 1), "server": ("127.0.0.1", 9104), "scheme": "http", "query_string": b""})
+        audit_result = api.feedback(api.FeedbackEvent(event_type="review", reference_id="opaque-test-id", review_status="approved", reason="test", old_value="pending", new_value="approved", model_version="test"), request)
+        assert audit_result["persisted"] is True
+        import sqlite3
+        try:
+            with sqlite3.connect(api.AUDIT_DB_PATH) as connection:
+                connection.execute("UPDATE audit_events SET reason='tamper' WHERE event_id=?", (audit_result["audit_event_id"],))
+            raise AssertionError("audit event update was allowed")
+        except sqlite3.IntegrityError:
+            pass
+        try:
+            with sqlite3.connect(api.AUDIT_DB_PATH) as connection:
+                connection.execute("DELETE FROM audit_events")
+            raise AssertionError("audit event deletion was allowed")
+        except sqlite3.IntegrityError:
+            pass
+    api.AUDIT_DB_PATH, api.REVIEWER_API_KEY, api.ADMIN_API_KEY = original_audit, original_reviewer_key, original_admin_key
+    checks.append("role-authenticated feedback persists to append-only external SQLite audit store")
+    old_rotation_json = os.environ.get("API_KEY_ROTATION_JSON")
+    os.environ["API_KEY_ROTATION_JSON"] = json.dumps({"reviewer": [{"id": "old-reviewer", "key": "expired-key", "expires_at": "2020-01-01T00:00:00Z"}, {"id": "reviewer-2027", "key": "active-key", "expires_at": "2099-01-01T00:00:00Z"}]})
+    assert api.matching_key_id("reviewer", "expired-key") is None and api.matching_key_id("reviewer", "active-key") == "reviewer-2027"
+    if old_rotation_json is None:
+        os.environ.pop("API_KEY_ROTATION_JSON", None)
+    else:
+        os.environ["API_KEY_ROTATION_JSON"] = old_rotation_json
+    checks.append("review key rotation accepts active key identity and rejects expired key")
     import importlib.util
     trainer_spec = importlib.util.spec_from_file_location("alumni_trainer", ROOT / "model" / "alumni-donor-propensity-forecaster-train.py")
     trainer = importlib.util.module_from_spec(trainer_spec)
     trainer_spec.loader.exec_module(trainer)
+    previous_weights_json = os.environ.get("ENGAGEMENT_WEIGHTS_JSON")
+    os.environ["ENGAGEMENT_WEIGHTS_JSON"] = json.dumps({"events": 0.40, "email_open_rate": 0.20, "newsletter": 0.15, "volunteer": 0.15, "interaction_recency": 0.10})
+    assert abs(sum(trainer.configured_engagement_weights().values()) - 1.0) < 1e-9
+    if previous_weights_json is None:
+        os.environ.pop("ENGAGEMENT_WEIGHTS_JSON", None)
+    else:
+        os.environ["ENGAGEMENT_WEIGHTS_JSON"] = previous_weights_json
+    checks.append("configurable normalized engagement weights")
+    try:
+        trainer.subgroup_fairness_metrics([0, 1], [0.2, 0.8], ["x", "y"])
+        raise AssertionError("unapproved subgroup data was accepted")
+    except PermissionError:
+        pass
+    fake_fairness = trainer.subgroup_fairness_metrics([0, 1, 0, 1, 1], [0.1, 0.8, 0.2, 0.7, 0.6], ["fake-a"] * 4 + ["small"] , threshold=0.5, minimum_group_size=3, approved=True)
+    assert "fake-a" in fake_fairness["groups"] and fake_fairness["suppressed_groups"][0]["group"] == "small"
+    checks.append("fake-only subgroup metrics enforce approval and suppress small groups")
+    with tempfile.TemporaryDirectory() as data_dir:
+        institutional_path = Path(data_dir) / "institutional.csv"
+        institutional = pd.read_csv(ROOT / "data" / "Alumni-Donor-Propensity-Forecaster-synthetic-dataset.csv").head(3).copy()
+        institutional["prediction_cutoff"] = "2024-01-01"
+        institutional["features_observed_through"] = "2023-12-31"
+        institutional["outcome_window_end"] = "2025-01-01"
+        institutional["outcome_status"] = "complete_12_month_window"
+        institutional.to_csv(institutional_path, index=False)
+        config = {"data": institutional_path, "reference_date": date(2026, 12, 31), "data_source": "institutional", "source_system": "fixture", "extraction_timestamp": "2025-02-01T00:00:00Z"}
+        assert len(trainer.load_data(config)) == 3
+        institutional.loc[0, "features_observed_through"] = "2024-02-01"
+        institutional.to_csv(institutional_path, index=False)
+        try:
+            trainer.load_data(config)
+            raise AssertionError("future-dated feature snapshot accepted")
+        except ValueError as exc:
+            assert "prediction_cutoff" in str(exc)
+    checks.append("institutional schema, provenance inputs, and feature cutoff leakage rejection")
+    temporal_fixture = pd.DataFrame([{"alumni_id": f"A{i:03d}", "prediction_cutoff": cutoff, "donated_next_12_months": i % 2} for i in range(100) for cutoff in ("2021-12-31", "2022-12-31", "2023-12-31")])
+    temporal_parts = trainer.temporal_entity_split(temporal_fixture)
+    split_indices, split_meta = temporal_parts[:3], temporal_parts[3]
+    entity_parts = [set(temporal_fixture.iloc[index]["alumni_id"]) for index in split_indices]
+    assert not (entity_parts[0] & entity_parts[1] or entity_parts[0] & entity_parts[2] or entity_parts[1] & entity_parts[2])
+    assert split_meta["cutoff_ranges"][0][1] < split_meta["cutoff_ranges"][1][0] < split_meta["cutoff_ranges"][2][0]
+    checks.append("chronological and entity-separated split fixture has no alumni overlap")
     raw_frame = pd.DataFrame([api.AlumniInput(**record).model_dump()])
     assert api.engineer_features(raw_frame).equals(trainer.engineer_features(raw_frame, api.REFERENCE_YEAR)); checks.append("training/inference feature parity")
     unknown_frame = pd.DataFrame([api.AlumniInput(**unknown).model_dump()])
@@ -511,6 +634,22 @@ def run_contract_checks():
     except ValueError:
         pass
     checks.append("transaction conflict rejected")
+    try:
+        trainer.reconcile_donation_transactions(pd.DataFrame([{**ledger.iloc[0].to_dict(), "status": "unmapped_status"}]), api.REFERENCE_DATE)
+        raise AssertionError("unmapped transaction status accepted")
+    except ValueError as exc:
+        assert "Unmapped" in str(exc)
+    checks.append("unmapped transaction event type/status rejected")
+    outcome_ledger = pd.DataFrame([
+        {"alumni_id": 1, "transaction_id": "before", "transaction_date": "2024-01-01", "amount": 40, "status": "completed", "transaction_type": "gift", "source_system": "test"},
+        {"alumni_id": 2, "transaction_id": "inside", "transaction_date": "2025-01-01", "amount": 25, "status": "completed", "transaction_type": "recurring_installment", "source_system": "test"},
+        {"alumni_id": 3, "transaction_id": "pledge", "transaction_date": "2024-06-01", "amount": 90, "status": "pledged", "transaction_type": "pledge", "source_system": "test"},
+    ])
+    outcomes = trainer.build_12_month_outcomes([1, 2, 3], outcome_ledger, "2024-01-01", "2025-01-01")
+    assert outcomes["donated_next_12_months"].tolist() == [0, 1, 0]
+    incomplete = trainer.build_12_month_outcomes([1, 2], outcome_ledger, "2024-01-01", "2024-12-31")
+    assert incomplete["donated_next_12_months"].isna().all() and set(incomplete["outcome_status"]) == {"incomplete_window"}
+    checks.append("12-month outcome cutoff/end boundaries, qualifying gifts, pledge exclusion, incomplete windows")
     async def verify_startup():
         original_path = api.MODEL_PATH
         api.MODEL_PATH = api.BASE_DIR / "model" / "missing-test-artifact.pkl"
@@ -526,8 +665,55 @@ def run_contract_checks():
             assert isinstance(real_result["propensity_score"], float)
             assert real_result["explanation"]["causal_claim"] is False
             assert real_result["explanation"]["contributions"]
+        original_required = api.REQUIRE_SIGNED_MANIFEST
+        original_key = api.MANIFEST_HMAC_KEY
+        original_signature_path = api.MANIFEST_SIGNATURE_PATH
+        with tempfile.TemporaryDirectory() as temp_dir:
+            signature_path = Path(temp_dir) / "manifest.sig"
+            key = "ephemeral-test-only"
+            signature_path.write_text(hmac.new(key.encode(), api.MANIFEST_PATH.read_bytes(), hashlib.sha256).hexdigest(), encoding="ascii")
+            api.REQUIRE_SIGNED_MANIFEST, api.MANIFEST_HMAC_KEY, api.MANIFEST_SIGNATURE_PATH = True, key, signature_path
+            async with api.lifespan(api.app):
+                assert api.model is not None and api.model_integrity_ok
+            original_env = api.APP_ENV
+            api.APP_ENV = "production"
+            async with api.lifespan(api.app):
+                assert api.model is None and not api.manifest_signature_verified
+            api.APP_ENV = original_env
+            signature_path.write_text("invalid-signature", encoding="ascii")
+            async with api.lifespan(api.app):
+                assert api.model is None and not api.model_integrity_ok
+        original_env, original_public_key = api.APP_ENV, api.MANIFEST_PUBLIC_KEY
+        with tempfile.TemporaryDirectory() as key_dir:
+            private_path = Path(key_dir) / "ed25519-private.pem"
+            public_path = Path(key_dir) / "ed25519-public.pem"
+            signature_path = Path(key_dir) / "manifest.sig"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(private_path)], check=True, capture_output=True)
+            subprocess.run(["openssl", "pkey", "-in", str(private_path), "-pubout", "-out", str(public_path)], check=True, capture_output=True)
+            subprocess.run(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(private_path), "-in", str(api.MANIFEST_PATH), "-out", str(signature_path)], check=True, capture_output=True)
+            api.APP_ENV, api.MANIFEST_PUBLIC_KEY, api.MANIFEST_SIGNATURE_PATH = "production", public_path.read_text(encoding="ascii"), signature_path
+            async with api.lifespan(api.app):
+                assert api.model is not None and api.manifest_signature_verified
+            evidence_path = Path(key_dir) / "production-evidence.json"
+            evidence_signature = Path(key_dir) / "production-evidence.sig"
+            evidence_path.write_text(json.dumps({"model_sha256": api.artifact_sha256, "fairness_review_approved": True}), encoding="utf-8")
+            subprocess.run(["openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(private_path), "-in", str(evidence_path), "-out", str(evidence_signature)], check=True, capture_output=True)
+            old_evidence_path, old_evidence_sig = os.environ.get("PRODUCTION_EVIDENCE_PATH"), os.environ.get("PRODUCTION_EVIDENCE_SIGNATURE_PATH")
+            os.environ["PRODUCTION_EVIDENCE_PATH"], os.environ["PRODUCTION_EVIDENCE_SIGNATURE_PATH"] = str(evidence_path), str(evidence_signature)
+            assert api.load_signed_production_evidence()["model_sha256"] == api.artifact_sha256
+            evidence_path.write_text(json.dumps({"model_sha256": "wrong-model"}), encoding="utf-8")
+            assert api.load_signed_production_evidence() is None
+            if old_evidence_path is None: os.environ.pop("PRODUCTION_EVIDENCE_PATH", None)
+            else: os.environ["PRODUCTION_EVIDENCE_PATH"] = old_evidence_path
+            if old_evidence_sig is None: os.environ.pop("PRODUCTION_EVIDENCE_SIGNATURE_PATH", None)
+            else: os.environ["PRODUCTION_EVIDENCE_SIGNATURE_PATH"] = old_evidence_sig
+            signature_path.write_bytes(b"invalid-signature")
+            async with api.lifespan(api.app):
+                assert api.model is None and not api.manifest_signature_verified
+        api.APP_ENV, api.MANIFEST_PUBLIC_KEY = original_env, original_public_key
+        api.REQUIRE_SIGNED_MANIFEST, api.MANIFEST_HMAC_KEY, api.MANIFEST_SIGNATURE_PATH = original_required, original_key, original_signature_path
     asyncio.run(verify_startup())
-    checks.append("missing/unmanifested-model failure, valid startup, and artifact integrity")
+    checks.append("missing/unmanifested artifacts and valid/invalid HMAC/Ed25519 signed-manifest startup")
     print("Contract checks passed:", len(checks))
     for name in checks:
         print("PASS", name)

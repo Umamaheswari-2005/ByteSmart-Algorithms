@@ -1,0 +1,31 @@
+{
+  "application_version": "2.1.0",
+  "created_at": "unknown_for_existing_artifact",
+  "dataset_version": "40b0baa440b73bee80bdd2b1bb059029cf0e082d73ae6cad0b847149214fea3f",
+  "feature_columns": [
+    "cur_skill",
+    "prev_skill",
+    "prev2_skill",
+    "cur_n_responses",
+    "cur_accuracy",
+    "cur_streak",
+    "cur_completed",
+    "cur_avg_attempts",
+    "cur_avg_hints",
+    "cur_log_median_time",
+    "cur_mastery",
+    "cur_log_total_opportunities",
+    "recent_accuracy",
+    "n_assignments_so_far",
+    "n_skills_so_far",
+    "overall_accuracy",
+    "mean_mastery",
+    "n_mastered_skills"
+  ],
+  "format": "pickle",
+  "model_name": "explainable-learning-path",
+  "model_version": "2.0.0",
+  "sha256": "8cca3ebd49c6d3eec1d60473913eb952fd2243c2ea3430773535c9d3b1855836",
+  "training_code_version": "unknown_for_existing_artifact",
+  "trust_note": "Manifest created for the existing repository artifact. Protect artifact and manifest through trusted source control/release permissions; production must pin ELP_MODEL_SHA256 in protected deployment configuration. Not a digital signature."
+}

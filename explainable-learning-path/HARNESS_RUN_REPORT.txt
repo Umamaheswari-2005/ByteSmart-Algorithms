@@ -1,0 +1,308 @@
+====================================================================================================
+EXPLAINABLE LEARNING PATH - PICKLE TEST
+====================================================================================================
+Loaded explainable-learning-path-model.pkl: neural sequence net (30%) + LightGBM (70%) | 65 recommendable topics | 123 tracked skills | 65 inferred prerequisite links
+Stored held-out results: top-1 0.653 | top-3 0.763 | BKT AUC 0.715 | unseen-class top-1 0.220
+
+----------------------------------------------------------------------------------------------------
+1. Strong learner - finished Ordering Positive Decimals with a long correct streak
+----------------------------------------------------------------------------------------------------
+  Input history : Ordering Positive Decimals (8 answers, 6 correct)
+  Current topic : Ordering Positive Decimals
+  Mastery       : 0.995 (mastered)
+  Recommended   : Equation Solving Two or Fewer Steps  [advance]
+  Confidence    : 0.312
+  P(first answer correct on recommended topic): 0.622
+  Alternative   : Conversion of Fraction Decimals Percents (0.290)
+  Alternative   : Ordering Fractions (0.140)
+  Decision drivers for 'Equation Solving Two or Fewer Steps' (effect on model probability):
+    Position in the curriculum                +24.8 pp  [towards]
+    Practice history                          +14.7 pp  [towards]
+    Recent performance                         +3.3 pp  [towards]
+    Support needed (hints, attempts, time)     +1.2 pp  [negligible]
+    Estimated mastery                          -0.4 pp  [negligible]
+  Student explanation:
+    You answered 6 of 8 'Ordering Positive Decimals' questions correctly on the first try and
+    finished with 4 correct in a row. Your estimated mastery of 'Ordering Positive Decimals' is 99%
+    (mastered). Suggested next topic: 'Equation Solving Two or Fewer Steps' (the model's confidence
+    is 31%). Main reason: where 'Ordering Positive Decimals' sits in the usual learning order
+    strongly pointed towards 'Equation Solving Two or Fewer Steps' - many learners continue along
+    this route. Also: your practice so far (1 assignment covering 1 skill, 75% correct overall)
+    clearly pointed towards 'Equation Solving Two or Fewer Steps' - a short record, so the model has
+    little history to go on. We estimate a 62% chance that you answer the first 'Equation Solving
+    Two or Fewer Steps' question correctly. You have shown enough consistent success to move on.
+  Educator explanation:
+    - Recommended: 'Equation Solving Two or Fewer Steps' [advance], model confidence 31%
+    (renormalised over prerequisite-eligible topics). Next-topic model: 30% neural sequence network
+    + 70% gradient-boosted trees (LightGBM).
+    - BKT mastery of 'Ordering Positive Decimals': 0.995 (mastered); first-attempt accuracy 6/8;
+    final streak 4; avg hints 0.12; avg attempts 1.12.
+    - Learning history: 1 assignment, 1 skill tracked, 1 at mastery >= 95%; overall accuracy 75%.
+    - Learning path (most recent last): Ordering Positive Decimals.
+    - Decision drivers for 'Equation Solving Two or Fewer Steps' (each factor replaced by the
+    typical-learner value; effect = change in the model's probability, percentage points):
+        * Position in the curriculum: +24.8 pp (31% with, 6% without) - where 'Ordering Positive
+      Decimals' sits in the usual learning order; many learners continue along this route.
+        * Practice history: +14.7 pp (31% with, 17% without) - your practice so far (1 assignment
+      covering 1 skill, 75% correct overall); a short record, so the model has little history to go
+      on.
+        * Recent performance: +3.3 pp (31% with, 28% without) - your recent answers (6 of 8 right on
+      the first try, 4 in a row at the end); a mixed picture: mostly on track but not fully steady
+      yet.
+        * Support needed (hints, attempts, time): +1.2 pp (31% with, 30% without) - how much help
+      you needed (0.1 hints and 1.1 attempts per question on average, about 10 seconds to answer);
+      you are working independently and fluently.
+        * Estimated mastery: -0.4 pp (31% with, 32% without) - our estimate that you know 'Ordering
+      Positive Decimals' (99%, mastered); enough to move on.
+    - Driver effects overlap and are not additive. Prerequisite links are data-inferred from
+    observed learning orders, not curriculum-validated.
+    - Reliability: top-1 next-topic accuracy 0.65 on unseen students of known classes, but only 0.22
+    on entirely unseen classes - read this as 'what comparable learners did next', not as a proven
+    optimum.
+  Checks        : PASS
+
+----------------------------------------------------------------------------------------------------
+2. Struggling learner - Addition/Subtraction of Integers, many hints and wrong answers
+----------------------------------------------------------------------------------------------------
+  Input history : Ordering Integers (8 answers, 6 correct) -> Addition and Subtraction Integers (10 answers, 3 correct)
+  Current topic : Addition and Subtraction Integers
+  Mastery       : 0.066 (not yet learned)
+  Recommended   : Multiplication and Division Integers  [advance]
+  Confidence    : 0.694
+  P(first answer correct on recommended topic): 0.778
+  Alternative   : Conversion of Fraction Decimals Percents (0.117)
+  Alternative   : Order of Operations +,-,/,* () positive reals (0.046)
+  Decision drivers for 'Multiplication and Division Integers' (effect on model probability):
+    Position in the curriculum                +65.8 pp  [towards]
+    Estimated mastery                         +36.9 pp  [towards]
+    Support needed (hints, attempts, time)    +14.8 pp  [towards]
+    Practice history                          +12.6 pp  [towards]
+    Recent performance                         -2.2 pp  [against]
+  Student explanation:
+    You answered 3 of 10 'Addition and Subtraction Integers' questions correctly on the first try
+    and finished with 0 correct in a row. Your estimated mastery of 'Addition and Subtraction
+    Integers' is 6% (not yet learned). Suggested next topic: 'Multiplication and Division Integers'
+    (the model's confidence is 69%). Main reason: where 'Addition and Subtraction Integers' sits in
+    the usual learning order (you came to it after 'Ordering Integers') strongly pointed towards
+    'Multiplication and Division Integers' - many learners continue along this route. Also: our
+    estimate that you know 'Addition and Subtraction Integers' (6%, not yet learned) strongly
+    pointed towards 'Multiplication and Division Integers', because learners in this position
+    usually moved on next - even though your mastery of 'Addition and Subtraction Integers' is not
+    yet secure. On the other hand, your recent answers (3 of 10 right on the first try, 0 in a row
+    at the end) weighed slightly against 'Multiplication and Division Integers'. We estimate a 78%
+    chance that you answer the first 'Multiplication and Division Integers' question correctly. This
+    topic is not yet secure, so consider a short review of it before or alongside the next topic.
+  Educator explanation:
+    - Recommended: 'Multiplication and Division Integers' [advance], model confidence 69%
+    (renormalised over prerequisite-eligible topics). Next-topic model: 30% neural sequence network
+    + 70% gradient-boosted trees (LightGBM).
+    - BKT mastery of 'Addition and Subtraction Integers': 0.066 (not yet learned); first-attempt
+    accuracy 3/10; final streak 0; avg hints 2.20; avg attempts 3.40.
+    - Learning history: 2 assignments, 2 skills tracked, 1 at mastery >= 95%; overall accuracy 50%.
+    - Learning path (most recent last): Ordering Integers -> Addition and Subtraction Integers.
+    - Decision drivers for 'Multiplication and Division Integers' (each factor replaced by the
+    typical-learner value; effect = change in the model's probability, percentage points):
+        * Position in the curriculum: +65.8 pp (69% with, 4% without) - where 'Addition and
+      Subtraction Integers' sits in the usual learning order (you came to it after 'Ordering
+      Integers'); many learners continue along this route.
+        * Estimated mastery: +36.9 pp (69% with, 32% without) - our estimate that you know 'Addition
+      and Subtraction Integers' (6%, not yet learned); not secure yet.
+        * Support needed (hints, attempts, time): +14.8 pp (69% with, 55% without) - how much help
+      you needed (2.2 hints and 3.4 attempts per question on average, about 80 seconds to answer);
+      heavy reliance on hints suggests the topic is still hard.
+        * Practice history: +12.6 pp (69% with, 57% without) - your practice so far (2 assignments
+      covering 2 skills, 50% correct overall); a broader record to judge readiness from.
+        * Recent performance: -2.2 pp (69% with, 72% without) - your recent answers (3 of 10 right
+      on the first try, 0 in a row at the end); a sign that more practice is needed.
+    - Driver effects overlap and are not additive. Prerequisite links are data-inferred from
+    observed learning orders, not curriculum-validated.
+    - Reliability: top-1 next-topic accuracy 0.65 on unseen students of known classes, but only 0.22
+    on entirely unseen classes - read this as 'what comparable learners did next', not as a proven
+    optimum.
+  Checks        : PASS
+
+----------------------------------------------------------------------------------------------------
+3. Multi-topic history - decimals then fractions, now on Addition/Subtraction of Fractions
+----------------------------------------------------------------------------------------------------
+  Input history : Addition and Subtraction Positive Decimals (6 answers, 5 correct) -> Addition and Subtraction Fractions (7 answers, 6 correct)
+  Current topic : Addition and Subtraction Fractions
+  Mastery       : 1.000 (mastered)
+  Recommended   : Multiplication and Division Positive Decimals  [advance]
+  Confidence    : 0.857
+  P(first answer correct on recommended topic): 0.792
+  Alternative   : Multiplication Fractions (0.031)
+  Alternative   : Absolute Value (skill 85) (0.015)
+  Decision drivers for 'Multiplication and Division Positive Decimals' (effect on model probability):
+    Position in the curriculum                +84.7 pp  [towards]
+    Practice history                          +18.7 pp  [towards]
+    Estimated mastery                         +18.0 pp  [towards]
+    Recent performance                         +9.2 pp  [towards]
+    Support needed (hints, attempts, time)     -0.1 pp  [negligible]
+  Student explanation:
+    You answered 6 of 7 'Addition and Subtraction Fractions' questions correctly on the first try
+    and finished with 5 correct in a row. Your estimated mastery of 'Addition and Subtraction
+    Fractions' is 99% (mastered). Suggested next topic: 'Multiplication and Division Positive
+    Decimals' (the model's confidence is 86%). Main reason: where 'Addition and Subtraction
+    Fractions' sits in the usual learning order (you came to it after 'Addition and Subtraction
+    Positive Decimals') strongly pointed towards 'Multiplication and Division Positive Decimals' -
+    many learners continue along this route. Also: your practice so far (2 assignments covering 2
+    skills, 85% correct overall) strongly pointed towards 'Multiplication and Division Positive
+    Decimals' - a broader record to judge readiness from. Its prerequisite topics are in place:
+    'Addition and Subtraction Fractions' (99%), 'Addition and Subtraction Positive Decimals' (99%).
+    We estimate a 79% chance that you answer the first 'Multiplication and Division Positive
+    Decimals' question correctly. You have shown enough consistent success to move on.
+  Educator explanation:
+    - Recommended: 'Multiplication and Division Positive Decimals' [advance], model confidence 86%
+    (renormalised over prerequisite-eligible topics). Next-topic model: 30% neural sequence network
+    + 70% gradient-boosted trees (LightGBM).
+    - BKT mastery of 'Addition and Subtraction Fractions': 1.000 (mastered); first-attempt accuracy
+    6/7; final streak 5; avg hints 0.14; avg attempts 1.14.
+    - Learning history: 2 assignments, 2 skills tracked, 2 at mastery >= 95%; overall accuracy 85%.
+    - Learning path (most recent last): Addition and Subtraction Positive Decimals -> Addition and
+    Subtraction Fractions.
+    - Decision drivers for 'Multiplication and Division Positive Decimals' (each factor replaced by
+    the typical-learner value; effect = change in the model's probability, percentage points):
+        * Position in the curriculum: +84.7 pp (86% with, 1% without) - where 'Addition and
+      Subtraction Fractions' sits in the usual learning order (you came to it after 'Addition and
+      Subtraction Positive Decimals'); many learners continue along this route.
+        * Practice history: +18.7 pp (86% with, 67% without) - your practice so far (2 assignments
+      covering 2 skills, 85% correct overall); a broader record to judge readiness from.
+        * Estimated mastery: +18.0 pp (86% with, 68% without) - our estimate that you know 'Addition
+      and Subtraction Fractions' (99%, mastered); enough to move on.
+        * Recent performance: +9.2 pp (86% with, 76% without) - your recent answers (6 of 7 right on
+      the first try, 5 in a row at the end); a strong sign that the skill is secure.
+        * Support needed (hints, attempts, time): -0.1 pp (86% with, 86% without) - how much help
+      you needed (0.1 hints and 1.1 attempts per question on average, about 19 seconds to answer);
+      you are working independently and fluently.
+    - Prerequisites: 'Addition and Subtraction Fractions' mastery 1.00 (>= 0.60); 'Addition and
+    Subtraction Positive Decimals' mastery 1.00 (>= 0.60) (unverified prerequisites do not block a
+    topic).
+    - Driver effects overlap and are not additive. Prerequisite links are data-inferred from
+    observed learning orders, not curriculum-validated.
+    - Reliability: top-1 next-topic accuracy 0.65 on unseen students of known classes, but only 0.22
+    on entirely unseen classes - read this as 'what comparable learners did next', not as a proven
+    optimum.
+  Checks        : PASS
+
+----------------------------------------------------------------------------------------------------
+4. New learner - one short Scatter Plot session, optional fields omitted (defaults used)
+----------------------------------------------------------------------------------------------------
+  Input history : Scatter Plot (3 answers, 3 correct)
+  Current topic : Scatter Plot
+  Mastery       : 0.998 (mastered)
+  Recommended   : Equation Solving Two or Fewer Steps  [advance]
+  Confidence    : 0.667
+  P(first answer correct on recommended topic): 0.622
+  Alternative   : Stem and Leaf Plot (0.039)
+  Alternative   : Estimation (0.021)
+  Decision drivers for 'Equation Solving Two or Fewer Steps' (effect on model probability):
+    Position in the curriculum                +63.0 pp  [towards]
+    Recent performance                        -12.9 pp  [against]
+    Practice history                          -10.2 pp  [against]
+    Estimated mastery                          -1.6 pp  [negligible]
+    Support needed (hints, attempts, time)     -1.1 pp  [negligible]
+  Student explanation:
+    You answered 3 of 3 'Scatter Plot' questions correctly on the first try and finished with 3
+    correct in a row. Your estimated mastery of 'Scatter Plot' is 99% (mastered). Suggested next
+    topic: 'Equation Solving Two or Fewer Steps' (the model's confidence is 67%). Main reason: where
+    'Scatter Plot' sits in the usual learning order strongly pointed towards 'Equation Solving Two
+    or Fewer Steps' - many learners continue along this route. On the other hand, your recent
+    answers (3 of 3 right on the first try, 3 in a row at the end) weighed clearly against 'Equation
+    Solving Two or Fewer Steps'. We estimate a 62% chance that you answer the first 'Equation
+    Solving Two or Fewer Steps' question correctly. You have shown enough consistent success to move
+    on.
+  Educator explanation:
+    - Recommended: 'Equation Solving Two or Fewer Steps' [advance], model confidence 67%
+    (renormalised over prerequisite-eligible topics). Next-topic model: 30% neural sequence network
+    + 70% gradient-boosted trees (LightGBM).
+    - BKT mastery of 'Scatter Plot': 0.997 (mastered); first-attempt accuracy 3/3; final streak 3;
+    attempt, hint and response-time measurements were missing; compatibility imputation was used for
+    model input.
+    - Learning history: 1 assignment, 1 skill tracked, 1 at mastery >= 95%; overall accuracy 100%.
+    - Learning path (most recent last): Scatter Plot.
+    - Decision drivers for 'Equation Solving Two or Fewer Steps' (each factor replaced by the
+    typical-learner value; effect = change in the model's probability, percentage points):
+        * Position in the curriculum: +63.0 pp (67% with, 4% without) - where 'Scatter Plot' sits in
+      the usual learning order; many learners continue along this route.
+        * Recent performance: -12.9 pp (67% with, 80% without) - your recent answers (3 of 3 right
+      on the first try, 3 in a row at the end); a strong sign that the skill is secure.
+        * Practice history: -10.2 pp (67% with, 77% without) - your practice so far (1 assignment
+      covering 1 skill, 100% correct overall); a short record, so the model has little history to go
+      on.
+        * Estimated mastery: -1.6 pp (67% with, 68% without) - our estimate that you know 'Scatter
+      Plot' (99%, mastered); enough to move on.
+        * Support needed (hints, attempts, time): -1.1 pp (67% with, 68% without) - attempt, hint
+      and response-time measurements were not supplied; support-needs evidence is unavailable.
+    - Driver effects overlap and are not additive. Prerequisite links are data-inferred from
+    observed learning orders, not curriculum-validated.
+    - Reliability: top-1 next-topic accuracy 0.65 on unseen students of known classes, but only 0.22
+    on entirely unseen classes - read this as 'what comparable learners did next', not as a proven
+    optimum.
+  Checks        : PASS
+
+----------------------------------------------------------------------------------------------------
+5. Long mixed history - weak on Absolute Value, strong earlier on Ordering Integers
+----------------------------------------------------------------------------------------------------
+  Input history : Ordering Positive Decimals (5 answers, 5 correct) -> Ordering Integers (6 answers, 5 correct) -> Absolute Value (skill 85) (9 answers, 3 correct)
+  Current topic : Absolute Value (skill 85)
+  Mastery       : 0.233 (not yet learned)
+  Recommended   : Probability of a Single Event  [advance]
+  Confidence    : 0.234
+  P(first answer correct on recommended topic): 0.722
+  Alternative   : Addition and Subtraction Integers (0.207)
+  Alternative   : Multiplication and Division Integers (0.157)
+  Decision drivers for 'Probability of a Single Event' (effect on model probability):
+    Position in the curriculum                +21.4 pp  [towards]
+    Practice history                           +8.2 pp  [towards]
+    Recent performance                         +3.8 pp  [towards]
+    Estimated mastery                          -2.4 pp  [against]
+    Support needed (hints, attempts, time)     +2.1 pp  [towards]
+  Student explanation:
+    You answered 3 of 9 'Absolute Value (skill 85)' questions correctly on the first try and
+    finished with 0 correct in a row. Your estimated mastery of 'Absolute Value (skill 85)' is 23%
+    (not yet learned). Suggested next topic: 'Probability of a Single Event' (the model's confidence
+    is 23%). Main reason: where 'Absolute Value (skill 85)' sits in the usual learning order (you
+    came to it after 'Ordering Integers') strongly pointed towards 'Probability of a Single Event' -
+    many learners continue along this route. Also: your practice so far (3 assignments covering 3
+    skills, 65% correct overall) clearly pointed towards 'Probability of a Single Event' - a broader
+    record to judge readiness from. On the other hand, our estimate that you know 'Absolute Value
+    (skill 85)' (23%, not yet learned) weighed slightly against 'Probability of a Single Event'. No
+    practice is recorded for 'Counting Methods', so that prerequisite could not be checked. We
+    estimate a 72% chance that you answer the first 'Probability of a Single Event' question
+    correctly. This topic is not yet secure, so consider a short review of it before or alongside
+    the next topic.
+  Educator explanation:
+    - Recommended: 'Probability of a Single Event' [advance], model confidence 23% (renormalised
+    over prerequisite-eligible topics). Next-topic model: 30% neural sequence network + 70%
+    gradient-boosted trees (LightGBM).
+    - BKT mastery of 'Absolute Value (skill 85)': 0.233 (not yet learned); first-attempt accuracy
+    3/9; final streak 0; avg hints 1.22; avg attempts 2.11.
+    - Learning history: 3 assignments, 3 skills tracked, 2 at mastery >= 95%; overall accuracy 65%.
+    - Learning path (most recent last): Ordering Positive Decimals -> Ordering Integers -> Absolute
+    Value (skill 85).
+    - Decision drivers for 'Probability of a Single Event' (each factor replaced by the typical-
+    learner value; effect = change in the model's probability, percentage points):
+        * Position in the curriculum: +21.3 pp (23% with, 2% without) - where 'Absolute Value (skill
+      85)' sits in the usual learning order (you came to it after 'Ordering Integers'); many
+      learners continue along this route.
+        * Practice history: +8.2 pp (23% with, 15% without) - your practice so far (3 assignments
+      covering 3 skills, 65% correct overall); a broader record to judge readiness from.
+        * Recent performance: +3.8 pp (23% with, 20% without) - your recent answers (3 of 9 right on
+      the first try, 0 in a row at the end); a sign that more practice is needed.
+        * Estimated mastery: -2.4 pp (23% with, 26% without) - our estimate that you know 'Absolute
+      Value (skill 85)' (23%, not yet learned); not secure yet.
+        * Support needed (hints, attempts, time): +2.1 pp (23% with, 21% without) - how much help
+      you needed (1.2 hints and 2.1 attempts per question on average, about 50 seconds to answer);
+      heavy reliance on hints suggests the topic is still hard.
+    - Prerequisites: 'Counting Methods' no recorded practice (unverified prerequisites do not block
+    a topic).
+    - Driver effects overlap and are not additive. Prerequisite links are data-inferred from
+    observed learning orders, not curriculum-validated.
+    - Reliability: top-1 next-topic accuracy 0.65 on unseen students of known classes, but only 0.22
+    on entirely unseen classes - read this as 'what comparable learners did next', not as a proven
+    optimum.
+  Checks        : PASS
+
+====================================================================================================
+SUMMARY: 5/5 payloads passed
+====================================================================================================

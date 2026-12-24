@@ -1,0 +1,73 @@
+{
+  "all_security_checks_passed": true,
+  "performance": {
+    "acceptance_targets": "No deployment SLOs supplied; measurements are local baseline only.",
+    "api_errors": 0,
+    "concurrent_requests_per_second": 27.2284907966574,
+    "environment": {
+      "host": "ai-interns",
+      "platform": "linux",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "worker_count": 1
+    },
+    "error_samples": [],
+    "max_history_latency_ms": 224.34951970353723,
+    "max_history_response": "{\"recommendation_available\":true,\"status\":\"recommendation_available\",\"reason\":null,\"next_action\":null,\"recommended_skill_id\":50,\"recommended_topic\":\"Ordering Fractions\",\"recommendation_type\":\"advance\"",
+    "max_history_status": 200,
+    "methodology": {
+      "concurrency": 16,
+      "concurrent_requests": 120,
+      "large_history_entries": 300,
+      "sustained_duration_seconds": 15.43541457876563,
+      "sustained_workers": 16,
+      "warmup_requests": 5
+    },
+    "metrics_endpoint_status": 200,
+    "process_cpu_percent_during_sustained_load": 50.92185868990481,
+    "process_peak_sampled_rss_mib": 191.39453125,
+    "readiness_status": 200,
+    "single_and_concurrent_request_latency": {
+      "count": 120,
+      "max_ms": 1129.943828098476,
+      "mean_ms": 564.4376864812026,
+      "median_ms": 546.2672910653055,
+      "p90_ms": 717.4325506202877,
+      "p95_ms": 777.064872905612,
+      "p99_ms": 957.2207229211926
+    },
+    "sustained_request_latency": {
+      "count": 392,
+      "max_ms": 1227.1586377173662,
+      "mean_ms": 624.0938277796329,
+      "median_ms": 602.0975606516004,
+      "p90_ms": 798.4973858110607,
+      "p95_ms": 896.2593167088926,
+      "p99_ms": 1181.3062829896808
+    },
+    "sustained_requests_per_second": 25.396143265194254,
+    "timestamp": "2026-12-24T07:58:36.238445+00:00"
+  },
+  "security_integration": {
+    "declared_oversized_body_rejected": true,
+    "docs_require_auth": true,
+    "duplicate_review_rejected": true,
+    "empty_history_abstains": true,
+    "invalid_token_rejected": true,
+    "malformed_request_sanitized": true,
+    "model_failure_logs_no_student_payload": true,
+    "model_unavailable_api_is_sanitized": true,
+    "prometheus_metrics_available": true,
+    "rate_limit_enforced": true,
+    "ready": true,
+    "review_auth_rejected": true,
+    "review_history_paginated": true,
+    "review_recorded": true,
+    "review_storage_failure_controlled": true,
+    "secret_absent_from_logs": true,
+    "security_headers_present": true,
+    "sensitive_marker_absent_from_logs": true,
+    "streamed_chunked_body_rejected": true,
+    "tampered_model_prevents_readiness": true,
+    "unauthenticated_recommend_rejected": true
+  }
+}
